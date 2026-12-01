@@ -25,7 +25,19 @@ ENV MIDIA_DIRETORIO=/app/dados/midias
 RUN mkdir -p /app/dados/midias && chown -R smartrent:smartrent /app
 USER smartrent
 
+# Memoria ajustada para instancias de 512 MB (plano gratuito do Render), onde um heap de 70% somado ao que a JVM
+# usa fora dele estourava o limite na subida:
+#   -Xmx200m                    teto do heap; o restante fica para metaspace, codigo compilado, pilhas e FFmpeg
+#   -Xss512k                    pilha menor por thread
+#   ReservedCodeCacheSize=48m e TieredStopAtLevel=1   menos memoria de compilacao e subida mais rapida
+#   UseSerialGC                 coletor com o menor custo de memoria
+#   MALLOC_ARENA_MAX=2          evita que a glibc reserve uma arena por nucleo do host
+# Numa instancia maior, defina JAVA_TOOL_OPTIONS no ambiente (substitui este valor), por exemplo
+# JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=70. Nao coloque opcoes de memoria no ENTRYPOINT: a linha de comando
+# venceria a variavel.
+ENV JAVA_TOOL_OPTIONS="-Xmx200m -Xss512k -XX:ReservedCodeCacheSize=48m -XX:TieredStopAtLevel=1 -XX:+UseSerialGC" \
+    MALLOC_ARENA_MAX=2
+
 # O Render informa a porta em PORT; localmente cai em 8080.
-# MaxRAMPercentage: deixa folga para o processamento de imagens em instancias pequenas.
 EXPOSE 8080
-ENTRYPOINT ["sh", "-c", "exec java -XX:MaxRAMPercentage=70 -Dserver.port=${PORT:-8080} -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "exec java -Dserver.port=${PORT:-8080} -jar app.jar"]
