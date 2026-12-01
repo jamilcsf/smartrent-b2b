@@ -195,6 +195,42 @@ class PrecificacaoIaTest {
         servidor.verify();
     }
 
+    @Test
+    @DisplayName("CT1270 - No ajuste, os dados da plataforma vao junto e a instrucao diz como usa-los dentro do limite")
+    void ajusteComDadosDaPlataforma() {
+        ContextoDadosService contexto = mock(ContextoDadosService.class);
+        when(contexto.montar(imovel)).thenReturn(new ContextoDadosService.Contexto(
+                new ContextoDadosService.Desempenho(30, 90, new BigDecimal("250.00")), null));
+        RestClient.Builder builder = RestClient.builder().baseUrl(BASE);
+        MockRestServiceServer comDados = MockRestServiceServer.bindTo(builder).build();
+        var comContexto = new GroqPricingSuggestionProvider(builder.build(), new ObjectMapper(),
+                new RelogioFalso(LocalDateTime.of(2026, 12, 1, 9, 0)), "chave", "llama-teste", contexto);
+        comDados.expect(requestTo(BASE + "/chat/completions"))
+                .andExpect(content().string(org.hamcrest.Matchers.allOf(
+                        // a instrucao admite as duas fontes, mantem o limite e avisa da diferenca de epoca
+                        org.hamcrest.Matchers.containsString("no máximo 15%"),
+                        org.hamcrest.Matchers.containsString("características do imóvel"),
+                        org.hamcrest.Matchers.containsString("dados reais da plataforma"),
+                        org.hamcrest.Matchers.containsString("não substituem a referência"),
+                        org.hamcrest.Matchers.containsString("outra temporada"),
+                        org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("considerando apenas")),
+                        // e o pedido leva os numeros
+                        org.hamcrest.Matchers.containsString("Dados reais da plataforma"),
+                        org.hamcrest.Matchers.containsString("ocupação 33%"),
+                        org.hamcrest.Matchers.containsString("R$ 250.00"),
+                        org.hamcrest.Matchers.containsString("791.62"),
+                        org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Rua Secreta")),
+                        org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("dados pessoais")))))
+                .andRespond(withSuccess(resposta("{\"valor\": 760, \"justificativa\": \"ok\"}"),
+                        MediaType.APPLICATION_JSON));
+
+        var s = comContexto.ajustar(imovel, new ReferenciaPreco(java.time.YearMonth.of(2026, 12), Estrategia.MERCADO,
+                new BigDecimal("791.62"), new BigDecimal("1.31"), GrupoQuartos.DOIS, false));
+
+        assertEquals(new BigDecimal("760.00"), s.valor());
+        comDados.verify();
+    }
+
     // ------------------------------------------------------------------- lote
 
     @Mock

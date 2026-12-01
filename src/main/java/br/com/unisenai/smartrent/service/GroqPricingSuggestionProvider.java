@@ -28,9 +28,12 @@ import java.util.Map;
  * ambiente.
  *
  * <p><b>O que vai para a IA</b>: tipo do imovel, bairro, cidade, UF, area,
- * quartos, banheiros, vagas, capacidade, comodidades e a data de hoje (para
- * sazonalidade). <b>O que nao vai</b>: titulo e descricao (texto livre),
- * logradouro, numero, CEP, coordenadas, links e qualquer dado do gestor.
+ * quartos, banheiros, vagas, capacidade, minimo de diarias, taxa de limpeza,
+ * comodidades, a data de hoje (para sazonalidade) e, quando houver, os numeros
+ * do {@link ContextoDadosService} (ocupacao e diaria media do proprio imovel e
+ * agregados de anuncios semelhantes). No ajuste, tambem a referencia de mercado.
+ * <b>O que nao vai</b>: titulo e descricao (texto livre), logradouro, numero,
+ * CEP, coordenadas, links e dados pessoais do gestor ou de hospedes.
  *
  * <p>Qualquer falha (sem chave, rede, HTTP, timeout, resposta que nao e o JSON
  * esperado, valor fora da faixa) vira {@link PricingIndisponivelException}
@@ -46,15 +49,20 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
     private static final String SISTEMA = "Você é um especialista em precificação de aluguel por temporada "
             + "no Brasil, com foco na Grande Florianópolis. Sugira o valor da diária em reais (BRL) para o "
             + "imóvel descrito, considerando características, localização, área e a época do ano. "
+            + "Quando houver dados reais da plataforma (histórico do imóvel e anúncios semelhantes), dê peso a eles. "
             + "Responda SOMENTE com um objeto JSON no formato "
             + "{\"valor\": <número, diária em reais>, \"justificativa\": \"<até 300 caracteres, em português>\"}.";
 
     private static final String SISTEMA_AJUSTE = "Você ajusta uma diária de referência de aluguel por temporada "
             + "calculada a partir de dados de mercado de Canasvieiras, Florianópolis. A referência já considera o mês, "
             + "o número de quartos e a estratégia de preço: não a altere por esses motivos. Ajuste no máximo "
-            + PrecificacaoMercadoService.AJUSTE_MAXIMO_PERCENTUAL + "% para cima ou para baixo, considerando apenas "
-            + "área, banheiros, vagas de garagem, limite de hóspedes e comodidades. Não cite números de mercado que "
-            + "não foram informados. Responda SOMENTE com um objeto JSON no formato "
+            + PrecificacaoMercadoService.AJUSTE_MAXIMO_PERCENTUAL + "% para cima ou para baixo, com base nas "
+            + "características do imóvel (área, banheiros, vagas de garagem, limite de hóspedes e comodidades) e, quando "
+            + "houver, nos dados reais da plataforma (histórico do imóvel e anúncios semelhantes). Esses dados não "
+            + "substituem a referência: servem para decidir o ajuste dentro do limite. Eles cobrem os últimos 90 dias, "
+            + "que podem ser de outra temporada, e anúncios de toda a cidade com qualquer número de quartos: não ajuste "
+            + "só por diferença de época ou de tamanho. Não cite números que não foram informados. "
+            + "Responda SOMENTE com um objeto JSON no formato "
             + "{\"valor\": <número, diária em reais>, \"justificativa\": \"<até 300 caracteres, em português>\"}.";
 
     private final RestClient restClient;
@@ -62,21 +70,29 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
     private final String apiKey;
     private final String modelo;
     private final Clock clock;
+    private final ContextoDadosService contexto; // nulo = sem dados da plataforma (testes)
 
     @Autowired
     public GroqPricingSuggestionProvider(RestClient.Builder builder,
                                          ObjectMapper objectMapper,
                                          Clock clock,
+                                         ContextoDadosService contexto,
                                          @Value("${smartrent.groq.api-key:}") String apiKey,
                                          @Value("${smartrent.groq.model:llama-3.3-70b-versatile}") String modelo,
                                          @Value("${smartrent.groq.base-url:https://api.groq.com/openai/v1}") String baseUrl,
                                          @Value("${smartrent.groq.timeout-ms:15000}") long timeoutMs) {
-        this(comTimeout(builder, baseUrl, timeoutMs), objectMapper, clock, apiKey, modelo);
+        this(comTimeout(builder, baseUrl, timeoutMs), objectMapper, clock, apiKey, modelo, contexto);
     }
 
     /** Construtor para testes: recebe o cliente HTTP ja montado. */
     GroqPricingSuggestionProvider(RestClient restClient, ObjectMapper objectMapper, Clock clock,
                                   String apiKey, String modelo) {
+        this(restClient, objectMapper, clock, apiKey, modelo, null);
+    }
+
+    GroqPricingSuggestionProvider(RestClient restClient, ObjectMapper objectMapper, Clock clock,
+                                  String apiKey, String modelo, ContextoDadosService contexto) {
+        this.contexto = contexto;
         this.restClient = restClient;
         this.objectMapper = objectMapper;
         this.clock = clock;
@@ -132,7 +148,7 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
         return interpretar(resposta);
     }
 
-    /** Somente atributos do imovel e a data: nenhum dado pessoal nem texto livre. */
+    /** Atributos do imovel, a data e os numeros da plataforma: sem titulo, descricao, rua nem dado pessoal. */
     String descrever(Imovel i) {
         Endereco e = i.getEndereco();
         StringBuilder sb = new StringBuilder();
@@ -158,7 +174,21 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
         if (i.getComodidades() != null && !i.getComodidades().isEmpty()) {
             sb.append("Comodidades: ").append(String.join(", ", i.getComodidades())).append('\n');
         }
+        sb.append(dadosDaPlataforma(i));
         return sb.toString();
+    }
+
+    /** Historico do imovel e panorama agregado; se a consulta falhar, a IA segue sem esse contexto. */
+    private String dadosDaPlataforma(Imovel i) {
+        if (contexto == null) {
+            return "";
+        }
+        try {
+            return ContextoDadosService.paraPrompt(contexto.montar(i));
+        } catch (RuntimeException e) {
+            log.warn("Contexto de dados indisponível para a IA de preço: {}", e.getMessage());
+            return "";
+        }
     }
 
     private Sugestao interpretar(String corpo) {

@@ -17,6 +17,11 @@ Decisões tomadas na implementação da fase 2, aprovadas pelo usuário em 01/12
 - O histórico é gravado já com e-mails e telefones mascarados.
 - A altura do chat em telas pequenas passou a descontar o cabeçalho de duas linhas (o campo ficava cortado).
 
+Junção com a `main` (PR #24, `ContextoDadosService`), decisão do usuário em 01/12/2026: o ajuste de ±15%
+recebe também os dados da plataforma (histórico do imóvel e anúncios semelhantes, 90 dias). A instrução à
+IA diz que eles não substituem a referência nem justificam ajuste só por época ou tamanho, e a página de
+metodologia declara o envio.
+
 Marcação usada: **[U]** decisão do usuário; **[C]** escolha de quem escreveu o documento, a confirmar.
 
 ## 1. Intenção

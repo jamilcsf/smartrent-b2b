@@ -83,11 +83,20 @@
       <h3 class="font-bold text-slate-900">Estratégia e ajuste da IA</h3>
       <p>Estes percentuais são regras do SmartRent, não dados da fonte. A estratégia multiplica só a diária:
         <b>ocupar mais</b> −10%, <b>mercado</b> sem mudança, <b>premium</b> +15%.</p>
-      <p>Na sugestão de preço, a IA recebe a referência de mercado e os atributos do imóvel (área, quartos, banheiros, vagas,
-        capacidade e comodidades) e pode mudar o valor em no máximo 15% para cima ou para baixo. Pedido acima disso é cortado e
-        sinalizado. Sem IA, vale a referência. Título, descrição, endereço e dados pessoais não são enviados.</p>
+      <p>Na sugestão de preço, a IA pode mudar a referência de mercado em no máximo 15% para cima ou para baixo. Pedido acima
+        disso é cortado e sinalizado. Sem IA, vale a referência. Ela recebe:</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>a referência de mercado do mês, com a estratégia escolhida, e a data de hoje;</li>
+        <li>os atributos do imóvel: tipo, bairro, cidade, estado, área, quartos, banheiros, vagas, capacidade, mínimo de
+          diárias, taxa de limpeza e comodidades;</li>
+        <li>quando houver, dados do SmartRent dos últimos 90 dias: ocupação e diária média praticada do próprio imóvel e,
+          havendo pelo menos 3 anúncios semelhantes (mesmo tipo e cidade), a mediana e a faixa da diária anunciada, a
+          ocupação e a diária média deles, sempre somados, sem identificar nenhum anúncio.</li>
+      </ul>
+      <p>Esses dados da plataforma não substituem a referência: só orientam o ajuste dentro do limite. Título, descrição, rua,
+        número e CEP do imóvel não são enviados.</p>
       <p>A sugestão de diária única vale para o mês da data de hoje mais 15 dias. Fora de Canasvieiras não há dados de mercado
-        e a sugestão vem só da IA.</p>
+        e a sugestão vem só da IA, com os mesmos atributos e dados da plataforma.</p>
     </section>
 
     <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 space-y-2">
