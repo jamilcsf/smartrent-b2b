@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Painel do gestor (pre-publicacao): sugestao de preco por IA em lote. So sugere; nao salva. */
+/** Painel do gestor (pre-publicacao): sugestao de preco em lote (mercado e IA). So sugere; nao salva. */
 @RestController
 @RequestMapping("/api/gestor/precificacao")
 public class PrecificacaoGestorController {
@@ -24,6 +24,6 @@ public class PrecificacaoGestorController {
     @PostMapping("/sugestoes")
     public SugestaoPrecoLoteResponse sugerir(@AuthenticationPrincipal Usuario gestor,
                                              @RequestBody SugestaoPrecoLoteRequest req) {
-        return loteService.sugerir(gestor, req.imovelIds());
+        return loteService.sugerir(gestor, req.imovelIds(), req.estrategia());
     }
 }

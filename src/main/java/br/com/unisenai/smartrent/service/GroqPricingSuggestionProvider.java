@@ -2,6 +2,7 @@ package br.com.unisenai.smartrent.service;
 
 import br.com.unisenai.smartrent.model.Endereco;
 import br.com.unisenai.smartrent.model.Imovel;
+import br.com.unisenai.smartrent.service.mercado.ReferenciaPreco;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
@@ -27,9 +28,12 @@ import java.util.Map;
  * ambiente.
  *
  * <p><b>O que vai para a IA</b>: tipo do imovel, bairro, cidade, UF, area,
- * quartos, banheiros, vagas, capacidade, comodidades e a data de hoje (para
- * sazonalidade). <b>O que nao vai</b>: titulo e descricao (texto livre),
- * logradouro, numero, CEP, coordenadas, links e qualquer dado do gestor.
+ * quartos, banheiros, vagas, capacidade, minimo de diarias, taxa de limpeza,
+ * comodidades, a data de hoje (para sazonalidade) e, quando houver, os numeros
+ * do {@link ContextoDadosService} (ocupacao e diaria media do proprio imovel e
+ * agregados de anuncios semelhantes). No ajuste, tambem a referencia de mercado.
+ * <b>O que nao vai</b>: titulo e descricao (texto livre), logradouro, numero,
+ * CEP, coordenadas, links e dados pessoais do gestor ou de hospedes.
  *
  * <p>Qualquer falha (sem chave, rede, HTTP, timeout, resposta que nao e o JSON
  * esperado, valor fora da faixa) vira {@link PricingIndisponivelException}
@@ -46,6 +50,18 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
             + "no Brasil, com foco na Grande Florianópolis. Sugira o valor da diária em reais (BRL) para o "
             + "imóvel descrito, considerando características, localização, área e a época do ano. "
             + "Quando houver dados reais da plataforma (histórico do imóvel e anúncios semelhantes), dê peso a eles. "
+            + "Responda SOMENTE com um objeto JSON no formato "
+            + "{\"valor\": <número, diária em reais>, \"justificativa\": \"<até 300 caracteres, em português>\"}.";
+
+    private static final String SISTEMA_AJUSTE = "Você ajusta uma diária de referência de aluguel por temporada "
+            + "calculada a partir de dados de mercado de Canasvieiras, Florianópolis. A referência já considera o mês, "
+            + "o número de quartos e a estratégia de preço: não a altere por esses motivos. Ajuste no máximo "
+            + PrecificacaoMercadoService.AJUSTE_MAXIMO_PERCENTUAL + "% para cima ou para baixo, com base nas "
+            + "características do imóvel (área, banheiros, vagas de garagem, limite de hóspedes e comodidades) e, quando "
+            + "houver, nos dados reais da plataforma (histórico do imóvel e anúncios semelhantes). Esses dados não "
+            + "substituem a referência: servem para decidir o ajuste dentro do limite. Eles cobrem os últimos 90 dias, "
+            + "que podem ser de outra temporada, e anúncios de toda a cidade com qualquer número de quartos: não ajuste "
+            + "só por diferença de época ou de tamanho. Não cite números que não foram informados. "
             + "Responda SOMENTE com um objeto JSON no formato "
             + "{\"valor\": <número, diária em reais>, \"justificativa\": \"<até 300 caracteres, em português>\"}.";
 
@@ -93,6 +109,17 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
 
     @Override
     public Sugestao sugerir(Imovel imovel) {
+        return consultar(SISTEMA, descrever(imovel));
+    }
+
+    @Override
+    public Sugestao ajustar(Imovel imovel, ReferenciaPreco referencia) {
+        return consultar(SISTEMA_AJUSTE, descrever(imovel)
+                + "Referência de mercado para " + referencia.mes() + " (estratégia "
+                + referencia.estrategia().rotulo() + "): R$ " + referencia.valor().toPlainString() + "\n");
+    }
+
+    private Sugestao consultar(String sistema, String pedido) {
         if (apiKey == null || apiKey.isBlank()) {
             throw new PricingIndisponivelException(
                     "A sugestão por IA não está configurada neste ambiente. Defina o valor manualmente.");
@@ -108,8 +135,8 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
                             "temperature", 0.2,
                             "response_format", Map.of("type", "json_object"),
                             "messages", List.of(
-                                    Map.of("role", "system", "content", SISTEMA),
-                                    Map.of("role", "user", "content", descrever(imovel)))))
+                                    Map.of("role", "system", "content", sistema),
+                                    Map.of("role", "user", "content", pedido))))
                     .retrieve()
                     .body(String.class);
         } catch (RestClientException e) {
@@ -121,7 +148,7 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
         return interpretar(resposta);
     }
 
-    /** Somente atributos do imovel e a data: nenhum dado pessoal nem texto livre. */
+    /** Atributos do imovel, a data e os numeros da plataforma: sem titulo, descricao, rua nem dado pessoal. */
     String descrever(Imovel i) {
         Endereco e = i.getEndereco();
         StringBuilder sb = new StringBuilder();

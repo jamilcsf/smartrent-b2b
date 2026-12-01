@@ -19,12 +19,14 @@ class ConversoresCifradosSpringTest {
                 MensagemOriginalConverter.class,
                 MensagemFiltradaConverter.class,
                 DenunciaDescricaoConverter.class,
-                NotificacaoMensagemConverter.class)) {
+                NotificacaoMensagemConverter.class,
+                AssistenteTextoConverter.class)) {
             assertNotNull(ctx.getBean("textoCifradoConverter", TextoCifradoConverter.class));
             assertNotNull(ctx.getBean(MensagemOriginalConverter.class));
             assertNotNull(ctx.getBean(MensagemFiltradaConverter.class));
             assertNotNull(ctx.getBean(DenunciaDescricaoConverter.class));
             assertNotNull(ctx.getBean(NotificacaoMensagemConverter.class));
+            assertNotNull(ctx.getBean(AssistenteTextoConverter.class));
         }
     }
 }

@@ -220,7 +220,7 @@
       $('listaNotificacoes').innerHTML = r.itens.length === 0
         ? '<p class="p-4 text-xs text-slate-500">Nenhuma notificação.</p>'
         : r.itens.map(function (n) {
-          return '<button type="button" data-notif="' + n.id + '" data-imovel="' + (n.imovelId || '') + '" class="w-full text-left px-4 py-3 hover:bg-slate-50 ' + (n.lida ? '' : 'bg-blue-50/50') + '">' +
+          return '<button type="button" data-notif="' + n.id + '" data-imovel="' + (n.imovelId || '') + '" data-link="' + esc(n.link || '') + '" class="w-full text-left px-4 py-3 hover:bg-slate-50 ' + (n.lida ? '' : 'bg-blue-50/50') + '">' +
             '<p class="text-xs font-bold text-slate-800">' + esc(n.titulo) + '</p>' +
             '<p class="text-[11px] text-slate-600 mt-0.5">' + esc(n.mensagem) + '</p>' +
             '<p class="text-[10px] text-slate-400 mt-1">' + UI.dataHora(n.criadaEm) + '</p></button>';
@@ -233,6 +233,8 @@
     if (!b) { return; }
     try { await Api.post('/api/gestor/notificacoes/' + b.dataset.notif + '/lida', {}); } catch (er) { /* segue */ }
     $('menuSino').classList.add('hidden');
+    // Avisos de mercado levam à previsão; os demais, ao anúncio.
+    if (/^\/mercado\.html(\?|$)/.test(b.dataset.link || '')) { location.href = b.dataset.link; return; }
     if (b.dataset.imovel) { E.destaque = Number(b.dataset.imovel); mostrarAba('anuncios'); rolarAteDestaque(); }
     carregarNotificacoes();
   }
@@ -335,6 +337,7 @@
     $('listaNotificacoes').addEventListener('click', aoClicarNotificacao);
 
     carregarNotificacoes();
+    if (global.AlertasMercado) { global.AlertasMercado.mostrar('alertasMercado'); }
     setInterval(atualizarContagens, 1000);
     setInterval(function () { carregar(); carregarNotificacoes(); }, 60000);
   }

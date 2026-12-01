@@ -27,6 +27,7 @@ class InventarioDeRotasTest {
 
     private static final Map<String, String> ESPERADO = Map.ofEntries(
             Map.entry("AdminController", ADMIN),                   // painel de admin e mapas de calor
+            Map.entry("AssistenteController", GESTOR),             // /api/gestor/assistente: historico so do proprio
             Map.entry("AuthController", MISTA),                    // login/cadastro publicos, /me autenticado
             Map.entry("CalendarioController", GESTOR),             // /api/gestor/**
             Map.entry("ComunicadoController", AUTENTICADA),        // avisos da administracao: so os proprios
@@ -36,6 +37,7 @@ class InventarioDeRotasTest {
             Map.entry("FotoPerfilController", PUBLICA),            // nome de arquivo imprevisivel
             Map.entry("GestorImovelController", GESTOR),
             Map.entry("ImovelController", PUBLICA),                // catalogo
+            Map.entry("MercadoController", GESTOR),                // /api/gestor/mercado: dados de terceiros e previsao
             Map.entry("MidiaPublicaController", PUBLICA),          // midias do catalogo (chave UUID)
             Map.entry("ModeracaoController", ADMIN),               // denuncias, decisoes automaticas, suspensao, avisos
             Map.entry("NotificacaoController", GESTOR),

@@ -1,8 +1,8 @@
 /**
  * Menu principal, montado a partir do perfil de quem esta logado.
  *
- * Visitante e cliente veem "Imoveis"; o admin ve tambem "Admin"; o gestor ve tambem "Dashboard" (estatisticas)
- * e "Painel do Gestor" (operacao). A aba "SmartChat" aparece sempre para o gestor
+ * Visitante e cliente veem "Imoveis"; o admin ve tambem "Admin"; o gestor ve tambem "Dashboard" (estatisticas),
+ * "Painel do Gestor" (operacao) e "Mercado" (dados de Canasvieiras e previsao de preco). A aba "SmartChat" aparece sempre para o gestor
  * e, para o cliente, so depois da primeira interacao (flag guardada no backend:
  * usuario.smartchatLiberado). E conveniencia de interface: o servidor e quem
  * nega o acesso. Cada pagina so precisa de <nav id="navPrincipal">.
@@ -21,6 +21,7 @@
     if (gestor) {
       lista.push({ href: '/estatisticas.html', icone: 'bar-chart-3', texto: 'Dashboard' });
       lista.push({ href: '/dashboard.html', icone: 'calendar', texto: 'Painel do Gestor' });
+      lista.push({ href: '/mercado.html', icone: 'trending-up', texto: 'Mercado' });
     }
     if (global.Auth && Auth.isAdmin()) {
       lista.push({ href: '/admin.html', icone: 'shield-check', texto: 'Admin' });
@@ -42,11 +43,15 @@
     var nav = document.getElementById('navPrincipal');
     if (!nav) { return; }
     var atual = location.pathname;
-    nav.innerHTML = itens(estado).map(function (i) {
-      var ativo = atual === i.href || (i.href === '/imoveis.html' && /^\/imoveis\//.test(atual));
+    var lista = itens(estado);
+    // Menus longos (gestor, admin) nao cabem com texto em telas medias: mostram so icones ate haver largura.
+    var classeDoTexto = lista.length > 6 ? 'hidden xl:inline' : (lista.length > 4 ? 'hidden lg:inline' : 'hidden sm:inline');
+    nav.innerHTML = lista.map(function (i) {
+      var ativo = atual === i.href || (i.href === '/imoveis.html' && /^\/imoveis\//.test(atual)) ||
+        (i.href === '/mercado.html' && atual === '/metodologia.html');
       return '<a href="' + i.href + '"' + (i.id ? ' id="' + i.id + '"' : '') + ' aria-label="' + i.texto + '" title="' + i.texto + '"' + (ativo ? ' aria-current="page"' : '') + ' class="' + (ativo ? ATIVO : INATIVO) + '">' +
         '<i data-lucide="' + i.icone + '" class="w-4 h-4"></i>' +
-        '<span class="hidden sm:inline">' + i.texto + '</span>' +
+        '<span class="' + classeDoTexto + '">' + i.texto + '</span>' +
         (i.id ? '<span data-nao-lidas class="hidden min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold items-center justify-center"></span>' : '') +
         '</a>';
     }).join('');

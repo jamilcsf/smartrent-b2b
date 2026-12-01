@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SmartRent B2B - Fontes e metodologia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/mobile.css">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="bg-blue-600 text-white p-2 rounded-xl shadow-md shadow-blue-500/20">
+          <i data-lucide="building-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-slate-900 tracking-tight">
+            SmartRent <span class="text-blue-600 font-semibold">B2B</span>
+          </h1>
+          <p class="text-[10px] text-slate-500 font-medium">Operação Canasvieiras • Fontes e metodologia</p>
+        </div>
+      </div>
+      <nav id="navPrincipal" class="flex items-center space-x-1 sm:space-x-2"></nav>
+      <div id="areaAuth" class="flex items-center ml-4"></div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6 text-sm leading-relaxed">
+    <div>
+      <a href="/mercado.html" class="inline-flex items-center gap-1 text-xs font-bold text-blue-700 underline">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Voltar ao Mercado
+      </a>
+      <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight mt-2">Fontes e metodologia</h2>
+    </div>
+
+    <p id="erroPagina" class="hidden p-4 rounded-xl bg-rose-50 border border-rose-200 font-semibold text-rose-700"></p>
+
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 space-y-3">
+      <h3 class="font-bold text-slate-900">Fontes</h3>
+      <ol id="listaFontes" class="space-y-3 list-decimal pl-5"><li class="text-slate-500">Carregando fontes...</li></ol>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 space-y-2">
+      <h3 class="font-bold text-slate-900">De onde vem cada número</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><b>Publicado:</b> está escrito no relatório da Seazone (faturamento mensal de 2025, resumos anuais, recortes por quartos, variações e ranking).</li>
+        <li><b>≈ Lido do gráfico:</b> diária e ocupação mês a mês. Foram calculadas pela posição dos pontos nos gráficos do relatório,
+          calibrada pelos valores impressos. O erro é de poucos reais e de cerca de 0,5 ponto percentual em 2025 e 2026, e maior em 2023.</li>
+        <li><b>≈ Derivado:</b> tudo o que a previsão calcula. Não é um número da fonte.</li>
+      </ul>
+      <p id="notaOcupacao" class="text-slate-600"></p>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 space-y-2">
+      <h3 class="font-bold text-slate-900">Como a previsão é calculada</h3>
+      <p>Cada mês parte do mesmo mês de 2025 e é ajustado pelo tamanho do imóvel (studio e 1 quarto, 2 quartos, 3 ou mais),
+        na proporção em que esse tamanho ficou acima ou abaixo do mercado em 2025:</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><b>Diária</b> = diária do mês × (diária do tamanho ÷ diária do mercado) × tendência do cenário × estratégia.</li>
+        <li><b>Ocupação</b> = ocupação do mês + diferença do tamanho + variação do cenário, entre 0% e 100%.</li>
+        <li><b>Faturamento típico</b> = faturamento do mês × (faturamento do tamanho ÷ faturamento do mercado) × fator do cenário.</li>
+      </ul>
+      <p id="tendencia"></p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs">
+          <thead class="text-slate-500 border-b border-slate-200"><tr><th class="p-2 text-left">Cenário</th><th class="p-2 text-left">Diária</th><th class="p-2 text-left">Ocupação</th><th class="p-2 text-left">Faturamento</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><th class="p-2 text-left">Conservador</th><td class="p-2">igual a 2025</td><td class="p-2">com a variação de 2026</td><td class="p-2">cai na proporção da ocupação do mês</td></tr>
+            <tr><th class="p-2 text-left">Provável</th><td class="p-2">com a variação de 2026</td><td class="p-2">com a variação de 2026</td><td class="p-2">com a variação de 2026</td></tr>
+            <tr><th class="p-2 text-left">Otimista</th><td class="p-2">com a variação de 2026</td><td class="p-2">igual a 2025</td><td class="p-2">acompanha a variação da diária</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 space-y-2">
+      <h3 class="font-bold text-slate-900">Estratégia e ajuste da IA</h3>
+      <p>Estes percentuais são regras do SmartRent, não dados da fonte. A estratégia multiplica só a diária:
+        <b>ocupar mais</b> −10%, <b>mercado</b> sem mudança, <b>premium</b> +15%.</p>
+      <p>Na sugestão de preço, a IA pode mudar a referência de mercado em no máximo 15% para cima ou para baixo. Pedido acima
+        disso é cortado e sinalizado. Sem IA, vale a referência. Ela recebe:</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>a referência de mercado do mês, com a estratégia escolhida, e a data de hoje;</li>
+        <li>os atributos do imóvel: tipo, bairro, cidade, estado, área, quartos, banheiros, vagas, capacidade, mínimo de
+          diárias, taxa de limpeza e comodidades;</li>
+        <li>quando houver, dados do SmartRent dos últimos 90 dias: ocupação e diária média praticada do próprio imóvel e,
+          havendo pelo menos 3 anúncios semelhantes (mesmo tipo e cidade), a mediana e a faixa da diária anunciada, a
+          ocupação e a diária média deles, sempre somados, sem identificar nenhum anúncio.</li>
+      </ul>
+      <p>Esses dados da plataforma não substituem a referência: só orientam o ajuste dentro do limite. Título, descrição, rua,
+        número e CEP do imóvel não são enviados.</p>
+      <p>A sugestão de diária única vale para o mês da data de hoje mais 15 dias. Fora de Canasvieiras não há dados de mercado
+        e a sugestão vem só da IA, com os mesmos atributos e dados da plataforma.</p>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 space-y-2">
+      <h3 class="font-bold text-slate-900">Teste com o ano em curso</h3>
+      <p id="textoRetrospectivo" class="text-slate-600">Carregando...</p>
+      <div class="overflow-x-auto"><table id="tabelaRetrospectivo" class="w-full text-xs text-right tabular-nums"></table></div>
+      <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">Não é uma validação independente: o cenário
+        provável usa a variação medida no próprio período comparado. A precisão para meses futuros ainda não foi medida.</p>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 space-y-2">
+      <h3 class="font-bold text-slate-900">Limitações</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Só aparecem anúncios do Airbnb (apartamentos e casas inteiros). Reservas do Booking e diretas ficam de fora.</li>
+        <li>A diária não inclui taxa de limpeza nem desconta a comissão. O preço do calendário pode ficar cerca de 5% acima do pago.</li>
+        <li>Faturamento típico é uma mediana de mercado: metade dos anúncios fatura mais e metade menos.</li>
+        <li>O recorte mensal por número de quartos não está no relatório: é derivado da proporção anual.</li>
+        <li>A variação de janeiro a setembro de 2026 é aplicada a todos os meses.</li>
+        <li>Os dados vão até setembro de 2026. Atualizá-los exige uma nova carga no banco.</li>
+        <li>Nenhum número é promessa de resultado.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
+    <p>SmartRent B2B © 2026 • Operação Canasvieiras • Projeto Acadêmico</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header-auth.js"></script>
+  <script src="js/navegacao.js"></script>
+  <script src="js/aviso-restricao.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/metodologia.js"></script>
+  <script>lucide.createIcons();</script>
+  <script src="/js/telemetria.js" defer></script>
+</body>
+
+</html>

@@ -14,6 +14,8 @@
     .borrao { filter: blur(4px); user-select: none; -webkit-user-select: none; cursor: not-allowed; }
     .chat-area { height: calc(100vh - 4rem - 2rem); min-height: 28rem; }
     @media (min-width: 768px) { .chat-area { height: calc(100vh - 4rem - 5rem); } }
+    /* Abaixo de 900px o cabecalho tem duas linhas (marca e menu): o chat desconta essa altura para o campo ficar na tela. */
+    @media (max-width: 899px) { .chat-area { height: calc(100vh - 8.5rem); height: calc(100dvh - 8.5rem); } }
   </style>
 </head>
 
@@ -51,6 +53,14 @@
             </select>
           </label>
         </div>
+        <!-- Assistente de mercado: item fixo, so para gestor (nao e uma conversa do SmartChat). -->
+        <button type="button" id="btnAssistente" class="hidden w-full text-left items-center gap-3 p-3 border-b border-slate-200 hover:bg-slate-50">
+          <span class="w-11 h-11 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-5 h-5"></i></span>
+          <span class="min-w-0">
+            <span class="block font-bold text-sm text-slate-900">Assistente de mercado</span>
+            <span class="block text-xs text-slate-500 truncate">Fixado · perguntas sobre Canasvieiras</span>
+          </span>
+        </button>
         <div id="listaCarregando" class="p-6 text-center text-xs text-slate-500">Carregando conversas...</div>
         <p id="listaErro" class="hidden m-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"></p>
         <div id="listaVazia" class="hidden p-8 text-center text-sm text-slate-500"></div>
@@ -63,6 +73,35 @@
           <i data-lucide="message-circle" class="w-12 h-12 mb-3"></i>
           <p class="text-sm font-semibold text-slate-500">Selecione uma conversa</p>
           <p class="text-xs mt-1">O SmartChat é o canal para tratar tudo sobre a reserva sem sair da plataforma.</p>
+        </div>
+
+        <div id="assistente" class="hidden flex-1 flex-col min-h-0">
+          <div class="flex items-center gap-3 px-3 sm:px-4 py-3 border-b border-slate-200 bg-white">
+            <button type="button" id="assVoltar" class="md:hidden p-1.5 rounded-lg hover:bg-slate-100" aria-label="Voltar para a lista">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold text-slate-900 text-sm truncate">Assistente de mercado</span>
+              <span class="block text-[11px] text-slate-500 truncate"><a class="underline" href="/mercado.html">Ver a página Mercado</a></span>
+            </span>
+            <button type="button" id="assLimpar" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40" disabled>Limpar conversa</button>
+          </div>
+          <!-- Aviso fixo sobre o envio a IA; o texto vem do servidor (provisorio, pendente de revisao juridica). -->
+          <p id="assAviso" role="note" class="shrink-0 max-h-16 sm:max-h-24 overflow-y-auto px-3 sm:px-5 py-2 text-[11px] text-amber-900 bg-amber-100 border-b border-amber-300"></p>
+          <div id="assMensagens" class="flex-1 overflow-y-auto px-3 sm:px-5 py-4 space-y-2 bg-slate-50" aria-live="polite"></div>
+          <form id="assForm" class="border-t border-slate-200 bg-white p-3 space-y-2" novalidate>
+            <p id="assRestricao" class="hidden text-xs text-amber-900 bg-amber-50 border border-amber-300 rounded-lg px-3 py-2" role="alert"></p>
+            <div id="assSugestoes" class="flex gap-2 overflow-x-auto sm:flex-wrap"></div>
+            <div class="flex items-end gap-2">
+              <label class="flex-1">
+                <span class="sr-only">Pergunta ao assistente</span>
+                <textarea id="assTexto" rows="1" maxlength="500" placeholder="Pergunte sobre o mercado" class="w-full resize-none bg-slate-50 border border-slate-300 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 max-h-32"></textarea>
+              </label>
+              <button type="submit" id="assEnviar" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-3 disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Enviar pergunta">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </form>
         </div>
 
         <div id="conversa" class="hidden flex-1 flex flex-col min-h-0">
@@ -127,6 +166,7 @@
   <script src="js/navegacao.js"></script>
   <script src="js/aviso-restricao.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/assistente.js"></script>
   <script src="js/smartchat.js"></script>
   <script>lucide.createIcons();</script>
   <script src="/js/telemetria.js" defer></script>

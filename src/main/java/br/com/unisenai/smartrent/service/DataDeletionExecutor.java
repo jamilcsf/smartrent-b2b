@@ -6,6 +6,9 @@ package br.com.unisenai.smartrent.service;
  * reservas, conversas e logs depende de definicao do setor juridico. Enquanto nao houver um
  * bean desta interface, {@link DataDeletionReviewService#concluir} recusa a conclusao e
  * nenhum dado e tocado.
+ *
+ * <p>Ao implementar, incluir tambem o historico do assistente de mercado ({@code assistente_mensagens}) e o
+ * registro de avisos de mercado ({@code mercado_alertas_enviados}), ambos ligados ao usuario.
  */
 public interface DataDeletionExecutor {
 

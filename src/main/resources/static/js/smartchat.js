@@ -212,14 +212,46 @@
       try { c = await Api.get('/api/smartchat/conversas/' + id); } catch (e) { UI.toast(e.message, 'erro'); return; }
     }
     S.atual = c; S.mensagens = []; S.ultimoId = null; S.perfilAberto = false;
+    esconderAssistente();
     $('semConversa').classList.add('hidden');
     $('conversa').classList.remove('hidden');
     cabecalho();
     renderLista();
     mostrarVista('conversa');
-    try { var u = new URL(location.href); u.searchParams.delete('imovel'); u.searchParams.delete('reserva'); u.searchParams.set('conversa', id); history.replaceState(null, '', u.toString()); } catch (e) { /* url opcional */ }
+    try { var u = new URL(location.href); u.searchParams.delete('imovel'); u.searchParams.delete('reserva'); u.searchParams.delete('assistente'); u.searchParams.set('conversa', id); history.replaceState(null, '', u.toString()); } catch (e) { /* url opcional */ }
     await carregarMensagens(true);
     $('texto').focus();
+  }
+
+  // ------------------------------------------------------------------ assistente de mercado (painel próprio)
+
+  function esconderAssistente() {
+    var painel = $('assistente');
+    if (painel.classList.contains('hidden')) { return; }
+    painel.classList.add('hidden');
+    painel.classList.remove('flex');
+    if (global.Assistente) { global.Assistente.fechado(); }
+  }
+
+  function voltarParaLista() {
+    S.atual = null;
+    esconderAssistente();
+    $('conversa').classList.add('hidden');
+    $('semConversa').classList.remove('hidden');
+    mostrarVista('lista');
+    renderLista();
+  }
+
+  /** Coloca o painel do assistente no lugar da conversa aberta. */
+  function mostrarAssistente() {
+    S.atual = null;
+    S.perfilAberto = false;
+    $('conversa').classList.add('hidden');
+    $('semConversa').classList.add('hidden');
+    $('assistente').classList.remove('hidden');
+    $('assistente').classList.add('flex');
+    renderLista();
+    mostrarVista('conversa');
   }
 
   // ------------------------------------------------------------------ envio
@@ -414,6 +446,7 @@
       }
     } catch (e) { UI.toast(e.message, 'erro'); }
     if (p.get('conversa')) { return abrirConversa(p.get('conversa')); }
+    if (p.get('assistente') && Auth.isGestor() && global.Assistente) { return global.Assistente.abrir(); }
     mostrarVista('lista');
   }
 
@@ -427,7 +460,7 @@
       if (b) { abrirConversa(b.dataset.conversa); }
     });
     $('selImovel').addEventListener('change', function () { S.filtro = this.value; carregarLista(); });
-    $('btnVoltar').addEventListener('click', function () { S.atual = null; $('conversa').classList.add('hidden'); $('semConversa').classList.remove('hidden'); mostrarVista('lista'); renderLista(); });
+    $('btnVoltar').addEventListener('click', voltarParaLista);
     $('btnPerfil').addEventListener('click', abrirPerfil);
     $('btnFecharPerfil').addEventListener('click', fecharPerfil);
     $('perfilCorpo').addEventListener('click', function (e) {
@@ -448,6 +481,8 @@
     conectar();
     if (global.lucide) { global.lucide.createIcons(); }
   }
+
+  global.SmartChat = { mostrarAssistente: mostrarAssistente, voltarParaLista: voltarParaLista };
 
   document.addEventListener('DOMContentLoaded', iniciar);
 })(window);
