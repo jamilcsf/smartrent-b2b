@@ -30,6 +30,7 @@
     '/cadastro.html': 'Cadastro', '/dashboard.html': 'Painel do gestor', '/estatisticas.html': 'Dashboard (estatísticas)',
     '/reserva.html': 'Minhas reservas', '/reservas.html': 'Reservas (gestão)', '/smartchat.html': 'SmartChat',
     '/perfil.html': 'Meu perfil', '/verificar-email.html': 'Verificar e-mail',
+    '/mercado.html': 'Mercado em Canasvieiras', '/metodologia.html': 'Fontes e metodologia',
     '/confirmar-email.html': 'Confirmar e-mail', '/cancelar-exclusao.html': 'Cancelar exclusão de dados'
   };
   // Rótulo apenas (não é link): o nome do formulário é montado por partes porque o teste CT812 proíbe esse nome literal fora do Painel do gestor.

@@ -4,6 +4,7 @@ import br.com.unisenai.smartrent.dto.SugestaoPrecoLoteResponse;
 import br.com.unisenai.smartrent.model.Imovel;
 import br.com.unisenai.smartrent.model.Usuario;
 import br.com.unisenai.smartrent.service.erro.ValidacaoAnuncioException;
+import br.com.unisenai.smartrent.service.mercado.Estrategia;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,7 +13,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 
 /**
- * Sugestao de preco por IA em lote, a partir do Painel do Gestor.
+ * Sugestao de preco em lote (mercado e IA), a partir do Painel do Gestor.
  *
  * <p>So le e sugere: nenhuma sugestao e gravada. Confirmar e uma acao
  * explicita do gestor sobre cada imovel (rota de preco, origem IA).
@@ -23,15 +24,16 @@ public class PrecificacaoLoteService {
     static final int MAXIMO_POR_LOTE = 20;
 
     private final ImovelAcesso acesso;
-    private final PricingSuggestionService pricing;
+    private final PrecificacaoMercadoService precificacao;
 
-    public PrecificacaoLoteService(ImovelAcesso acesso, PricingSuggestionService pricing) {
+    public PrecificacaoLoteService(ImovelAcesso acesso, PrecificacaoMercadoService precificacao) {
         this.acesso = acesso;
-        this.pricing = pricing;
+        this.precificacao = precificacao;
     }
 
     @Transactional(readOnly = true)
-    public SugestaoPrecoLoteResponse sugerir(Usuario gestor, List<Long> ids) {
+    public SugestaoPrecoLoteResponse sugerir(Usuario gestor, List<Long> ids, Estrategia estrategia) {
+        Estrategia escolhida = estrategia == null ? Estrategia.MERCADO : estrategia;
         acesso.exigirGestor(gestor);
         if (ids == null || ids.isEmpty()) {
             throw new ValidacaoAnuncioException("Selecione ao menos um imóvel.");
@@ -48,23 +50,30 @@ public class PrecificacaoLoteService {
         List<SugestaoPrecoLoteResponse.Item> itens = new ArrayList<>();
         for (Imovel i : imoveis) {
             if (!i.getStatus().prePublicacao()) {
-                itens.add(item(i, null, null, null,
-                        "A sugestão por IA vale para imóveis em pré-publicação. Altere o preço pela edição do anúncio."));
+                itens.add(falha(i, "A sugestão de preço vale para imóveis em pré-publicação. "
+                        + "Altere o preço pela edição do anúncio."));
                 continue;
             }
             try {
-                var s = pricing.sugerir(i);
-                itens.add(item(i, s.valor(), s.justificativa(), s.modelo(), null));
+                itens.add(sugestao(i, precificacao.sugerir(i, escolhida)));
             } catch (PricingSuggestionService.PricingIndisponivelException e) {
-                itens.add(item(i, null, null, null, e.getMessage()));
+                itens.add(falha(i, e.getMessage()));
             }
         }
         return new SugestaoPrecoLoteResponse(itens);
     }
 
-    private static SugestaoPrecoLoteResponse.Item item(Imovel i, java.math.BigDecimal valor, String justificativa,
-                                                       String modelo, String erro) {
+    private static SugestaoPrecoLoteResponse.Item sugestao(Imovel i, PrecificacaoMercadoService.Resultado r) {
+        var ref = r.referencia();
+        var referencia = ref == null ? null : new SugestaoPrecoLoteResponse.Referencia(ref.mes().toString(),
+                ref.valor(), ref.estrategia().name(), ref.grupo().rotulo(), r.ajustePercentual(),
+                r.ajusteLimitado(), ref.tipoAproximado());
         return new SugestaoPrecoLoteResponse.Item(i.getId(), i.getTitulo(), i.getStatus(),
-                i.getValorDiariaBase(), valor, justificativa, modelo, erro);
+                i.getValorDiariaBase(), r.valor(), r.justificativa(), r.modelo(), r.origem(), referencia, null);
+    }
+
+    private static SugestaoPrecoLoteResponse.Item falha(Imovel i, String erro) {
+        return new SugestaoPrecoLoteResponse.Item(i.getId(), i.getTitulo(), i.getStatus(),
+                i.getValorDiariaBase(), null, null, null, null, null, erro);
     }
 }

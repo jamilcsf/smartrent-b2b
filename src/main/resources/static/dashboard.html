@@ -71,16 +71,20 @@
 
       <section id="aba-pre" class="space-y-4 hidden"></section>
 
-    <!-- Sugestão de preço por IA para imóveis em pré-publicação (somente gestores) -->
+    <!-- Sugestão de preço (mercado + IA) para imóveis em pré-publicação (somente gestores) -->
     <div id="ia-preco" class="hidden bg-white border border-slate-200 p-6 sm:p-8 rounded-2xl shadow-sm space-y-5">
       <div class="border-b border-slate-100 pb-4">
         <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
           <i data-lucide="sparkles" class="w-5 h-5 text-blue-600"></i>
-          Sugestão de preço por IA: imóveis em pré-publicação
+          Sugestão de preço: imóveis em pré-publicação
         </h3>
-        <p class="text-xs text-slate-500 mt-1">Selecione os imóveis e peça a sugestão. A IA considera tipo, localização, área,
-          características e a época do ano; <b>ela só sugere</b>: nada é salvo até você revisar e confirmar. A primeira
-          confirmação de preço inicia a janela de pré-publicação e alterações seguintes não a reiniciam.</p>
+        <p class="text-xs text-slate-500 mt-1">Selecione os imóveis e peça a sugestão. Em Canasvieiras, a base é a referência
+          de mercado do mês e do número de quartos, e a IA a ajusta em até 15% pelas características do imóvel. Em outros
+          bairros não há dados de mercado e a sugestão vem só da IA. <b>É só uma sugestão</b>: nada é salvo até você revisar
+          e confirmar. A primeira confirmação de preço inicia a janela de pré-publicação e alterações seguintes não a reiniciam.</p>
+        <a href="/mercado.html" class="inline-flex items-center gap-1 mt-2 text-xs font-bold text-blue-700 underline">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Ver o mercado de Canasvieiras e a previsão de 12 meses
+        </a>
       </div>
       <div id="iaCarregando" class="text-xs text-slate-500">Carregando seus imóveis...</div>
       <div id="iaVazio" class="hidden text-xs text-slate-500 bg-slate-50 border border-dashed border-slate-300 rounded-xl p-6 text-center">
@@ -91,13 +95,20 @@
           <table class="w-full text-xs text-left">
             <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
               <tr><th class="p-3 w-10"><input type="checkbox" id="iaTodos" class="accent-blue-600" aria-label="Selecionar todos"></th>
-                  <th class="p-3">Imóvel</th><th class="p-3">Situação</th><th class="p-3">Valor atual</th><th class="p-3">Sugestão da IA</th><th class="p-3">Ação</th></tr>
+                  <th class="p-3">Imóvel</th><th class="p-3">Situação</th><th class="p-3">Valor atual</th><th class="p-3">Sugestão</th><th class="p-3">Ação</th></tr>
             </thead>
             <tbody id="iaTabela" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-          <button type="button" id="iaSugerir" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs disabled:opacity-40 disabled:cursor-not-allowed" disabled>Sugerir preço com IA</button>
+          <label class="text-xs font-semibold text-slate-600">Estratégia
+            <select id="iaEstrategia" class="ml-1 bg-white border border-slate-300 rounded-lg p-2 text-xs">
+              <option value="OCUPAR">Ocupar mais (−10%)</option>
+              <option value="MERCADO" selected>Mercado</option>
+              <option value="PREMIUM">Premium (+15%)</option>
+            </select>
+          </label>
+          <button type="button" id="iaSugerir" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs disabled:opacity-40 disabled:cursor-not-allowed" disabled>Sugerir preço</button>
           <span id="iaStatus" class="text-xs text-slate-500"></span>
         </div>
       </div>

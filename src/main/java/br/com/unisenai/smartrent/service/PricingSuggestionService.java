@@ -1,6 +1,7 @@
 package br.com.unisenai.smartrent.service;
 
 import br.com.unisenai.smartrent.model.Imovel;
+import br.com.unisenai.smartrent.service.mercado.ReferenciaPreco;
 
 import java.math.BigDecimal;
 
@@ -20,6 +21,14 @@ public interface PricingSuggestionService {
      *                                      e apropriada para exibir ao gestor
      */
     Sugestao sugerir(Imovel imovel);
+
+    /**
+     * Ajusta uma diaria de referencia de mercado pelas caracteristicas do imovel. Quem chama limita o quanto
+     * o valor pode se afastar da referencia.
+     *
+     * @throws PricingIndisponivelException nas mesmas condicoes de {@link #sugerir}
+     */
+    Sugestao ajustar(Imovel imovel, ReferenciaPreco referencia);
 
     record Sugestao(BigDecimal valor, String justificativa, String modelo) {
     }

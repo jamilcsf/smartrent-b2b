@@ -2,6 +2,7 @@ package br.com.unisenai.smartrent.service;
 
 import br.com.unisenai.smartrent.model.Endereco;
 import br.com.unisenai.smartrent.model.Imovel;
+import br.com.unisenai.smartrent.service.mercado.ReferenciaPreco;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
@@ -48,6 +49,14 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
             + "Responda SOMENTE com um objeto JSON no formato "
             + "{\"valor\": <número, diária em reais>, \"justificativa\": \"<até 300 caracteres, em português>\"}.";
 
+    private static final String SISTEMA_AJUSTE = "Você ajusta uma diária de referência de aluguel por temporada "
+            + "calculada a partir de dados de mercado de Canasvieiras, Florianópolis. A referência já considera o mês, "
+            + "o número de quartos e a estratégia de preço: não a altere por esses motivos. Ajuste no máximo "
+            + PrecificacaoMercadoService.AJUSTE_MAXIMO_PERCENTUAL + "% para cima ou para baixo, considerando apenas "
+            + "área, banheiros, vagas de garagem, limite de hóspedes e comodidades. Não cite números de mercado que "
+            + "não foram informados. Responda SOMENTE com um objeto JSON no formato "
+            + "{\"valor\": <número, diária em reais>, \"justificativa\": \"<até 300 caracteres, em português>\"}.";
+
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
     private final String apiKey;
@@ -84,6 +93,17 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
 
     @Override
     public Sugestao sugerir(Imovel imovel) {
+        return consultar(SISTEMA, descrever(imovel));
+    }
+
+    @Override
+    public Sugestao ajustar(Imovel imovel, ReferenciaPreco referencia) {
+        return consultar(SISTEMA_AJUSTE, descrever(imovel)
+                + "Referência de mercado para " + referencia.mes() + " (estratégia "
+                + referencia.estrategia().rotulo() + "): R$ " + referencia.valor().toPlainString() + "\n");
+    }
+
+    private Sugestao consultar(String sistema, String pedido) {
         if (apiKey == null || apiKey.isBlank()) {
             throw new PricingIndisponivelException(
                     "A sugestão por IA não está configurada neste ambiente. Defina o valor manualmente.");
@@ -99,8 +119,8 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
                             "temperature", 0.2,
                             "response_format", Map.of("type", "json_object"),
                             "messages", List.of(
-                                    Map.of("role", "system", "content", SISTEMA),
-                                    Map.of("role", "user", "content", descrever(imovel)))))
+                                    Map.of("role", "system", "content", sistema),
+                                    Map.of("role", "user", "content", pedido))))
                     .retrieve()
                     .body(String.class);
         } catch (RestClientException e) {

@@ -9,6 +9,11 @@ import br.com.unisenai.smartrent.model.enums.PapelUsuario;
 import br.com.unisenai.smartrent.model.enums.StatusAnuncio;
 import br.com.unisenai.smartrent.model.enums.TipoImovel;
 import br.com.unisenai.smartrent.repository.ImovelRepository;
+import br.com.unisenai.smartrent.repository.MercadoRepository;
+import br.com.unisenai.smartrent.service.mercado.Estrategia;
+import br.com.unisenai.smartrent.service.mercado.GrupoQuartos;
+import br.com.unisenai.smartrent.service.mercado.MotorPrevisao;
+import br.com.unisenai.smartrent.service.mercado.ReferenciaPreco;
 import br.com.unisenai.smartrent.service.erro.AcessoNegadoException;
 import br.com.unisenai.smartrent.service.erro.ValidacaoAnuncioException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -167,12 +172,45 @@ class PrecificacaoIaTest {
         assertTrue(erro.getMessage().contains("não está configurada"));
     }
 
+    @Test
+    @DisplayName("CT1229 - No ajuste vao a referencia de mercado e os atributos; nenhum dado sensivel")
+    void ajusteDeReferencia() {
+        servidor.expect(requestTo(BASE + "/chat/completions"))
+                .andExpect(content().string(org.hamcrest.Matchers.allOf(
+                        org.hamcrest.Matchers.containsString("Referência de mercado para 2026-12"),
+                        org.hamcrest.Matchers.containsString("791.62"),
+                        org.hamcrest.Matchers.containsString("no máximo 15%"),
+                        org.hamcrest.Matchers.containsString("Piscina"),
+                        org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Rua Secreta")),
+                        org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("88054")),
+                        org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("99999")),
+                        org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("dados pessoais")))))
+                .andRespond(withSuccess(resposta("{\"valor\": 810, \"justificativa\": \"ok\"}"),
+                        MediaType.APPLICATION_JSON));
+
+        var s = provider.ajustar(imovel, new ReferenciaPreco(java.time.YearMonth.of(2026, 12), Estrategia.MERCADO,
+                new BigDecimal("791.62"), new BigDecimal("1.31"), GrupoQuartos.DOIS, false));
+
+        assertEquals(new BigDecimal("810.00"), s.valor());
+        servidor.verify();
+    }
+
     // ------------------------------------------------------------------- lote
 
     @Mock
     private ImovelRepository imovelRepository;
     @Mock
     private PricingSuggestionService pricing;
+
+    @Mock
+    private MercadoRepository mercadoRepository;
+
+    /** Os imoveis destes testes nao tem endereco: ficam fora da area com dados e seguem direto para a IA. */
+    private PrecificacaoLoteService lote() {
+        var precificacao = new PrecificacaoMercadoService(mercadoRepository, new MotorPrevisao(), pricing,
+                new RelogioFalso(LocalDateTime.of(2026, 1, 15, 9, 0)));
+        return new PrecificacaoLoteService(new ImovelAcesso(imovelRepository), precificacao);
+    }
 
     private Usuario gestor() {
         Usuario u = new Usuario();
@@ -201,8 +239,8 @@ class PrecificacaoIaTest {
         when(pricing.sugerir(a)).thenReturn(new PricingSuggestionService.Sugestao(new BigDecimal("350.00"), "ok", "m"));
         when(pricing.sugerir(b)).thenThrow(new PricingSuggestionService.PricingIndisponivelException("IA fora do ar"));
 
-        var resposta = new PrecificacaoLoteService(new ImovelAcesso(imovelRepository), pricing)
-                .sugerir(g, List.of(1L, 2L, 3L));
+        var resposta = lote()
+                .sugerir(g, List.of(1L, 2L, 3L), null);
 
         List<SugestaoPrecoLoteResponse.Item> itens = resposta.itens();
         assertEquals(new BigDecimal("350.00"), itens.get(0).valorSugerido());
@@ -220,7 +258,7 @@ class PrecificacaoIaTest {
         Imovel a = imovelDe(1L, g, StatusAnuncio.PRE_PUBLICACAO_SEM_PRECO);
         when(pricing.sugerir(a)).thenReturn(new PricingSuggestionService.Sugestao(new BigDecimal("350.00"), "ok", "m"));
 
-        new PrecificacaoLoteService(new ImovelAcesso(imovelRepository), pricing).sugerir(g, List.of(1L));
+        lote().sugerir(g, List.of(1L), null);
 
         assertNull(a.getValorDiariaBase());
         assertEquals(StatusAnuncio.PRE_PUBLICACAO_SEM_PRECO, a.getStatus());
@@ -239,17 +277,17 @@ class PrecificacaoIaTest {
         imovelDe(2L, outro, StatusAnuncio.PRE_PUBLICACAO_SEM_PRECO);
 
         assertThrows(AcessoNegadoException.class, () ->
-                new PrecificacaoLoteService(new ImovelAcesso(imovelRepository), pricing).sugerir(g, List.of(1L, 2L)));
+                lote().sugerir(g, List.of(1L, 2L), null));
         verifyNoInteractions(pricing);
     }
 
     @Test
     @DisplayName("CT199 - Lote vazio ou acima do maximo e recusado")
     void limitesDoLote() {
-        var service = new PrecificacaoLoteService(new ImovelAcesso(imovelRepository), pricing);
-        assertThrows(ValidacaoAnuncioException.class, () -> service.sugerir(gestor(), List.of()));
-        assertThrows(ValidacaoAnuncioException.class, () -> service.sugerir(gestor(), null));
+        var service = lote();
+        assertThrows(ValidacaoAnuncioException.class, () -> service.sugerir(gestor(), List.of(), null));
+        assertThrows(ValidacaoAnuncioException.class, () -> service.sugerir(gestor(), null, null));
         List<Long> muitos = java.util.stream.LongStream.rangeClosed(1, 21).boxed().toList();
-        assertThrows(ValidacaoAnuncioException.class, () -> service.sugerir(gestor(), muitos));
+        assertThrows(ValidacaoAnuncioException.class, () -> service.sugerir(gestor(), muitos, null));
     }
 }

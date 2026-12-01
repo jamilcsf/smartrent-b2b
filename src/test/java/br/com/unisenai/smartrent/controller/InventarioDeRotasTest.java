@@ -36,6 +36,7 @@ class InventarioDeRotasTest {
             Map.entry("FotoPerfilController", PUBLICA),            // nome de arquivo imprevisivel
             Map.entry("GestorImovelController", GESTOR),
             Map.entry("ImovelController", PUBLICA),                // catalogo
+            Map.entry("MercadoController", GESTOR),                // /api/gestor/mercado: dados de terceiros e previsao
             Map.entry("MidiaPublicaController", PUBLICA),          // midias do catalogo (chave UUID)
             Map.entry("ModeracaoController", ADMIN),               // denuncias, decisoes automaticas, suspensao, avisos
             Map.entry("NotificacaoController", GESTOR),

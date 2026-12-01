@@ -1,5 +1,6 @@
 package br.com.unisenai.smartrent.dto;
 
+import br.com.unisenai.smartrent.model.enums.OrigemCalculoPreco;
 import br.com.unisenai.smartrent.model.enums.StatusAnuncio;
 
 import java.math.BigDecimal;
@@ -20,6 +21,23 @@ public record SugestaoPrecoLoteResponse(List<Item> itens) {
             BigDecimal valorSugerido,
             String justificativa,
             String modelo,
+            OrigemCalculoPreco origem,
+            Referencia referencia,
             String erro) {
+    }
+
+    /**
+     * Referencia de mercado por tras da sugestao (nula fora da area coberta).
+     *
+     * @param mes "2026-12": mes para o qual o valor vale
+     */
+    public record Referencia(
+            String mes,
+            BigDecimal valor,
+            String estrategia,
+            String grupo,
+            BigDecimal ajustePercentual,
+            boolean ajusteLimitado,
+            boolean tipoAproximado) {
     }
 }
