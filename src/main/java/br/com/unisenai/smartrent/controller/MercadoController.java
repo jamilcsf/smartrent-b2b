@@ -2,6 +2,7 @@ package br.com.unisenai.smartrent.controller;
 
 import br.com.unisenai.smartrent.dto.MercadoDtos;
 import br.com.unisenai.smartrent.model.Usuario;
+import br.com.unisenai.smartrent.service.AlertaMercadoService;
 import br.com.unisenai.smartrent.service.MercadoService;
 import br.com.unisenai.smartrent.service.mercado.Estrategia;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -9,6 +10,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 /**
  * Mercado de Canasvieiras e previsao de preco. So gestor e admin (SecurityConfig: {@code /api/gestor/**}): os
@@ -20,8 +23,16 @@ public class MercadoController {
 
     private final MercadoService service;
 
-    public MercadoController(MercadoService service) {
+    private final AlertaMercadoService alertas;
+
+    public MercadoController(MercadoService service, AlertaMercadoService alertas) {
         this.service = service;
+        this.alertas = alertas;
+    }
+
+    @GetMapping("/alertas")
+    public List<MercadoDtos.AlertaMercado> alertas(@AuthenticationPrincipal Usuario gestor) {
+        return alertas.listar(gestor);
     }
 
     @GetMapping

@@ -1,10 +1,21 @@
 # Mercado em Canasvieiras: dados, análise preditiva e fontes
 
-Data: 30/11/2026 · Situação: **aprovado**. Fase 1 implementada e verificada em 01/12/2026; fases 2 e 3 pendentes.
+Data: 30/11/2026 · Situação: **aprovado**. Fases 1 e 2 implementadas e verificadas em 01/12/2026; fase 3 pendente.
 
 Acréscimos feitos na implementação da fase 1: origem `MODELO_MERCADO` na sugestão e `MERCADO` no histórico
 de preço (migration `V24`), para não registrar como IA um valor calculado sem ela; menu só com ícones em
 telas médias (o item "Mercado" fazia o cabeçalho do admin quebrar).
+
+Decisões tomadas na implementação da fase 2, aprovadas pelo usuário em 01/12/2026:
+
+- O simulador mostra, além da conta diária × noites com a referência, o faturamento típico (mediana) e avisa
+  que a conta fica bem acima dele (80% num imóvel de 2 quartos): a ocupação da fonte considera só noites
+  abertas, e a diária é média enquanto o faturamento típico é mediana.
+- O preço da diária do imóvel **não** é enviado à IA do assistente; o bairro também não, só se está em
+  Canasvieiras.
+- E-mail não verificado também impede perguntar ao assistente, como no envio do SmartChat.
+- O histórico é gravado já com e-mails e telefones mascarados.
+- A altura do chat em telas pequenas passou a descontar o cabeçalho de duas linhas (o campo ficava cortado).
 
 Marcação usada: **[U]** decisão do usuário; **[C]** escolha de quem escreveu o documento, a confirmar.
 

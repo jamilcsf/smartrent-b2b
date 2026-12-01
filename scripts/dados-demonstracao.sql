@@ -22,6 +22,8 @@
 -- As datas das reservas se ajustam ao dia em que o script roda.
 -- =====================================================================
 
+delete from assistente_mensagens;
+delete from mercado_alertas_enviados;
 delete from comunicados;
 delete from moderacao_acoes;
 delete from alertas_internos;

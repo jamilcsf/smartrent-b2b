@@ -6,6 +6,7 @@ import br.com.unisenai.smartrent.model.enums.PapelUsuario;
 import br.com.unisenai.smartrent.repository.UsuarioRepository;
 import br.com.unisenai.smartrent.security.JwtAuthenticationFilter;
 import br.com.unisenai.smartrent.security.JwtService;
+import br.com.unisenai.smartrent.service.AlertaMercadoService;
 import br.com.unisenai.smartrent.service.MercadoService;
 import br.com.unisenai.smartrent.service.erro.AcessoOcultoException;
 import br.com.unisenai.smartrent.service.mercado.Estrategia;
@@ -38,6 +39,7 @@ class MercadoAutorizacaoTest {
 
     @Autowired private MockMvc mockMvc;
     @MockBean private MercadoService servico;
+    @MockBean private AlertaMercadoService alertas;
     @MockBean private JwtService jwtService;
     @MockBean private UsuarioRepository usuarioRepository;
 
@@ -61,11 +63,11 @@ class MercadoAutorizacaoTest {
     @Test
     @DisplayName("CT1230 - Visitante recebe 401 e cliente 403 no painel e na previsao")
     void semPapelDeGestor() throws Exception {
-        for (String url : new String[]{PAINEL, PREVISAO}) {
+        for (String url : new String[]{PAINEL, PREVISAO, PAINEL + "/alertas"}) {
             mockMvc.perform(get(url)).andExpect(status().isUnauthorized());
             mockMvc.perform(get(url).header("Authorization", "Bearer token-cliente")).andExpect(status().isForbidden());
         }
-        verifyNoInteractions(servico);
+        verifyNoInteractions(servico, alertas);
     }
 
     @Test
@@ -75,6 +77,7 @@ class MercadoAutorizacaoTest {
         mockMvc.perform(get(PAINEL).header("Authorization", "Bearer token-admin")).andExpect(status().isOk());
         mockMvc.perform(get(PREVISAO).header("Authorization", "Bearer token-gestor")).andExpect(status().isOk());
         verify(servico).previsao(any(), eq(7L), eq(Estrategia.MERCADO));
+        mockMvc.perform(get(PAINEL + "/alertas").header("Authorization", "Bearer token-gestor")).andExpect(status().isOk());
     }
 
     @Test

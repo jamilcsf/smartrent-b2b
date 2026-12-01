@@ -27,6 +27,7 @@ class InventarioDeRotasTest {
 
     private static final Map<String, String> ESPERADO = Map.ofEntries(
             Map.entry("AdminController", ADMIN),                   // painel de admin e mapas de calor
+            Map.entry("AssistenteController", GESTOR),             // /api/gestor/assistente: historico so do proprio
             Map.entry("AuthController", MISTA),                    // login/cadastro publicos, /me autenticado
             Map.entry("CalendarioController", GESTOR),             // /api/gestor/**
             Map.entry("ComunicadoController", AUTENTICADA),        // avisos da administracao: so os proprios

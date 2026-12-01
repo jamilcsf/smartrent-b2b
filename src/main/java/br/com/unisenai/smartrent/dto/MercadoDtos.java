@@ -1,5 +1,6 @@
 package br.com.unisenai.smartrent.dto;
 
+import br.com.unisenai.smartrent.model.enums.TipoAlertaMercado;
 import br.com.unisenai.smartrent.repository.MercadoRepository;
 import br.com.unisenai.smartrent.service.mercado.PrevisaoMes;
 
@@ -61,6 +62,16 @@ public final class MercadoDtos {
             PrevisaoMes.Valores conservador,
             PrevisaoMes.Valores provavel,
             PrevisaoMes.Valores otimista) {
+    }
+
+    /**
+     * Aviso de mercado ao gestor.
+     *
+     * @param imovelId      nulo no aviso que nao e de um imovel
+     * @param mesReferencia "2026-12": o mes de que o aviso fala
+     */
+    public record AlertaMercado(TipoAlertaMercado tipo, Long imovelId, String mesReferencia, String titulo,
+                                String mensagem, String link) {
     }
 
     /** Soma dos 12 meses de faturamento tipico, por cenario. */

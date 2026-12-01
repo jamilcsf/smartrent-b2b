@@ -22,6 +22,10 @@ public interface ImovelRepository extends JpaRepository<Imovel, Long>, JpaSpecif
     @Query("select new br.com.unisenai.smartrent.dto.TelemetriaDtos$ContagemRotulo(str(i.status), count(i)) from Imovel i group by i.status")
     List<ContagemRotulo> contagemPorStatus();
 
+    /** Quem tem ao menos um imovel ativo (para a rotina de avisos de mercado). */
+    @Query("select distinct i.usuario.id from Imovel i where i.ativo = true")
+    List<Long> idsDeDonosDeImoveisAtivos();
+
 
     /*
      * As comodidades sao uma colecao LAZY e a aplicacao roda com

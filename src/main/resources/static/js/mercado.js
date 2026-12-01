@@ -1,5 +1,5 @@
 /**
- * Tela "Mercado": painel de Canasvieiras e previsão de 12 meses por imóvel.
+ * Tela "Mercado": painel de Canasvieiras e previsão de 12 meses por imóvel (o simulador está em simulador.js).
  *
  * Os números vêm prontos do servidor (GET /api/gestor/mercado e /previsao); aqui só há apresentação.
  * Valor lido do gráfico do relatório ou derivado por cálculo leva "≈". Nada é gravado.
@@ -15,6 +15,7 @@
   var CINZA = '#64748b';
   var ESTILO_ANO = { 2023: { cor: VIOLETA, traco: [6, 4] }, 2025: { cor: AZUL, traco: [] }, 2026: { cor: LARANJA, traco: [2, 3] } };
 
+  var ABAS = ['mercado', 'previsao', 'simulador'];
   var graficos = {};
   var carregouImoveis = false;
   var pedidoPrevisao = 0;
@@ -266,15 +267,17 @@
       b.classList.toggle('border-transparent', !ativa);
       b.classList.toggle('text-slate-500', !ativa);
     });
-    $('aba-mercado').classList.toggle('hidden', nome !== 'mercado');
-    $('aba-previsao').classList.toggle('hidden', nome !== 'previsao');
+    ABAS.forEach(function (a) { $('aba-' + a).classList.toggle('hidden', a !== nome); });
     if (nome === 'previsao') { carregarImoveis(); }
+    if (nome === 'simulador') { global.Simulador.abrir(); }
   }
 
   async function iniciar() {
     // Conveniência de interface; quem protege os dados é o servidor (403).
     if (!global.Auth || !Auth.isGestor()) { location.replace('/imoveis.html'); return; }
-    var aba = new URLSearchParams(location.search).get('aba') === 'previsao' ? 'previsao' : 'mercado';
+    var pedida = new URLSearchParams(location.search).get('aba');
+    var aba = ABAS.indexOf(pedida) >= 0 ? pedida : 'mercado';
+    global.AlertasMercado.mostrar('alertasMercado');
     document.querySelectorAll('[data-aba]').forEach(function (b) {
       b.addEventListener('click', function () { abrirAba(b.dataset.aba); });
     });
