@@ -41,7 +41,13 @@
       headers['Authorization'] = 'Bearer ' + token;
     }
 
-    var resposta = await fetch(url, Object.assign({}, opcoes, { headers: headers }));
+    var resposta;
+    try {
+      resposta = await fetch(url, Object.assign({}, opcoes, { headers: headers }));
+    } catch (e) {
+      // Falha de rede (sem internet ou servidor em repouso): status 0.
+      throw new ApiError('Sem conexão com o servidor. Verifique sua internet e tente de novo.', 0, null);
+    }
 
     if (resposta.status === 401 && !opcoes.ignorar401) {
       if (global.Auth) {
