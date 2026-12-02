@@ -52,9 +52,25 @@ public class ReautenticacaoService {
                     "reautenticacao recusada: " + contexto, ip);
             throw new IllegalArgumentException(usuario.isSenhaDefinida()
                     ? "A senha atual está incorreta."
-                    : "Não foi possível confirmar sua identidade com o Google.");
+                    : "Sua sessão é antiga. Confirme sua identidade com o botão do Google ou saia e entre de novo com o Google.");
         }
         limitador.limpar(chave);
+    }
+
+    /** Janela em que o proprio login pelo Google conta como confirmacao de identidade. */
+    static final Duration SESSAO_RECENTE = Duration.ofMinutes(10);
+
+    private static boolean sessaoRecemAberta() {
+        var atributos = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
+        if (atributos == null) {
+            return false;
+        }
+        Object emitido = atributos.getAttribute(
+                br.com.unisenai.smartrent.security.JwtAuthenticationFilter.ATRIBUTO_SESSAO_EMITIDA_EM,
+                org.springframework.web.context.request.RequestAttributes.SCOPE_REQUEST);
+        return emitido instanceof java.time.Instant t
+                && !t.isAfter(java.time.Instant.now().plusSeconds(60))
+                && Duration.between(t, java.time.Instant.now()).compareTo(SESSAO_RECENTE) <= 0;
     }
 
     private boolean confere(Usuario usuario, String senhaAtual, String credencialGoogle) {
@@ -63,7 +79,8 @@ public class ReautenticacaoService {
                     && passwordEncoder.matches(senhaAtual, usuario.getSenhaHash());
         }
         if (credencialGoogle == null || credencialGoogle.isBlank()) {
-            return false;
+            // Conta sem senha so abre sessao pelo Google: sessao recem-aberta ja prova a identidade.
+            return sessaoRecemAberta();
         }
         try {
             return usuario.getEmail().equalsIgnoreCase(google.verificar(credencialGoogle).email());

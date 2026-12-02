@@ -56,6 +56,11 @@
           perfil: opcoes.perfil ? opcoes.perfil() : undefined }, { ignorar401: true });
       opcoes.aoEntrar(r);
     } catch (e) {
+      // E-mail sem conta e sem tipo de acesso: a tela decide (o login manda para o cadastro).
+      if (e && e.body && e.body.codigo === 'CADASTRO_NECESSARIO' && opcoes.aoCadastroNecessario) {
+        opcoes.aoCadastroNecessario();
+        return;
+      }
       opcoes.aoErro(e.message || 'Não foi possível continuar com o Google.');
     }
   }

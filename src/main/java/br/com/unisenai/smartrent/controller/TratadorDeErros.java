@@ -36,6 +36,12 @@ public class TratadorDeErros {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", e.getMessage()));
     }
 
+    @ExceptionHandler(AuthService.CadastroNecessarioException.class)
+    public ResponseEntity<Map<String, Object>> cadastroNecessario(RuntimeException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("erro", e.getMessage(), "codigo", "CADASTRO_NECESSARIO"));
+    }
+
     @ExceptionHandler(AuthService.CredenciaisInvalidasException.class)
     public ResponseEntity<Map<String, Object>> credenciais(RuntimeException e) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("erro", e.getMessage()));

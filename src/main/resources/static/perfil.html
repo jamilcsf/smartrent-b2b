@@ -16,6 +16,7 @@
   <script src="js/header-auth.js"></script>
   <script src="js/navegacao.js"></script>
   <script src="js/ui.js"></script>
+  <script src="/js/acessibilidade.js"></script>
 </head>
 
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
@@ -155,6 +156,13 @@
           <button type="button" id="btnCancelarExclusao" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 text-slate-700 hover:bg-slate-50">Cancelar solicitação</button>
         </div>
         <p id="msgExclusao" class="hidden text-[11px] font-semibold" role="status"></p>
+      </section>
+
+      <!-- Acessibilidade -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3" aria-labelledby="tituloAcessibilidade">
+        <h3 id="tituloAcessibilidade" class="text-base font-bold text-slate-900">Acessibilidade</h3>
+        <p class="text-xs text-slate-500">O botão de acessibilidade fica flutuando nas páginas e pode ser arrastado para qualquer canto. Se você o ocultou, ative aqui para ele voltar. Vale para este aparelho.</p>
+        <div id="a11yConfigPerfil"></div>
       </section>
     </div>
   </main>

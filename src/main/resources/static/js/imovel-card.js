@@ -99,7 +99,7 @@
     return '' +
       '<a href="/imoveis/' + encodeURIComponent(imovel.id) + '" ' +
         'class="block focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-xl">' +
-      '<article class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col ' +
+      '<article class="w-full bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col ' +
         'hover:shadow-md hover:border-blue-300 transition cursor-pointer h-full">' +
         capa(imovel) +
         '<div class="p-4 flex-1 flex flex-col">' +

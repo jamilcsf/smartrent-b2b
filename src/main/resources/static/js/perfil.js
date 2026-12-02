@@ -253,7 +253,7 @@
         } else {
           var info = document.createElement('p');
           info.className = 'text-[11px] text-slate-600 mb-2';
-          info.textContent = 'Confirme sua identidade com o Google para continuar:';
+          info.textContent = 'Se a sessão for antiga, confirme sua identidade com o Google:';
           var botao = document.createElement('div');
           botao.dataset.googleBotao = '1';
           var status = document.createElement('p');
@@ -318,6 +318,8 @@
     },
 
     informada: function (dados) {
+      // Conta criada pelo Google: sessao recem-aberta basta, o servidor decide; sem senha so se exige a digitada.
+      if (!estado.perfil.senhaDefinida) { return true; }
       return !!(dados.senhaAtual || dados.credencialGoogle);
     },
 

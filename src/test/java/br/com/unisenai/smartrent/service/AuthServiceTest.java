@@ -108,7 +108,7 @@ class AuthServiceTest {
 
         when(usuarioRepository.findByEmail("nova@smartrent.dev")).thenReturn(Optional.empty());
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(i -> i.getArgument(0));
-        authService.entrarComGoogle("nova@smartrent.dev", "Nova");
+        authService.entrarComGoogle("nova@smartrent.dev", "Nova", "CLIENTE");
         ArgumentCaptor<Usuario> novo = ArgumentCaptor.forClass(Usuario.class);
         verify(verificacao, times(2)).marcarVerificado(novo.capture());
         assertEquals("nova@smartrent.dev", novo.getAllValues().get(1).getEmail());
@@ -216,7 +216,7 @@ class AuthServiceTest {
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(i -> i.getArgument(0));
         when(jwtService.gerarToken(any())).thenReturn("token-g");
 
-        authService.entrarComGoogle("  Nova@SmartRent.DEV ", "Nova Pessoa");
+        authService.entrarComGoogle("  Nova@SmartRent.DEV ", "Nova Pessoa", "CLIENTE");
 
         ArgumentCaptor<Usuario> capturado = ArgumentCaptor.forClass(Usuario.class);
         verify(usuarioRepository).save(capturado.capture());
@@ -226,6 +226,16 @@ class AuthServiceTest {
         assertEquals(PapelUsuario.CLIENTE, salvo.getPapel());
         assertTrue(salvo.getSenhaHash().startsWith("$2"), "deve ser um hash BCrypt");
         assertTrue(salvo.isEmailVerificado(), "o Google so entrega e-mail ja verificado");
+    }
+
+    @Test
+    @DisplayName("CT36b - Google: e-mail sem conta e sem tipo de acesso exige passar pelo cadastro")
+    void googleSemContaESemPerfilDeveExigirCadastro() {
+        when(usuarioRepository.findByEmail("nova@smartrent.dev")).thenReturn(Optional.empty());
+
+        assertThrows(AuthService.CadastroNecessarioException.class,
+                () -> authService.entrarComGoogle("nova@smartrent.dev", "Nova", null));
+        verify(usuarioRepository, org.mockito.Mockito.never()).save(any(Usuario.class));
     }
 
     @Test
