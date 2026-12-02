@@ -28,6 +28,10 @@ import java.util.Optional;
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
+    /** Atributo da requisicao com o Instant em que o token da sessao foi emitido. */
+    public static final String ATRIBUTO_SESSAO_EMITIDA_EM = "smartrent.sessaoEmitidaEm";
+
+
     private static final String PREFIXO = "Bearer ";
 
     private final JwtService jwtService;
@@ -58,6 +62,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     var authorities = List.of(new SimpleGrantedAuthority("ROLE_" + u.getPapel().name()));
                     var auth = new UsernamePasswordAuthenticationToken(u, null, authorities);
                     SecurityContextHolder.getContext().setAuthentication(auth);
+                    // A reautenticacao de contas sem senha (so entram pelo Google) aceita uma sessao recem-aberta.
+                    request.setAttribute(ATRIBUTO_SESSAO_EMITIDA_EM, jwtService.emitidoEm(token));
                 });
             }
         }

@@ -81,8 +81,15 @@ public class AuthService {
     public AuthResponse entrarComGoogle(String emailGoogle, String nomeGoogle, String perfil) {
         String email = emailGoogle.trim().toLowerCase();
 
-        Usuario usuario = usuarioRepository.findByEmail(email)
-                .orElseGet(() -> usuarioRepository.save(novoUsuarioGoogle(email, nomeGoogle, perfil)));
+        Usuario usuario = usuarioRepository.findByEmail(email).orElse(null);
+        if (usuario == null) {
+            // E-mail sem registro nem tipo de acesso escolhido: quem decide e a pessoa, na tela de cadastro.
+            if (perfil == null || perfil.isBlank()) {
+                throw new CadastroNecessarioException(
+                        "Este e-mail ainda não tem conta. Escolha o tipo de acesso para criar a sua.");
+            }
+            usuario = usuarioRepository.save(novoUsuarioGoogle(email, nomeGoogle, perfil));
+        }
 
         if (!usuario.isAtivo()) {
             throw new CredenciaisInvalidasException("Esta conta está inativa.");
@@ -131,6 +138,13 @@ public class AuthService {
 
     public static class EmailJaCadastradoException extends RuntimeException {
         public EmailJaCadastradoException(String m) {
+            super(m);
+        }
+    }
+
+    /** Login Google de e-mail sem conta e sem tipo de acesso: o front leva a pessoa ao cadastro. */
+    public static class CadastroNecessarioException extends RuntimeException {
+        public CadastroNecessarioException(String m) {
             super(m);
         }
     }

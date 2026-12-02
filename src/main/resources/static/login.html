@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/css/mobile.css">
   <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/js/acessibilidade.js"></script>
 </head>
 <body class="bg-blue-900 min-h-screen flex flex-col items-center justify-center gap-3 p-3 sm:p-6">
 
@@ -205,7 +206,12 @@
       textoGoogle: 'signin_with',
       limpar: function () { limparErros(['email', 'senha']); },
       aoEntrar: entrar,
-      aoErro: erroGeral
+      aoErro: erroGeral,
+      // Conta Google sem registro: segue para criar a conta e escolher cliente ou gestor.
+      aoCadastroNecessario: function () {
+        var alvo = new URLSearchParams(location.search).get('redirectTo');
+        location.href = '/cadastro.html?google=novo' + (alvo ? '&redirectTo=' + encodeURIComponent(alvo) : '');
+      }
     });
 
     document.addEventListener('DOMContentLoaded', function () {

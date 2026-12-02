@@ -70,6 +70,17 @@ public class JwtService {
         }
     }
 
+    /** Quando o token foi emitido (claim iat), ou null se invalido. */
+    public Instant emitidoEm(String token) {
+        try {
+            Date iat = Jwts.parser().verifyWith(chave).build()
+                    .parseSignedClaims(token).getPayload().getIssuedAt();
+            return iat == null ? null : iat.toInstant();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     public long getValidadeSegundos() {
         return validadeSegundos;
     }
