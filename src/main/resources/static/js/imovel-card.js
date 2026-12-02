@@ -61,9 +61,11 @@
   /** Foto de capa; sem foto, o placeholder com o titulo. */
   function capa(imovel) {
     if (imovel.capaUrl) {
+      // Foto que nao carrega (arquivo ausente) cai no mesmo placeholder do anuncio sem foto.
+      var semFoto = "var d=this.parentNode;d.className='bg-slate-200 h-32 flex items-center justify-center text-slate-400 font-bold text-sm px-3 text-center';d.textContent=this.alt";
       return '<div class="h-32 bg-slate-200 overflow-hidden">' +
                '<img src="' + escapar(imovel.capaUrl) + '" alt="' + escapar(imovel.titulo) + '" loading="lazy" ' +
-               'class="w-full h-full object-cover">' +
+               'onerror="' + semFoto + '" class="w-full h-full object-cover">' +
              '</div>';
     }
     return '<div class="bg-slate-200 h-32 flex items-center justify-center text-slate-400 font-bold text-sm px-3 text-center">' +

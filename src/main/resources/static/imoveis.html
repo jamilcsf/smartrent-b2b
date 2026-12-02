@@ -31,6 +31,8 @@
     /* Enquanto carrega (ou se falhar), a caixa de filtros some e a arte ocupa a largura toda. */
     #areaCatalogo.sem-filtro #painelFiltro { display: none !important; }
     #areaCatalogo.sem-filtro { grid-template-columns: 1fr; }
+    /* Painel de filtros no mobile: sem folga no topo, senao o conteudo rolado aparece por tras do cabecalho fixo. */
+    #painelFiltro.fixed { padding-top: 0; }
   </style>
 </head>
 
@@ -76,7 +78,7 @@
       <aside id="painelFiltro"
         class="hidden lg:block bg-white rounded-xl border border-slate-200 shadow-sm px-4 py-3
                lg:sticky lg:top-6">
-        <div class="lg:hidden flex items-center justify-between gap-3 pb-3 mb-2 border-b border-slate-200 sticky top-0 bg-white z-10">
+        <div class="lg:hidden flex items-center justify-between gap-3 pt-3 pb-3 mb-2 border-b border-slate-200 sticky top-0 bg-white z-10">
           <span class="text-sm font-bold text-slate-800">Filtros</span>
           <button type="button" id="btnFecharFiltro"
             class="text-xs font-bold bg-blue-600 text-white px-4 py-2 rounded-lg">Ver resultados</button>
