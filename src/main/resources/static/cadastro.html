@@ -87,6 +87,16 @@
             <p id="erro-captcha" class="hidden mt-1 text-center text-[11px] font-semibold text-rose-600"></p>
           </div>
 
+          <!-- Aceite obrigatório: sem ele o botão e o Google ficam bloqueados (o servidor também confere). -->
+          <div class="mb-4">
+            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+              <input type="checkbox" id="aceiteTermos" class="mt-0.5 w-4 h-4 shrink-0 accent-blue-600">
+              <span>Li e aceito os
+                <button type="button" id="btnLerTermos" class="font-bold text-blue-700 underline hover:text-blue-800">Termos de Uso e a Política de Privacidade</button>.</span>
+            </label>
+            <p id="erro-aceiteTermos" class="hidden mt-1 text-[11px] font-semibold text-rose-600"></p>
+          </div>
+
           <p id="mensagemGeral" class="hidden mb-4 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-700"></p>
 
           <button type="submit" id="btnSubmit"
@@ -102,7 +112,12 @@
         </div>
 
         <!-- Botão oficial do Google (quando há client ID); senão, o botão abaixo só avisa -->
-        <div id="googleBotao" class="flex justify-center"></div>
+        <div class="relative">
+          <div id="googleBotao" class="flex justify-center"></div>
+          <!-- Cobre o botão do Google enquanto os termos não forem aceitos. -->
+          <button type="button" id="googleBloqueio" aria-label="Aceite os Termos de Uso para continuar com o Google"
+            class="absolute inset-0 w-full rounded-full bg-white/60 cursor-not-allowed"></button>
+        </div>
         <button type="button" id="googleFallback"
           class="w-full flex items-center justify-center gap-2 border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold py-3 rounded-full text-sm transition">
           <svg class="w-4 h-4" viewBox="0 0 48 48" aria-hidden="true">
@@ -142,6 +157,7 @@
 
   <script src="js/auth.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/auth-externo.js"></script>
   <script>lucide.createIcons();</script>
   <script>
@@ -188,15 +204,29 @@
       return marcado ? marcado.value : 'CLIENTE';
     }
 
+    function termosAceitos() {
+      return document.getElementById('aceiteTermos').checked;
+    }
+
+    // Sem o aceite: botão "Criar conta" desabilitado e botão do Google coberto.
+    function atualizarAceite() {
+      var aceito = termosAceitos();
+      document.getElementById('googleBloqueio').classList.toggle('hidden', aceito);
+      var erro = document.getElementById('erro-aceiteTermos');
+      if (aceito) { erro.classList.add('hidden'); erro.innerText = ''; }
+      carregando(false, 'Criar conta');
+    }
+
     function emailValido(valor) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor);
     }
 
     function carregando(ativo, textoOriginal) {
       var botao = document.getElementById('btnSubmit');
-      botao.disabled = ativo;
+      var bloqueado = ativo || !termosAceitos();
+      botao.disabled = bloqueado;
       botao.className = 'w-full text-white font-semibold py-3 rounded-full shadow-md shadow-blue-600/20 text-sm transition ' +
-        (ativo ? 'bg-blue-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700');
+        (bloqueado ? 'bg-blue-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700');
       botao.innerHTML = ativo
         ? '<span class="inline-block w-3.5 h-3.5 mr-2 border-2 border-white/40 border-t-white rounded-full animate-spin align-[-2px]"></span>Aguarde...'
         : textoOriginal;
@@ -215,6 +245,7 @@
       var captchaToken = AuthExterno.exigirCaptcha();
 
       var ok = true;
+      if (!termosAceitos()) { ok = mostrarErro('aceiteTermos', 'Aceite os Termos de Uso para criar a conta.') && ok; }
       if (!nome) { ok = mostrarErro('nome', 'Informe seu nome.') && ok; }
       if (!email) { ok = mostrarErro('email', 'Informe seu e-mail.') && ok; }
       else if (!emailValido(email)) { ok = mostrarErro('email', 'E-mail inválido.') && ok; }
@@ -228,7 +259,7 @@
       try {
         var r = await Api.post('/api/auth/cadastro', {
           nome: nome, email: email, senha: senha, confirmacaoSenha: confirmacao,
-          captchaToken: captchaToken, perfil: perfilEscolhido()
+          captchaToken: captchaToken, perfil: perfilEscolhido(), aceiteTermos: termosAceitos()
         }, { ignorar401: true });
         Auth.definirSessao(r.token, r.usuario);
         location.href = destinoDeRetorno();
@@ -253,10 +284,19 @@
     AuthExterno.iniciar({
       textoGoogle: 'signup_with',
       perfil: perfilEscolhido,
+      aceiteTermos: termosAceitos,
       limpar: function () { limparErros(['nome', 'email', 'senha', 'confirmacaoSenha']); },
       aoEntrar: entrar,
       aoErro: erroGeral
     });
+
+    document.getElementById('aceiteTermos').addEventListener('change', atualizarAceite);
+    document.getElementById('btnLerTermos').addEventListener('click', function () { UI.lerTermosPlataforma(); });
+    document.getElementById('googleBloqueio').addEventListener('click', function () {
+      mostrarErro('aceiteTermos', 'Aceite os Termos de Uso para continuar com o Google.');
+      document.getElementById('aceiteTermos').focus();
+    });
+    atualizarAceite();
 
     document.addEventListener('DOMContentLoaded', function () {
       if (new URLSearchParams(location.search).get('google') === 'novo') {

@@ -26,10 +26,19 @@ public record CadastroRequest(
         String captchaToken,
 
         /** "GESTOR" ou "CLIENTE". Ausente ou desconhecido vale CLIENTE (menor privilégio). */
-        String perfil) {
+        String perfil,
 
+        /** Aceite dos Termos de Uso e Privacidade da plataforma; sem ele (true) a conta nao e criada. */
+        Boolean aceiteTermos) {
+
+    /** Construtores de conveniencia (testes e chamadas internas): ja trazem o aceite. */
     public CadastroRequest(String nome, String email, String senha, String confirmacaoSenha,
                            String captchaToken) {
-        this(nome, email, senha, confirmacaoSenha, captchaToken, null);
+        this(nome, email, senha, confirmacaoSenha, captchaToken, null, true);
+    }
+
+    public CadastroRequest(String nome, String email, String senha, String confirmacaoSenha,
+                           String captchaToken, String perfil) {
+        this(nome, email, senha, confirmacaoSenha, captchaToken, perfil, true);
     }
 }

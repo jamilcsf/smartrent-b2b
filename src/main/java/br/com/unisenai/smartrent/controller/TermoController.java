@@ -10,6 +10,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/termos")
 public class TermoController {
 
+    /** Termos de Uso e Privacidade da plataforma (aceitos no cadastro). */
+    @GetMapping("/plataforma")
+    public TermoUsoResponse plataforma() {
+        return TermoUsoResponse.plataforma();
+    }
+
     @GetMapping("/atual")
     public TermoUsoResponse atual() {
         return TermoUsoResponse.atual();

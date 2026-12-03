@@ -53,7 +53,8 @@
     try {
       var r = await global.Api.post('/api/auth/google',
         { credential: resposta.credential,
-          perfil: opcoes.perfil ? opcoes.perfil() : undefined }, { ignorar401: true });
+          perfil: opcoes.perfil ? opcoes.perfil() : undefined,
+          aceiteTermos: opcoes.aceiteTermos ? opcoes.aceiteTermos() : undefined }, { ignorar401: true });
       opcoes.aoEntrar(r);
     } catch (e) {
       // E-mail sem conta e sem tipo de acesso: a tela decide (o login manda para o cadastro).

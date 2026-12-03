@@ -31,6 +31,8 @@
     /* Enquanto carrega (ou se falhar), a caixa de filtros some e a arte ocupa a largura toda. */
     #areaCatalogo.sem-filtro #painelFiltro { display: none !important; }
     #areaCatalogo.sem-filtro { grid-template-columns: 1fr; }
+    /* Carregando ou com erro: some o titulo, o contador e o botao de filtros; fica so a arte. */
+    .container:has(#areaCatalogo.sem-filtro) #cabecalhoCatalogo { display: none; }
     /* Painel de filtros no mobile: sem folga no topo, senao o conteudo rolado aparece por tras do cabecalho fixo. */
     #painelFiltro.fixed { padding-top: 0; }
   </style>
@@ -61,7 +63,7 @@
   </header>
 
   <div class="container mx-auto mt-8 p-4">
-    <div class="flex justify-between items-center mb-6">
+    <div id="cabecalhoCatalogo" class="flex justify-between items-center mb-6">
       <h2 class="text-2xl font-bold text-slate-700">Portfólio de Imóveis</h2>
       <div class="flex items-center gap-3">
         <button type="button" id="btnAbrirFiltro"

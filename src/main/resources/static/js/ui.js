@@ -127,14 +127,19 @@
     });
   }
 
-  /** Só leitura do termo (link "ler o termo" do formulário). */
-  function lerTermo() {
+  /** Só leitura do termo do anunciante (link "ler o termo" do formulário). */
+  function lerTermo() { lerTexto('Termo de uso', '/api/termos/atual'); }
+
+  /** Termos de Uso e Privacidade da plataforma (checkbox do cadastro). */
+  function lerTermosPlataforma() { lerTexto('Termos de Uso e Privacidade', '/api/termos/plataforma'); }
+
+  function lerTexto(titulo, endpoint) {
     var m = modal({
-      titulo: 'Termo de uso', largura: 'max-w-xl',
+      titulo: titulo, largura: 'max-w-xl',
       corpo: '<div id="termoTexto" class="whitespace-pre-line text-xs">Carregando termo...</div>',
       botoes: [{ texto: 'Fechar', classe: BTN_PRIMARIO, aoClicar: function (fechar) { fechar(); } }]
     });
-    global.Api.get('/api/termos/atual', { ignorar401: true }).then(function (t) {
+    global.Api.get(endpoint, { ignorar401: true }).then(function (t) {
       m.el.querySelector('#termoTexto').innerText = t.titulo + ' (versão ' + t.versao + ')\n\n' + t.texto;
     }).catch(function () {
       m.el.querySelector('#termoTexto').innerText = 'Não foi possível carregar o termo agora.';
@@ -229,7 +234,7 @@
 
   global.UI = {
     escapar: escapar, toast: toast, modal: modal, confirmar: confirmar, aceitarTermo: aceitarTermo,
-    lerTermo: lerTermo, dataHora: dataHora, instante: instante, hojeBrasilia: hojeBrasilia, horaMinuto: horaMinuto, contagem: contagem, duracaoLonga: duracaoLonga,
+    lerTermo: lerTermo, lerTermosPlataforma: lerTermosPlataforma, dataHora: dataHora, instante: instante, hojeBrasilia: hojeBrasilia, horaMinuto: horaMinuto, contagem: contagem, duracaoLonga: duracaoLonga,
     relogioDoServidor: relogioDoServidor,
     BTN_PRIMARIO: BTN_PRIMARIO, BTN_PERIGO: BTN_PERIGO, BTN_NEUTRO: BTN_NEUTRO
   };
