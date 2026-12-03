@@ -108,7 +108,7 @@ class AuthServiceTest {
 
         when(usuarioRepository.findByEmail("nova@smartrent.dev")).thenReturn(Optional.empty());
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(i -> i.getArgument(0));
-        authService.entrarComGoogle("nova@smartrent.dev", "Nova", "CLIENTE");
+        authService.entrarComGoogle("nova@smartrent.dev", "Nova", "CLIENTE", true);
         ArgumentCaptor<Usuario> novo = ArgumentCaptor.forClass(Usuario.class);
         verify(verificacao, times(2)).marcarVerificado(novo.capture());
         assertEquals("nova@smartrent.dev", novo.getAllValues().get(1).getEmail());
@@ -216,7 +216,7 @@ class AuthServiceTest {
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(i -> i.getArgument(0));
         when(jwtService.gerarToken(any())).thenReturn("token-g");
 
-        authService.entrarComGoogle("  Nova@SmartRent.DEV ", "Nova Pessoa", "CLIENTE");
+        authService.entrarComGoogle("  Nova@SmartRent.DEV ", "Nova Pessoa", "CLIENTE", true);
 
         ArgumentCaptor<Usuario> capturado = ArgumentCaptor.forClass(Usuario.class);
         verify(usuarioRepository).save(capturado.capture());
@@ -234,7 +234,35 @@ class AuthServiceTest {
         when(usuarioRepository.findByEmail("nova@smartrent.dev")).thenReturn(Optional.empty());
 
         assertThrows(AuthService.CadastroNecessarioException.class,
-                () -> authService.entrarComGoogle("nova@smartrent.dev", "Nova", null));
+                () -> authService.entrarComGoogle("nova@smartrent.dev", "Nova", null, true));
+        verify(usuarioRepository, org.mockito.Mockito.never()).save(any(Usuario.class));
+    }
+
+    @Test
+    @DisplayName("Termos - cadastro por senha sem o aceite dos termos deve ser recusado e registrar a versao quando aceito")
+    void cadastroExigeAceiteDosTermos() {
+        var semAceite = new CadastroRequest("Ana", "ana@smartrent.dev", "senhaSegura123", "senhaSegura123", null, null, false);
+        assertThrows(IllegalArgumentException.class, () -> authService.cadastrar(semAceite));
+        var semCampo = new CadastroRequest("Ana", "ana@smartrent.dev", "senhaSegura123", "senhaSegura123", null, null, null);
+        assertThrows(IllegalArgumentException.class, () -> authService.cadastrar(semCampo));
+        verify(usuarioRepository, org.mockito.Mockito.never()).save(any(Usuario.class));
+
+        when(usuarioRepository.findByEmail("ana@smartrent.dev")).thenReturn(Optional.empty());
+        when(usuarioRepository.save(any(Usuario.class))).thenAnswer(i -> i.getArgument(0));
+        when(jwtService.gerarToken(any())).thenReturn("token");
+        authService.cadastrar(new CadastroRequest("Ana", "ana@smartrent.dev", "senhaSegura123", "senhaSegura123", null, null, true));
+        ArgumentCaptor<Usuario> salvo = ArgumentCaptor.forClass(Usuario.class);
+        verify(usuarioRepository).save(salvo.capture());
+        assertEquals("1.0", salvo.getValue().getTermosVersao());
+        assertTrue(salvo.getValue().getTermosAceitosEm() != null);
+    }
+
+    @Test
+    @DisplayName("Termos - Google: conta nova sem aceite dos termos deve ser recusada")
+    void googleContaNovaExigeAceiteDosTermos() {
+        when(usuarioRepository.findByEmail("nova@smartrent.dev")).thenReturn(Optional.empty());
+        assertThrows(IllegalArgumentException.class,
+                () -> authService.entrarComGoogle("nova@smartrent.dev", "Nova", "CLIENTE", false));
         verify(usuarioRepository, org.mockito.Mockito.never()).save(any(Usuario.class));
     }
 

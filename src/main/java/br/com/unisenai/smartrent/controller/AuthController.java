@@ -81,7 +81,8 @@ public class AuthController {
     @PostMapping("/google")
     public ResponseEntity<AuthResponse> loginGoogle(@Valid @RequestBody GoogleLoginRequest req, HttpServletRequest http) {
         var identidade = googleTokenVerifier.verificar(req.credential());
-        AuthResponse resposta = authService.entrarComGoogle(identidade.email(), identidade.nome(), req.perfil());
+        AuthResponse resposta = authService.entrarComGoogle(identidade.email(), identidade.nome(), req.perfil(),
+                Boolean.TRUE.equals(req.aceiteTermos()));
         registrarLogin(resposta, http);
         return ResponseEntity.ok(resposta);
     }

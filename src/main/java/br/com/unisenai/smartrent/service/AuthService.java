@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Service
@@ -37,6 +38,7 @@ public class AuthService {
         if (!req.senha().equals(req.confirmacaoSenha())) {
             throw new IllegalArgumentException("As senhas não conferem.");
         }
+        exigirAceiteDosTermos(Boolean.TRUE.equals(req.aceiteTermos()));
         String email = req.email().trim().toLowerCase();
         if (usuarioRepository.findByEmail(email).isPresent()) {
             throw new EmailJaCadastradoException("Já existe uma conta com este e-mail.");
@@ -48,6 +50,7 @@ public class AuthService {
         usuario.setSenhaHash(passwordEncoder.encode(req.senha()));
         usuario.setPapel(papelDoPerfil(req.perfil()));
         usuario.setAtivo(true);
+        usuario.registrarAceiteDosTermos(TermosPlataforma.VERSAO, Instant.now());
 
         Usuario salvo = usuarioRepository.save(usuario);
         // Conta por senha nasce sem e-mail verificado: recebe o link (so o remetente do e-mail prova que e dono dele).
@@ -74,11 +77,11 @@ public class AuthService {
      */
     @Transactional
     public AuthResponse entrarComGoogle(String emailGoogle, String nomeGoogle) {
-        return entrarComGoogle(emailGoogle, nomeGoogle, null);
+        return entrarComGoogle(emailGoogle, nomeGoogle, null, false);
     }
 
     @Transactional
-    public AuthResponse entrarComGoogle(String emailGoogle, String nomeGoogle, String perfil) {
+    public AuthResponse entrarComGoogle(String emailGoogle, String nomeGoogle, String perfil, boolean aceiteTermos) {
         String email = emailGoogle.trim().toLowerCase();
 
         Usuario usuario = usuarioRepository.findByEmail(email).orElse(null);
@@ -88,6 +91,8 @@ public class AuthService {
                 throw new CadastroNecessarioException(
                         "Este e-mail ainda não tem conta. Escolha o tipo de acesso para criar a sua.");
             }
+            // Conta nova pelo Google tambem so nasce com o aceite dos termos.
+            exigirAceiteDosTermos(aceiteTermos);
             usuario = usuarioRepository.save(novoUsuarioGoogle(email, nomeGoogle, perfil));
         }
 
@@ -117,7 +122,14 @@ public class AuthService {
         verificacao.marcarVerificado(usuario); // o Google so entrega e-mail ja verificado
         usuario.setPapel(papelDoPerfil(perfil));
         usuario.setAtivo(true);
+        usuario.registrarAceiteDosTermos(TermosPlataforma.VERSAO, Instant.now());
         return usuario;
+    }
+
+    private static void exigirAceiteDosTermos(boolean aceite) {
+        if (!aceite) {
+            throw new IllegalArgumentException("Para criar a conta é preciso aceitar os Termos de Uso e a Política de Privacidade.");
+        }
     }
 
     /**

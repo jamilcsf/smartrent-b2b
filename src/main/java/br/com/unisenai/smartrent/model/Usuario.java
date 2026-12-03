@@ -63,10 +63,30 @@ public class Usuario {
     @Column(name = "email_verificado_em")
     private java.time.Instant emailVerificadoEm;
 
+    /** Versao dos Termos de Uso aceita no cadastro e quando. Nulo = conta anterior ao aceite no cadastro. */
+    @Column(name = "termos_versao", length = 20)
+    private String termosVersao;
+
+    @Column(name = "termos_aceitos_em")
+    private java.time.Instant termosAceitosEm;
+
     @Column(name = "data_criacao", nullable = false, updatable = false)
     private LocalDateTime dataCriacao;
 
     public Usuario() {
+    }
+
+    public String getTermosVersao() {
+        return termosVersao;
+    }
+
+    public java.time.Instant getTermosAceitosEm() {
+        return termosAceitosEm;
+    }
+
+    public void registrarAceiteDosTermos(String versao, java.time.Instant quando) {
+        this.termosVersao = versao;
+        this.termosAceitosEm = quando;
     }
 
     @PrePersist
