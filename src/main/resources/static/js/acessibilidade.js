@@ -298,8 +298,27 @@
     sincronizar();
   }
 
+  /** Fade-out curto e remocao do elemento (sem animacao se a pessoa pediu para reduzir). */
+  function sair(el, depois) {
+    if (!el || !el.isConnected) { if (depois) { depois(); } return; }
+    if (reduzirMovimento() || el.classList.contains('sr-sai')) {
+      if (!el.classList.contains('sr-sai')) { el.remove(); if (depois) { depois(); } }
+      return;
+    }
+    el.classList.add('sr-sai');
+    setTimeout(function () { el.remove(); if (depois) { depois(); } }, 130);
+  }
+
+  var fechandoPainel = null;
   function alternar(abrir, semFoco) {
-    painel.hidden = !abrir;
+    clearTimeout(fechandoPainel);
+    painel.classList.remove('sr-sai');
+    if (!abrir && !painel.hidden && !reduzirMovimento()) {
+      painel.classList.add('sr-sai');
+      fechandoPainel = setTimeout(function () { painel.hidden = true; painel.classList.remove('sr-sai'); }, 130);
+    } else {
+      painel.hidden = !abrir;
+    }
     botao.setAttribute('aria-expanded', String(abrir));
     if (abrir) {
       posicionarPainel();
@@ -388,6 +407,7 @@
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', iniciar); } else { iniciar(); }
 
   global.Acessibilidade = {
+    sair: sair,
     preferencias: function () { return Object.assign({}, prefs); },
     botaoVisivel: function () { return !prefs.ocultar; },
     mostrarBotao: function (v) { definirBotaoVisivel(v !== false); }

@@ -119,6 +119,24 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
                 + referencia.estrategia().rotulo() + "): R$ " + referencia.valor().toPlainString() + "\n");
     }
 
+    /** Corpo enxuto: modelos de raciocinio (gpt-oss) recebem esforco minimo e teto de tokens para custar pouco. */
+    private Map<String, Object> corpoDoPedido(String sistema, String pedido) {
+        Map<String, Object> corpo = new java.util.LinkedHashMap<>();
+        corpo.put("model", modelo);
+        corpo.put("temperature", 0.2);
+        corpo.put("response_format", Map.of("type", "json_object"));
+        if (modelo.startsWith("openai/gpt-oss")) {
+            corpo.put("reasoning_effort", "low");
+            corpo.put("max_tokens", 600);
+        } else {
+            corpo.put("max_tokens", 400);
+        }
+        corpo.put("messages", List.of(
+                Map.of("role", "system", "content", sistema),
+                Map.of("role", "user", "content", pedido)));
+        return corpo;
+    }
+
     private Sugestao consultar(String sistema, String pedido) {
         if (apiKey == null || apiKey.isBlank()) {
             throw new PricingIndisponivelException(
@@ -130,13 +148,7 @@ public class GroqPricingSuggestionProvider implements PricingSuggestionService {
             resposta = restClient.post()
                     .uri("/chat/completions")
                     .header("Authorization", "Bearer " + apiKey)
-                    .body(Map.of(
-                            "model", modelo,
-                            "temperature", 0.2,
-                            "response_format", Map.of("type", "json_object"),
-                            "messages", List.of(
-                                    Map.of("role", "system", "content", sistema),
-                                    Map.of("role", "user", "content", pedido))))
+                    .body(corpoDoPedido(sistema, pedido))
                     .retrieve()
                     .body(String.class);
         } catch (RestClientException e) {
