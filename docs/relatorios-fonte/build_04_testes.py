@@ -177,6 +177,16 @@ casos = [
                     "evidências ocultadas e abertura registrada; resumo do filtro por categoria, dia e autor; suspensão tira o anúncio do catálogo e "
                     "reativar devolve; avisos entregues; listas do painel filtradas; visão geral com valor movimentado; textos escapados no front", "RF50–RF54, RNF15", "Banco (H2), integração e estático", "Crítica", "Implementado"),
 ]
+casos.append(
+    ("CT1280–CT1282", "Aceite de cookies: toda página medida carrega a faixa antes do coletor; sem aceite nada é registrado nem enviado e recusar "
+                    "apaga o identificador; aceitar e recusar com o mesmo estilo, sem cookie próprio nem envio da escolha ao servidor",
+     "RF55, RNF14", "Estático", "Alta", "Implementado"))
+casos.append(
+    ("CT1283–CT1285", "Avisos das limitações do protótipo: pagamento simulado sem cobrança real; pedido de exclusão informa que a execução ainda "
+                    "não existe; assistente avisa que mascarar contatos não garante anonimização", "RF27, RF38", "Estático", "Média", "Implementado"))
+casos.append(
+    ("CT1286–CT1287", "Termo do anunciante 1.1: conteúdo gerado ou alterado por IA deve ser identificado e não pode induzir a erro; contato "
+                    "só pelo SmartChat, sem WhatsApp, e itens em sequência", "RF15, RF22", "Unitário", "Média", "Implementado"))
 cdata = [[Paragraph("ID", styles["CellHeader"]), Paragraph("Caso de teste", styles["CellHeader"]),
           Paragraph("RF", styles["CellHeaderCenter"]), Paragraph("Nível", styles["CellHeader"]),
           Paragraph("Prior.", styles["CellHeaderCenter"]), Paragraph("Situação", styles["CellHeaderCenter"])]]
@@ -193,7 +203,7 @@ story.extend(quadro(styles, "Matriz de casos de teste", quadro_table(
     header_align_center=[2, 4, 5])))
 
 story.append(Paragraph(
-    "A suíte automatizada executa hoje 720 testes a cada integração, com 85,3% de cobertura de linhas medida pelo JaCoCo em 8 de outubro de 2026; as faixas de "
+    "A suíte automatizada executa hoje 789 testes a cada integração (a última medição de cobertura de linhas pelo JaCoCo, em 8 de outubro de 2026, foi de 85,3%); as faixas de "
     "identificadores acrescentadas ao quadro (CT50 em diante) agrupam os casos do fluxo de "
     "anúncios, do calendário, do cancelamento, do SmartChat, dos vídeos, do fuso horário, do perfil do usuário, da telemetria de uso e da moderação. Nenhum deles depende de rede ou de um PostgreSQL externo: as consultas são "
     "exercitadas em banco H2 em memória e as chamadas externas são simuladas, de modo que a "

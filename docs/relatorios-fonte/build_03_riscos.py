@@ -49,14 +49,14 @@ riscos = [
     ("R08", "Falhas expostas durante a demonstração ao vivo para a banca.", "Média", "Alto",
      "Alta", "Ensaio da apresentação com o ambiente já implantado, com antecedência mínima de "
      "dois dias, e gravação prévia de um vídeo de segurança da demonstração."),
-    ("R09", "Mídias dos anúncios guardadas em disco local não sobreviverem a uma troca de "
-            "instância nem escalarem para mais de um servidor.", "Média", "Médio", "Média",
-     "O armazenamento está atrás da interface MidiaStorage; migrar para armazenamento de "
-     "objetos (S3) exige apenas uma nova implementação."),
-    ("R10", "Lembretes de edição esquecida não chegarem por e-mail, hoje apenas registrados "
-            "em log, e o gestor deixar anúncios fora do ar sem perceber.", "Média", "Médio",
-     "Média", "O aviso in-app, o selo de destaque no painel e a contagem de tempo em edição já "
-     "funcionam; o canal de e-mail é um ponto de extensão (NotificadorEmail) a ser ligado a um SMTP."),
+    ("R09", "Vídeos (e fotos, sem as variáveis R2_*) guardados em disco local não sobreviverem a um "
+            "novo deploy nem escalarem para mais de um servidor.", "Alta", "Médio", "Alta",
+     "Fotos já podem ir para armazenamento S3 (Cloudflare R2 ou Supabase Storage) pela interface "
+     "MidiaStorage; falta confirmar a persistência em produção, e os vídeos seguem no disco."),
+    ("R10", "Lembretes de edição esquecida, avisos do SmartChat e de cancelamento não chegarem por "
+            "e-mail, hoje apenas registrados em log.", "Alta", "Médio",
+     "Alta", "Os avisos in-app, o selo de destaque no painel e a contagem de tempo em edição "
+     "funcionam; o contrato NotificadorEmail só tem a implementação de log, a ser ligada a um provedor."),
     ("R11", "O texto do termo de uso, hoje um modelo de trabalho, não ter validade jurídica "
             "quando o sistema for usado de verdade.", "Média", "Alto", "Alta",
      "O aceite é versionado e auditado (usuário, imóvel, versão, data, hora e IP); o texto "
@@ -92,9 +92,9 @@ riscos = [
      "A execução é uma interface sem implementação: concluir recusa e nada é tocado; textos e prazos "
      "provisórios em arquivo único, listados como pendentes de revisão."),
     ("R20", "Avisos de segurança e links de confirmação não chegarem ao usuário em produção "
-            "(e-mail ainda só em log).", "Alta", "Médio", "Alta",
-     "Interface EmailSender pronta para SMTP; o corpo (com links) só vai ao log em desenvolvimento "
-     "(EMAIL_LOG_CORPO); SMTP real registrado como pendência."),
+            "(sem a chave do provedor, o e-mail fica só em log).", "Média", "Médio", "Média",
+     "O contrato EmailSender envia pela API da Brevo quando BREVO_API_KEY está configurada; o corpo "
+     "(com links) só vai ao log em desenvolvimento (EMAIL_LOG_CORPO); falta comprovar a entrega em produção."),
     ("R21", "Imagem maliciosa ou gigante enviada como foto de perfil (decompression bomb, SVG com script, "
             "metadados com localização).", "Média", "Médio", "Média",
      "Tipo real pelos bytes (só PNG e JPEG), limites lidos do cabeçalho antes de decodificar, "
@@ -124,8 +124,8 @@ riscos = [
     ("R31", "Dependências desatualizadas com vulnerabilidades conhecidas.", "Média", "Médio", "Média",
      "Spring Boot atualizado para 3.5.16 e Dependabot semanal (Maven, Docker, Actions). Scan completo de CVE no CI fica para a V2."),
     ("R32", "A telemetria de uso ser tratada como dado pessoal sem base legal ou sem transparência para o usuário.", "Média", "Alto", "Alta",
-     "Anônima por desenho (sem usuário, IP, texto digitado nem cookies), respeita Do Not Track e Global Privacy Control, retenção de 180 dias e "
-     "coleta desligável. Aviso, consentimento e prazo definitivo aguardam o setor jurídico (ADR-009)."),
+     "Anônima por desenho (sem usuário, IP, texto digitado nem cookies) e só depois do aceite na faixa de cookies; respeita Do Not Track e "
+     "Global Privacy Control, retenção de 180 dias e coleta desligável. Textos da faixa e prazo definitivo aguardam o setor jurídico (ADR-009)."),
     ("R33", "Administrador abusar do poder de suspender contas e ler denúncias, ou uma conta de administrador ser comprometida.", "Baixa", "Alto", "Média",
      "Justificativa obrigatória e trilha imutável de cada ação, evidências limitadas às mensagens anexadas (abrir é registrado), proibição de "
      "alterar a própria conta ou outro administrador. Aprovação em duas pessoas e níveis de acesso entre administradores ficam para a V2 (ADR-010)."),

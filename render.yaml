@@ -40,10 +40,12 @@ services:
       - key: EMAIL_REMETENTE     # endereco verificado na conta da Brevo
         sync: false
 
-      # --- Fotos no Cloudflare R2 (sem elas, as fotos ficam no disco, que e apagado a cada deploy no Render) ---
+      # --- Fotos por API S3: Cloudflare R2 ou Supabase Storage (sem elas, as fotos ficam no disco, que e apagado a cada deploy no Render) ---
       - key: R2_BUCKET
         sync: false
-      - key: R2_ENDPOINT         # https://<ID_DA_CONTA>.r2.cloudflarestorage.com
+      - key: R2_ENDPOINT         # https://<ID_DA_CONTA>.r2.cloudflarestorage.com ou https://<ref>.supabase.co/storage/v1/s3
+        sync: false
+      - key: R2_REGION           # vazio = auto (R2); no Supabase, a regiao do projeto (ex.: us-east-1)
         sync: false
       - key: R2_ACCESS_KEY_ID
         sync: false

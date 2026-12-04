@@ -4,8 +4,9 @@
  * ANONIMA por desenho. Coleta apenas: abertura de pagina, cliques (posicao e um identificador estrutural do
  * elemento: #id, data-track ou tag[href]), profundidade de rolagem e tempo ativo na pagina. NUNCA coleta texto
  * digitado, texto de elementos, URL com query/fragmento, cookies ou identificador de pessoa. O sorteio de sessao
- * vive em sessionStorage (vale por aba). Respeita "Do Not Track" / "Global Privacy Control" e nao roda dentro
- * de iframe (o proprio mapa de calor do admin) nem no painel de admin. Falha em silencio: nunca atrapalha a navegacao.
+ * vive em sessionStorage (vale por aba). So registra e envia depois do aceite (consentimento.js, carregado antes);
+ * recusar descarta a fila e apaga o identificador. Respeita "Do Not Track" / "Global Privacy Control" e nao roda
+ * dentro de iframe (o proprio mapa de calor do admin) nem no painel de admin. Falha em silencio: nunca atrapalha a navegacao.
  */
 (function (global) {
   'use strict';
@@ -26,20 +27,33 @@
   var ativoDesde = doc.visibilityState === 'visible' ? Date.now() : null;
   var segundosAtivos = 0;
 
+  var CHAVE_SESSAO = 'smartrent.tel';
+  var sessaoSemArmazenamento = null;
+
+  function permitido() {
+    return !!(global.Consentimento && global.Consentimento.permiteMetricas());
+  }
+
+  /** Identificador sorteado da aba; so nasce no primeiro envio, ou seja, depois do aceite. */
   function sessao() {
-    var chave = 'smartrent.tel';
     try {
-      var atual = global.sessionStorage.getItem(chave);
+      var atual = global.sessionStorage.getItem(CHAVE_SESSAO);
       if (atual) { return atual; }
       var novo = (global.crypto && global.crypto.randomUUID) ? global.crypto.randomUUID()
         : 'a' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-      global.sessionStorage.setItem(chave, novo);
+      global.sessionStorage.setItem(CHAVE_SESSAO, novo);
       return novo;
     } catch (e) {
-      return 'x' + Math.random().toString(36).slice(2, 14) + Date.now().toString(36);
+      sessaoSemArmazenamento = sessaoSemArmazenamento || 'x' + Math.random().toString(36).slice(2, 14) + Date.now().toString(36);
+      return sessaoSemArmazenamento;
     }
   }
-  var SESSAO = sessao();
+
+  function esquecer() {
+    fila = [];
+    sessaoSemArmazenamento = null;
+    try { global.sessionStorage.removeItem(CHAVE_SESSAO); } catch (e) { /* nada guardado */ }
+  }
 
   function dispositivo() {
     var l = global.innerWidth;
@@ -56,7 +70,7 @@
 
   function enviar() {
     temporizador = null;
-    if (!fila.length) { return; }
+    if (!permitido() || !fila.length) { return; }
     var lote = fila.splice(0, fila.length);
     var cabecalhos = { 'Content-Type': 'application/json' };
     try {
@@ -67,12 +81,13 @@
       // keepalive: o envio de saida (pagehide) sobrevive ao fechamento da pagina.
       global.fetch(ENDPOINT, {
         method: 'POST', headers: cabecalhos, keepalive: true,
-        body: JSON.stringify({ sessaoId: SESSAO, dispositivo: dispositivo(), eventos: lote })
+        body: JSON.stringify({ sessaoId: sessao(), dispositivo: dispositivo(), eventos: lote })
       }).catch(function () { /* sem telemetria; nada a fazer */ });
     } catch (e) { /* idem */ }
   }
 
   function registrar(evento) {
+    if (!permitido()) { return; }
     evento.pagina = global.location.pathname;
     fila.push(evento);
     if (fila.length >= MAX_FILA) { enviar(); return; }
@@ -158,6 +173,25 @@
   });
   global.addEventListener('pagehide', fecharCiclo);
 
-  registrar({ tipo: 'VISUALIZACAO', altura: alturaDoc() });
-  medirRolagem();
+  var medindo = false;
+
+  /** Comeca a contar do zero no aceite (ou ja na abertura, se aceito antes); na recusa, descarta tudo. */
+  function aplicarConsentimento() {
+    if (!permitido()) {
+      medindo = false;
+      esquecer();
+      return;
+    }
+    if (medindo) { return; }
+    medindo = true;
+    profundidadeMax = 0;
+    rolagemEnviada = -1;
+    segundosAtivos = 0;
+    ativoDesde = doc.visibilityState === 'visible' ? Date.now() : null;
+    registrar({ tipo: 'VISUALIZACAO', altura: alturaDoc() });
+    medirRolagem();
+  }
+
+  doc.addEventListener('consentimento:mudou', aplicarConsentimento);
+  aplicarConsentimento();
 })(window);

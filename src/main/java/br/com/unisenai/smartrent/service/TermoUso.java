@@ -9,14 +9,13 @@ package br.com.unisenai.smartrent.service;
  */
 public final class TermoUso {
 
-    public static final String VERSAO = "1.0";
+    public static final String VERSAO = "1.1";
 
     public static final String TITULO = "Termo de uso e responsabilidade do anunciante";
 
-    // TODO(juridico) - PENDENTE DE REVISAO: o item 5 do texto abaixo ainda cita o WhatsApp, canal que foi
-    // REMOVIDO da plataforma (o contato agora e exclusivamente pelo SmartChat). O texto juridico NAO foi
-    // alterado aqui por decisao de produto: o setor responsavel deve reescrever o item 5 e definir se a
-    // versao do termo muda (VERSAO) e se os anunciantes precisam aceitar de novo.
+    // TODO(juridico) - PENDENTE DE REVISAO: a versao 1.1 (2026-12-03) acrescentou o item 3 (conteudo gerado ou
+    // alterado por IA) e reescreveu o item de contato (agora so pelo SmartChat). Os aceites anteriores continuam
+    // registrados com a versao que foi aceita; a 1.1 e pedida na proxima criacao, publicacao ou confirmacao de edicao.
     public static final String TEXTO = """
             1. Veracidade das informações. O anunciante declara que todas as informações, fotos e vídeos \
             do anúncio são verdadeiros, atuais e retratam fielmente o imóvel, e que possui direito de \
@@ -26,18 +25,24 @@ public final class TermoUso {
             vídeos enviados ou ter autorização para usá-los, e autoriza a plataforma a exibi-los no \
             catálogo.
 
-            3. Preço e reservas. O preço em vigor no momento da criação de uma reserva é o preço dessa \
+            3. Conteúdo com inteligência artificial. Conteúdos gerados ou substancialmente alterados por \
+            ferramentas de inteligência artificial deverão ser identificados como tais e não poderão induzir \
+            o interessado a erro sobre características reais do imóvel, incluindo dimensões, ambientes, vista, \
+            localização, equipamentos, áreas de lazer ou serviços disponíveis. O anunciante permanece \
+            responsável pela veracidade das informações e pelo uso lícito do conteúdo.
+
+            4. Preço e reservas. O preço em vigor no momento da criação de uma reserva é o preço dessa \
             reserva: alterações posteriores de preço ou de anúncio não afetam reservas já criadas, que \
             devem ser honradas nas condições originais.
 
-            4. Alterações de anúncio. Ao editar um anúncio publicado, o anunciante está ciente de que ele \
+            5. Alterações de anúncio. Ao editar um anúncio publicado, o anunciante está ciente de que ele \
             ficará fora do ar durante a edição e por mais um período após a confirmação das alterações, \
             sem receber novas reservas. Reservas existentes não são canceladas.
 
-            5. Contato. O link de WhatsApp informado só é exibido a usuários autenticados, e o anunciante \
-            concorda com o contato por esse canal para tratar de reservas.
+            6. Contato. O contato com interessados e hóspedes acontece pelo SmartChat da plataforma, e o \
+            anunciante concorda em tratar das reservas por esse canal.
 
-            6. Registro. O aceite deste termo é registrado com data, hora, versão e endereço IP.
+            7. Registro. O aceite deste termo é registrado com data, hora, versão e endereço IP.
             """;
 
     private TermoUso() {

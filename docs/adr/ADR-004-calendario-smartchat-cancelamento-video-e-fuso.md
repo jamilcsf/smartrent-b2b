@@ -86,8 +86,9 @@ foi decidido e o que ficou como suposição.
 - Texto definitivo da política de cancelamento e dos termos; hoje há um texto **provisório** em
   `textos-pendentes-juridico.properties`, claramente marcado.
 - Direito de arrependimento (CDC, art. 49): ponto de extensão `CANCEL_REGRET_DAYS=0` (desligado e sem efeito).
-- **Item 5 do termo de uso** (`TermoUso`) ainda cita o WhatsApp, canal removido; não foi reescrito. É preciso decidir o
-  novo texto, a versão do termo e se os anunciantes aceitam de novo.
+- **Termo de uso** (`TermoUso`): em 2026-12-03 a versão 1.1 trocou a menção ao WhatsApp pelo SmartChat e acrescentou o item de
+  conteúdo gerado ou alterado por IA. Não há aceite forçado: a 1.1 é pedida na próxima criação, publicação ou confirmação de edição.
+  O texto segue pendente de revisão jurídica, inclusive a decisão de exigir novo aceite de quem já tem anúncio publicado.
 
 ## Consequências
 

@@ -170,6 +170,7 @@
       alternar(painel.hidden);
     });
     global.addEventListener('resize', function () { posicionar(); });
+    document.addEventListener('consentimento:faixa', function () { posicionar(); });
     painel.addEventListener('click', aoClicarNoPainel);
     painel.addEventListener('keydown', aoTeclarNoPainel);
     document.addEventListener('keydown', function (e) {
@@ -191,7 +192,8 @@
     if (!botao) { return; }
     var t = tamanhoBotao();
     var livreX = Math.max(0, global.innerWidth - t - 2 * MARGEM);
-    var livreY = Math.max(0, global.innerHeight - t - 2 * MARGEM);
+    var faixa = global.Consentimento ? global.Consentimento.alturaFaixa() : 0; // o botao sobe junto com a faixa de cookies
+    var livreY = Math.max(0, global.innerHeight - faixa - t - 2 * MARGEM);
     var pos = prefs.pos || { x: 0, y: 1 };
     botao.style.left = (MARGEM + Math.min(1, Math.max(0, pos.x)) * livreX) + 'px';
     botao.style.top = (MARGEM + Math.min(1, Math.max(0, pos.y)) * livreY) + 'px';

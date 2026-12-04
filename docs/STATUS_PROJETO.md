@@ -253,6 +253,54 @@ Pendente: validar V20 e Flyway 11 em PostgreSQL real; rotacionar a credencial e,
 **V2 (não implementado):** negar por padrão no `SecurityConfig`, UUID em reserva/notificação/imóvel, CSP com nonce, moderação por IA e detecção semântica de burla do filtro, imagens e comprovantes no chat,
 rotação de chave da cifra e AAD com id da linha, rate limit distribuído, scan de CVE com banco de vulnerabilidades no CI.
 
+## 🔎 Auditoria técnica e funcional (2026-12-03): limitações registradas
+
+Os achados do relatório de auditoria foram conferidos no código da `main` (`c3a5272`) e documentados na seção
+"Limitações do protótipo" do `README.md`. São limitações conhecidas, não funcionalidades concluídas:
+
+| ID | Limitação | Situação |
+|---|---|---|
+| A1 | Pagamento por `GatewayPagamentoSandbox`, sem cobrança real | Simulado no protótipo |
+| A2 | `NotificadorEmail` (SmartChat, cancelamento, lembrete de edição) só registra em log; `EmailSender` (conta, exclusão de dados, moderação) envia pela Brevo se houver chave | Parcialmente simulado |
+| A3 | `DataDeletionExecutor` sem implementação: a exclusão ou anonimização não é executada | **Pendente** |
+| A4 | Termos, política de cancelamento e textos de privacidade sem revisão jurídica; o termo do anunciante passou à versão 1.1 (sem a menção ao WhatsApp, com cláusula sobre IA) | Pendente (jurídico) |
+| A5 | Não há geração de imagens por IA | Fora do escopo |
+| A6 | Vídeos em disco local; fotos em armazenamento S3 só com as variáveis `R2_*` | Persistência em produção **a confirmar** |
+| A7 | Evidência do CI do último commit: [execução nº 70](https://github.com/jamilcsf/smartrent-b2b/actions/runs/47001068104), commit `c3a5272`, com sucesso | Resolvido |
+| A8 | Fluxos autenticados (reserva, pagamento simulado, cancelamento) não retestados no ambiente publicado | **Pendente** |
+
+Os acentos corrompidos vistos no PowerShell não se repetem no servidor: `/api/termos/plataforma`, `/api/politica-cancelamento`
+e `/api/imoveis` publicados decodificam como UTF-8 válido.
+
+## 🍪 Aceite de cookies (2026-12-03)
+
+- **Entregue:** faixa na primeira visita (`js/consentimento.js`, `css/consentimento.css`) com "Aceitar", "Recusar" e "Saiba mais", e link
+  "Preferências de cookies" no fim das páginas. As métricas anônimas (ADR-009) só começam depois do aceite; recusar apaga o identificador da
+  aba. A escolha fica só no navegador; sem migration nem mudança no servidor.
+- **Efeito:** mapas de calor e métricas do painel passam a contar só quem aceitou.
+- **Verificação:** suíte com 784 testes, 0 falhas (CT1280 a CT1282 são novos, verificações estáticas); o fluxo aceitar, recusar e reabrir foi
+  exercitado no navegador com os arquivos estáticos, sem o backend.
+- **Pendente:** revisão jurídica dos textos; decidir se é preciso guardar prova do consentimento no servidor; publicar no Render.
+
+## 💬 Avisos das limitações na interface (2026-12-03)
+
+- **Entregue:** a janela de pagamento diz que não há cobrança real e que "Confirmada" é aprovação simulada (`js/reservar.js`); o pedido de
+  exclusão de dados informa que a execução da exclusão ou anonimização ainda não existe; o aviso do assistente de mercado diz que o
+  mascaramento não garante anonimização e pede para não inserir dados sensíveis, senhas ou informações confidenciais
+  (os dois últimos em `textos-pendentes-juridico.properties`, provisórios).
+- **Verificação:** suíte com 787 testes, 0 falhas (CT1283 a CT1285 são novos, verificações estáticas); só a janela de pagamento foi vista no
+  navegador, sem o backend.
+- **Pendente:** revisão jurídica; ver os textos de exclusão e do assistente no site publicado.
+
+## 📜 Termo do anunciante 1.1 (2026-12-03)
+
+- **Entregue:** novo item 3 (conteúdo gerado ou substancialmente alterado por IA deve ser identificado e não pode induzir a erro) e o item
+  de contato reescrito para o SmartChat, sem o WhatsApp; `SemWhatsappTest` deixou de abrir exceção para `TermoUso`.
+- **Aceite:** cada aceite grava a versão. Quem já aceitou a 1.0 aceita a 1.1 na próxima criação, publicação ou confirmação de edição;
+  anúncios publicados continuam no ar. Sem migration.
+- **Verificação:** suíte com 789 testes, 0 falhas (CT1286 e CT1287 são novos).
+- **Pendente:** revisão jurídica; a plataforma não tem campo para marcar uma imagem como gerada por IA (a identificação é do anunciante).
+
 ## 📈 AV Inteligência de Dados — viabilidade e impacto do MVP (2026-10-20)
 
 - **Entregue:** [`analise-viabilidade-mvp.md`](analise-viabilidade-mvp.md) (viabilidade técnica, econômica e de impacto, riscos, critérios de "segue/ajusta/para" e matriz requisito × evidência) e `scripts/analise_viabilidade.py` (modelo de equilíbrio reproduzível).
