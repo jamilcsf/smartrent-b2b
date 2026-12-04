@@ -24,6 +24,12 @@ body.sr-saindo { opacity: 0; transition: opacity .1s ease-in; }
 #gradeImoveis > a:nth-child(n+5) { animation-delay: .08s; }
 [role="dialog"][aria-modal="true"] { animation: sr-fade .12s ease-out backwards; }
 
+/* Saida: toasts, modais e painel somem em ~.12s antes de serem removidos (js: Acessibilidade.sair). */
+@keyframes sr-some { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sr-some-baixo { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(4px); } }
+.sr-sai { animation: sr-some .12s ease-in forwards !important; pointer-events: none; }
+#toasts > .sr-sai, #a11yPainel.sr-sai, [role="dialog"][aria-modal="true"].sr-sai > div { animation: sr-some-baixo .12s ease-in forwards !important; }
+
 /* ---------- Foco visivel e salto para o conteudo ---------- */
 :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; border-radius: 4px; }
 .a11y-pular { position: fixed; left: .75rem; top: -4rem; z-index: 100000; background: #1e3a8a; color: #fff; font: 700 .875rem system-ui, sans-serif;

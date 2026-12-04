@@ -13,6 +13,11 @@
     return d.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  /** Remove o elemento com um fade-out curto (cai para remoção direta se o recurso não carregou). */
+  function sair(el) {
+    if (window.Acessibilidade && window.Acessibilidade.sair) { window.Acessibilidade.sair(el); } else { el.remove(); }
+  }
+
   /** Aviso rápido no canto da tela. */
   function toast(mensagem, tipo) {
     var cores = tipo === 'erro' ? 'bg-rose-600' : (tipo === 'aviso' ? 'bg-amber-600' : 'bg-emerald-600');
@@ -28,7 +33,7 @@
     t.className = 'text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg ' + cores;
     t.innerText = mensagem;
     caixa.appendChild(t);
-    setTimeout(function () { t.remove(); }, tipo === 'erro' ? 8000 : 4500);
+    setTimeout(function () { sair(t); }, tipo === 'erro' ? 8000 : 4500);
   }
 
   /**
@@ -49,7 +54,7 @@
       '</div>';
     document.body.appendChild(fundo);
 
-    function fechar() { fundo.remove(); document.removeEventListener('keydown', aoTecla); }
+    function fechar() { sair(fundo); document.removeEventListener('keydown', aoTecla); }
     function aoTecla(e) { if (e.key === 'Escape') { fechar(); } }
     document.addEventListener('keydown', aoTecla);
 
