@@ -265,9 +265,9 @@ Os achados do relatório de auditoria foram conferidos no código da `main` (`c3
 | A3 | `DataDeletionExecutor` sem implementação: a exclusão ou anonimização não é executada | **Pendente** |
 | A4 | Termos, política de cancelamento e textos de privacidade sem revisão jurídica; o termo do anunciante passou à versão 1.1 (sem a menção ao WhatsApp, com cláusula sobre IA) | Pendente (jurídico) |
 | A5 | Não há geração de imagens por IA | Fora do escopo |
-| A6 | Vídeos em disco local; fotos em armazenamento S3 só com as variáveis `R2_*` | Persistência em produção **a confirmar** |
-| A7 | Evidência do CI do último commit: [execução nº 70](https://github.com/jamilcsf/smartrent-b2b/actions/runs/47001068104), commit `c3a5272`, com sucesso | Resolvido |
-| A8 | Fluxos autenticados (reserva, pagamento simulado, cancelamento) não retestados no ambiente publicado | **Pendente** |
+| A6 | Vídeos em disco local; fotos em armazenamento S3 só com as variáveis `R2_*` | Fotos: **carregaram depois de um novo deploy** (ver abaixo); vídeos não testados e seguem no disco |
+| A7 | Evidência do CI do commit publicado: [execução nº 74](https://github.com/jamilcsf/smartrent-b2b/actions/runs/47248006353), commit `9f434ae`, com sucesso | Resolvido (falta anexar a captura ao relatório) |
+| A8 | Fluxos autenticados (reserva, pagamento simulado, cancelamento) não retestados no ambiente publicado | **Pendente** (exigem login) |
 
 Os acentos corrompidos vistos no PowerShell não se repetem no servidor: `/api/termos/plataforma`, `/api/politica-cancelamento`
 e `/api/imoveis` publicados decodificam como UTF-8 válido.
@@ -280,7 +280,7 @@ e `/api/imoveis` publicados decodificam como UTF-8 válido.
 - **Efeito:** mapas de calor e métricas do painel passam a contar só quem aceitou.
 - **Verificação:** suíte com 784 testes, 0 falhas (CT1280 a CT1282 são novos, verificações estáticas); o fluxo aceitar, recusar e reabrir foi
   exercitado no navegador com os arquivos estáticos, sem o backend.
-- **Pendente:** revisão jurídica dos textos; decidir se é preciso guardar prova do consentimento no servidor; publicar no Render.
+- **Pendente:** revisão jurídica dos textos; decidir se é preciso guardar prova do consentimento no servidor.
 
 ## 💬 Avisos das limitações na interface (2026-12-03)
 
@@ -290,7 +290,7 @@ e `/api/imoveis` publicados decodificam como UTF-8 válido.
   (os dois últimos em `textos-pendentes-juridico.properties`, provisórios).
 - **Verificação:** suíte com 787 testes, 0 falhas (CT1283 a CT1285 são novos, verificações estáticas); só a janela de pagamento foi vista no
   navegador, sem o backend.
-- **Pendente:** revisão jurídica; ver os textos de exclusão e do assistente no site publicado.
+- **Pendente:** revisão jurídica; ver, com login, os textos de exclusão e do assistente no site publicado.
 
 ## 📜 Termo do anunciante 1.1 (2026-12-03)
 
@@ -300,6 +300,24 @@ e `/api/imoveis` publicados decodificam como UTF-8 válido.
   anúncios publicados continuam no ar. Sem migration.
 - **Verificação:** suíte com 789 testes, 0 falhas (CT1286 e CT1287 são novos).
 - **Pendente:** revisão jurídica; a plataforma não tem campo para marcar uma imagem como gerada por IA (a identificação é do anunciante).
+
+## 🚀 Publicação e verificações no ar (2026-12-03)
+
+O [PR 35](https://github.com/jamilcsf/smartrent-b2b/pull/35) (cookies, avisos e termo 1.1) foi mesclado na `main` (`9f434ae`) e publicado no
+Render por deploy manual, concluído às 23h04 (Brasília). O deploy incluiu o PR 34, que ainda não estava no ar. O auto-deploy está ligado,
+mas não havia disparado nos merges dos PRs 34 e 35 quando foi conferido.
+
+| Verificado em <https://smartrent-b2b.onrender.com>, sem login | Resultado |
+|---|---|
+| CI da `main` ([execução nº 74](https://github.com/jamilcsf/smartrent-b2b/actions/runs/47248006353)) | Sucesso |
+| Faixa de cookies no catálogo | Aparece com "Saiba mais", "Recusar" e "Aceitar"; há o link "Preferências de cookies"; antes da escolha não havia identificador de métricas |
+| `/api/termos/atual` | Versão 1.1, com a cláusula de IA e sem WhatsApp |
+| `js/reservar.js` publicado | Contém o aviso novo de pagamento simulado (a janela não foi aberta no ar) |
+| Capas dos 6 anúncios | Carregam depois do deploy (HTTP 200), inclusive uma conferida antes dele: indica armazenamento persistente de fotos. As variáveis `R2_*` não foram conferidas no painel |
+
+**Ainda não verificado no ar (exige login):** reserva, pagamento simulado e cancelamento; aviso do pedido de exclusão de dados; aviso do
+assistente de mercado, inclusive no celular; exibição do termo 1.1 ao publicar um anúncio. Aceitar e recusar cookies foram exercitados só
+no ambiente local. Vídeos não foram testados.
 
 ## 📈 AV Inteligência de Dados — viabilidade e impacto do MVP (2026-10-20)
 

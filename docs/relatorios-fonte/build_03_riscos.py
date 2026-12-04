@@ -52,7 +52,7 @@ riscos = [
     ("R09", "Vídeos (e fotos, sem as variáveis R2_*) guardados em disco local não sobreviverem a um "
             "novo deploy nem escalarem para mais de um servidor.", "Alta", "Médio", "Alta",
      "Fotos já podem ir para armazenamento S3 (Cloudflare R2 ou Supabase Storage) pela interface "
-     "MidiaStorage; falta confirmar a persistência em produção, e os vídeos seguem no disco."),
+     "MidiaStorage; em produção as fotos continuaram disponíveis após o deploy de 2026-12-03; os vídeos seguem no disco."),
     ("R10", "Lembretes de edição esquecida, avisos do SmartChat e de cancelamento não chegarem por "
             "e-mail, hoje apenas registrados em log.", "Alta", "Médio",
      "Alta", "Os avisos in-app, o selo de destaque no painel e a contagem de tempo em edição "
