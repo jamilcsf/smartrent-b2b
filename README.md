@@ -301,7 +301,8 @@ está na lista de senhas comuns: ela vale como senha **atual**, mas não como no
 `/admin.html` (papel **ADMIN**; gestor e cliente recebem 403): visão geral da plataforma, **uso do site**, **mapas de calor**, listas de
 usuários/imóveis/reservas e exportação dos eventos de uso. O mapa de calor é desenhado **sobre a própria página** (iframe do mesmo site),
 por dispositivo, e vem com os elementos mais clicados e até onde as pessoas rolam. A coleta é **anônima** (sem usuário, IP, texto digitado
-nem cookies; respeita Do Not Track/GPC). Decisões, privacidade e pendências jurídicas: [ADR-009](docs/adr/ADR-009-painel-admin-e-telemetria-de-uso.md).
+nem cookies; respeita Do Not Track/GPC) e **só acontece depois do "Aceitar" na faixa de cookies**; a escolha pode ser mudada em
+"Preferências de cookies", no fim de cada página, e fica guardada apenas no navegador. Decisões, privacidade e pendências jurídicas: [ADR-009](docs/adr/ADR-009-painel-admin-e-telemetria-de-uso.md).
 
 | Método | Endpoint | Descrição |
 |---|---|---|
@@ -367,6 +368,24 @@ O site no Render e o `localhost` são independentes: o Render roda o código da 
 - **Fotos no Render:** sem as variáveis `R2_*`, as fotos ficam no disco do Render, apagado a cada deploy ou reinício. Cadastre os anúncios com fotos pouco antes de usar o site.
 - **Deploys:** com o auto-deploy ligado, todo `push` na `main` refaz o deploy e apaga essas fotos. Antes de uma demonstração, adie o `merge` ou desligue o auto-deploy (Settings → Build & Deploy).
 - **Hibernação:** o plano gratuito hiberna o serviço; a primeira visita leva cerca de 3 minutos. Abra o site uns 5 minutos antes de apresentá-lo.
+
+## ⚠️ Limitações do protótipo
+
+Projeto acadêmico: o que está abaixo é simulado, provisório ou ainda não existe, e não deve ser apresentado como pronto.
+
+| Tema | Situação |
+|---|---|
+| **Pagamento** | Simulado (`GatewayPagamentoSandbox`, a única implementação): aprova qualquer token, menos o de teste `recusado`. Não há cobrança real nem pedido de dados de cartão ou de conta bancária. Reserva "Confirmada" significa aprovada pela simulação. |
+| **E-mails** | Há dois contratos (quadro abaixo). Um registro de notificação não prova que a mensagem foi entregue. |
+| **Exclusão de dados** | O pedido é registrado e pode ser analisado, mas a execução (exclusão ou anonimização) **não está implementada**: `DataDeletionExecutor` é só uma interface, e concluir um pedido é recusado. |
+| **Textos jurídicos** | Termos da plataforma, termo do anunciante, política de cancelamento, textos de privacidade e a faixa de cookies são provisórios, sem revisão jurídica. |
+| **Imagens por IA** | A plataforma não gera imagens: recebe e trata os arquivos enviados pelo usuário. |
+| **Mídias** | Fotos vão para o armazenamento S3 (Cloudflare R2 ou Supabase Storage) só quando as variáveis `R2_*` estão configuradas; **vídeos ficam no disco**, que o Render apaga a cada deploy ou reinício. |
+
+| Envio | Contrato | Entrega |
+|---|---|---|
+| Verificação de e-mail, senha, troca de e-mail, exclusão de dados e moderação | `EmailSender` | Real pela Brevo quando `BREVO_API_KEY` está configurada; sem a chave, só log |
+| Notificações do SmartChat, cancelamento e lembrete de edição esquecida | `NotificadorEmail` | **Sempre só log** (`EMAIL_LOG`), mesmo com a Brevo configurada |
 
 ## 🗺️ Roadmap (V2)
 

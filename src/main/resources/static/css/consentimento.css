@@ -1,0 +1,29 @@
+/* Aceite de cookies (js/consentimento.js). Medidas em rem para acompanhar o tamanho de texto da acessibilidade.
+   z-index 60: acima do conteudo e dos cabecalhos (40/50), abaixo dos modais (90) e dos avisos (100). */
+#consFaixa { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 80vh; overflow-y: auto;
+  background: #ffffff; color: #1e293b; border-top: 1px solid #cbd5e1; box-shadow: 0 -8px 24px rgba(15, 23, 42, .12);
+  padding: .875rem 1rem calc(.875rem + env(safe-area-inset-bottom)); font-size: .8125rem; line-height: 1.5; text-align: left; }
+#consFaixa .cons-caixa { max-width: 70rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+#consFaixa .cons-texto { flex: 1 1 24rem; min-width: 0; }
+#consFaixa h2 { font-size: .9375rem; font-weight: 800; color: #0f172a; margin: 0 0 .25rem; }
+#consFaixa h3 { font-weight: 700; color: #0f172a; margin: .5rem 0 .125rem; }
+#consFaixa p { margin: 0 0 .25rem; }
+#consFaixa .cons-situacao:empty { display: none; }
+#consFaixa .cons-situacao { font-weight: 600; }
+#consFaixa .cons-acoes { display: flex; gap: .625rem; flex: 0 0 auto; }
+/* Aceitar e recusar usam o mesmo estilo: nenhuma das escolhas e favorecida. */
+#consFaixa .cons-btn { min-height: 2.75rem; min-width: 8rem; padding: .5rem 1.25rem; border-radius: .75rem; border: 1px solid #1e3a8a;
+  background: #1e3a8a; color: #ffffff; font-weight: 700; cursor: pointer; }
+#consFaixa .cons-btn:hover { background: #1e40af; }
+#consFaixa .cons-detalhes { flex: 1 1 100%; border-top: 1px solid #e2e8f0; padding-top: .25rem; }
+#consFaixa [hidden] { display: none; }
+.cons-link { background: none; border: 0; padding: .5rem .25rem; min-height: 2.75rem; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+#consFaixa .cons-link { color: #1d4ed8; font-weight: 600; padding-left: 0; }
+.cons-preferencias { display: block; margin: .25rem auto 0; font-size: .75rem; }
+.cons-rodape { text-align: center; color: #64748b; padding: .5rem 1rem; }
+#consFaixa .cons-btn:focus-visible, .cons-link:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+@media (max-width: 639px) {
+  #consFaixa .cons-acoes { flex: 1 1 100%; }
+  #consFaixa .cons-btn { flex: 1 1 0; min-width: 0; }
+}

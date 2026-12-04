@@ -91,7 +91,8 @@
       titulo: 'Pagamento', largura: 'max-w-md',
       corpo: '<p class="text-xs mb-3">Reserva <b>#' + reserva.id + '</b> criada, aguardando pagamento até <b>' + UI.dataHora(reserva.expiraEm) + '</b>. Depois disso as datas são liberadas.</p>' +
         '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200">' + linha('Total a pagar', moeda(reserva.total), true) + '</div>' +
-        '<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900"><b>Ambiente de teste:</b> o pagamento é simulado e nenhum dado de cartão é solicitado.' +
+        '<div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900"><b>Ambiente acadêmico — pagamento simulado.</b> Nenhuma cobrança financeira real é feita e nenhum dado de cartão ou de conta bancária é pedido. ' +
+          'A situação “Confirmada” indica aprovação pelo ambiente de simulação.' +
           '<label class="block mt-2"><span class="font-semibold">Resultado simulado</span>' +
           '<select id="pg-resultado" class="mt-1 w-full border border-amber-300 rounded-lg p-1.5 bg-white"><option value="ok">Pagamento aprovado</option><option value="recusado">Pagamento recusado</option></select></label></div>' +
         '<p id="pg-erro" class="hidden mt-3 text-xs font-semibold text-rose-700"></p>',

@@ -308,6 +308,9 @@ rf_list = [
     ("RF54", "Toda ação de moderação (suspensão, reativação, mensagem, decisão de denúncia, revisão de "
              "alerta e abertura de denúncia) deve gravar uma linha imutável com autor, alvo, justificativa e "
              "referência, consultável em um histórico.", "Must"),
+    ("RF55", "Na primeira visita o sistema deve perguntar sobre as métricas anônimas de navegação, oferecendo "
+             "aceitar e recusar com o mesmo destaque; sem aceite nada é medido, e a escolha deve poder ser "
+             "mudada a qualquer momento.", "Must"),
     ("RF22", "O sistema deve manter trilha de auditoria dos aceites do termo (usuário, imóvel, "
              "versão, data, hora e IP), das alterações de preço e das ações sobre o anúncio.",
      "Should"),

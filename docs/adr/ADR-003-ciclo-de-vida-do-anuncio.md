@@ -61,7 +61,7 @@ já criadas. Esta ADR registra as decisões do fluxo criar → pré-publicar →
 ## Suposições a validar
 
 - Gestores se cadastram sozinhos pelo seletor da tela de cadastro (não há aprovação).
-- O termo de uso (`TermoUso`, versão 1.0) é um texto de trabalho e precisa de revisão jurídica.
+- O termo de uso (`TermoUso`, versão 1.1 desde 2026-12-03) é um texto de trabalho e precisa de revisão jurídica.
 - Reservas são registradas pelo gestor; não há fluxo de reserva autoatendido por cliente.
 - Preço de anúncio publicado só muda pelo fluxo de edição.
 - O "portal da transparência" é o `index.html`; a sugestão de IA em lote foi acrescentada a ele.

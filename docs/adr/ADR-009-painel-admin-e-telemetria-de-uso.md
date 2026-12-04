@@ -41,6 +41,12 @@ degraus de 10%) e `PERMANENCIA` (segundos com a aba visível).
 | papel (`VISITANTE`/`CLIENTE`/`ANFITRIAO`/`ADMIN`) e classe de tela | cookies, `localStorage`, URL completa |
 | sorteio de sessão do navegador (`sessionStorage`, vale por aba) | cruzamento com a conta |
 
+- **Aceite (2026-12-03):** o coletor só registra e envia depois do "Aceitar" na faixa de cookies (`js/consentimento.js`). Recusar, ou
+  não escolher, significa não medir; recusar depois de aceitar descarta a fila e apaga o sorteio de sessão. "Aceitar" e "Recusar" têm o
+  mesmo destaque, e a escolha pode ser mudada em "Preferências de cookies". Ela fica só no navegador (`localStorage`,
+  `smartrent.consentimento`, com versão): não há cookie próprio, tabela nem registro no servidor. DNT/GPC valem como recusa e a faixa não
+  aparece sozinha. Login, segurança (inclusive os scripts do Google, que podem gravar cookies) e preferências são tratados como necessários.
+  **Consequência:** mapas de calor e métricas passam a representar só quem aceitou. O endpoint continua público e não confere o aceite.
 - O coletor (`js/telemetria.js`) respeita **Do Not Track** e **Global Privacy Control** (também no servidor), não roda em iframe nem no
   próprio painel e falha em silêncio.
 - O endpoint `POST /api/telemetria/eventos` é **público**, então nada que chega é confiado (`TelemetriaService`): lote de até 50
@@ -69,9 +75,10 @@ Ao lado: elementos mais clicados da página e até onde se rola.
 
 ## Limites e pendências
 
-- **Jurídico/LGPD (pendente, não decidido aqui):** os dados são anônimos e agregáveis, mas a necessidade de aviso/consentimento, o texto da
-  política de privacidade e o prazo de retenção definitivo dependem do setor jurídico, como nos demais textos provisórios do projeto.
-  Enquanto isso valem DNT/GPC, o prazo de 180 dias e a coleta desligável.
+- **Jurídico/LGPD (pendente, não decidido aqui):** os dados são anônimos e agregáveis e a coleta depende de aceite, mas o texto da faixa
+  e da política de privacidade, a classificação dos scripts do Google como necessários, a eventual guarda de prova do consentimento e o
+  prazo de retenção definitivo dependem do setor jurídico, como nos demais textos provisórios do projeto. Valem também DNT/GPC, o prazo
+  de 180 dias e a coleta desligável.
 - **Conversão** (reservas criadas ÷ sessões que abriram um anúncio) é aproximada: sem identificador de pessoa não se liga o clique à reserva.
 - Os dados de demonstração (`scripts/dados-telemetria-demo.sql`) são **sintéticos** e geram cliques só para desktop; não os confunda com uso real.
 - Limite por IP é em memória (uma instância). Atrás de proxy, exige `FORWARD_HEADERS_STRATEGY=framework`; com várias instâncias, trocar
