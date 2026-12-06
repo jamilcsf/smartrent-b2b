@@ -27,12 +27,14 @@ class SemWhatsappTest {
 
     private static final Pattern PADRAO = Pattern.compile("whatsapp|wa\\.me|api\\.whatsapp", Pattern.CASE_INSENSITIVE);
 
-    /** Unicos lugares onde a palavra pode aparecer: historico de migrations e o filtro que a bloqueia. */
+    /** Unicos lugares onde a palavra pode aparecer: historico de migrations, o filtro que a bloqueia e a caixa de compartilhar o anuncio. */
     private static boolean permitido(Path p) {
         String s = p.toString().replace('\\', '/');
         return s.contains("/db/migration/")
                 // lista de mensageiros que o filtro do SmartChat MASCARA (e o oposto de oferecer o canal)
-                || s.endsWith("/service/MessageFilterService.java");
+                || s.endsWith("/service/MessageFilterService.java")
+                // destino para o visitante ENVIAR o link do anuncio a quem quiser; nao e canal de contato com o anfitriao
+                || s.endsWith("/static/js/compartilhar.js");
     }
 
     @Test
