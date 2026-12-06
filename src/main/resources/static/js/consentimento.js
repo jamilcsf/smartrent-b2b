@@ -104,7 +104,8 @@
       '<p>Páginas abertas, posição dos cliques, rolagem e tempo na página, com um identificador sorteado que vale ' +
       'só para a aba. Sem o que você digita e sem identificar você. Respeitamos "Do Not Track" e ' +
       '"Global Privacy Control".</p>' +
-      '<p>Você pode mudar a escolha em "Preferências de cookies", no fim da página. Texto provisório, em revisão.</p>' +
+      '<p>Você pode mudar a escolha em "Preferências de cookies", no fim da página. Detalhes na ' +
+      '<a href="/cookies.html">Política de Cookies</a> e na <a href="/privacidade.html">Política de Privacidade</a>. Texto provisório, em revisão.</p>' +
       '</div>' +
       '</div>';
     el.querySelector('.cons-situacao').textContent = textoDaSituacao();
@@ -160,6 +161,11 @@
       doc.body.appendChild(rodape);
     }
     rodape.appendChild(botao);
+    var politicas = doc.createElement('nav');
+    politicas.className = 'cons-politicas';
+    politicas.setAttribute('aria-label', 'Políticas da plataforma');
+    politicas.innerHTML = '<a href="/privacidade.html">Privacidade</a><a href="/cookies.html">Cookies</a><a href="/qualidade.html">Qualidade</a>';
+    rodape.insertBefore(politicas, botao);
   }
 
   function iniciar() {
