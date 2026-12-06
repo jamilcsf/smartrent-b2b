@@ -12,9 +12,11 @@
   var DESTINOS = [
     { nome: 'WhatsApp', imagem: '/img/mensageiro-verde.svg',
       link: function (url, titulo) { return 'https://wa.me/?text=' + encodeURIComponent(titulo + ' ' + url); } },
-    { nome: 'E-mail', imagem: '/img/email.svg', mesmaAba: true,
+    // Gmail no navegador: um link mailto: não faz nada em computador sem programa de e-mail configurado.
+    { nome: 'Gmail', imagem: '/img/email.svg',
       link: function (url, titulo) {
-        return 'mailto:?subject=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(titulo + '\n\n' + url);
+        return 'https://mail.google.com/mail/?view=cm&fs=1&su=' + encodeURIComponent(titulo) +
+               '&body=' + encodeURIComponent(titulo + '\n\n' + url);
       } },
     { nome: 'Telegram', imagem: '/img/telegram.svg',
       link: function (url, titulo) {
@@ -55,7 +57,7 @@
 
     var destinos = DESTINOS.map(function (d) {
       return '<a class="' + ITEM + '" data-destino href="' + escapar(d.link(url, titulo)) + '"' +
-             (d.mesmaAba ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' +
+             ' target="_blank" rel="noopener noreferrer">' +
              '<img src="' + d.imagem + '" alt="" class="w-10 h-10">' + d.nome + '</a>';
     }).join('');
 

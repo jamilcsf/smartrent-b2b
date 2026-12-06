@@ -295,9 +295,34 @@
           principal.innerHTML = '<img src="' + escapar(m.url) + '" alt="" class="w-full h-full object-contain">';
         });
       } else {
-        principal.innerHTML = '<img src="' + escapar(m.url) + '" alt="' + escapar(imovel.titulo) +
-          '" class="w-full h-full object-contain">';
+        // Fundo: a propria foto desfocada, que se move no paralaxe; a foto da frente fica inteira e parada.
+        principal.innerHTML = '<img data-fundo src="' + escapar(m.url) + '" alt="" aria-hidden="true" ' +
+          'class="absolute inset-0 w-full h-full object-cover pointer-events-none" ' +
+          'style="filter:blur(14px) brightness(.65);will-change:transform">' +
+          '<img src="' + escapar(m.url) + '" alt="' + escapar(imovel.titulo) +
+          '" class="relative w-full h-full object-contain">';
+        moverFundo();
       }
+    }
+
+    var ponteiroX = 0; // posicao do mouse sobre a foto, de -0.5 a 0.5
+
+    function semMovimento() {
+      return document.documentElement.classList.contains('a11y-sem-animacao') ||
+             !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    /** Paralaxe: o fundo acompanha a rolagem e o mouse numa velocidade diferente da foto. */
+    function moverFundo() {
+      var fundo = principal && principal.querySelector('[data-fundo]');
+      if (!fundo) { return; }
+      var x = 0, y = 0;
+      if (!semMovimento()) {
+        // Limites menores que a folga criada pelo scale, para a borda do fundo nunca aparecer.
+        y = Math.max(-60, Math.min(60, (96 - principal.getBoundingClientRect().top) * 0.35));
+        x = ponteiroX * -60;
+      }
+      fundo.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(1.4)';
     }
 
     /** Rola so a faixa de miniaturas (scrollIntoView moveria a pagina inteira). */
@@ -330,6 +355,15 @@
       raiz.querySelector('#galeriaAnterior').addEventListener('click', function () { avancar(-1); });
       raiz.querySelector('#galeriaProxima').addEventListener('click', function () { avancar(1); });
       document.addEventListener('keydown', aoTeclar);
+    }
+    if (principal) {
+      global.addEventListener('scroll', moverFundo, { passive: true });
+      principal.addEventListener('mousemove', function (e) {
+        var r = principal.getBoundingClientRect();
+        ponteiroX = (e.clientX - r.left) / r.width - 0.5;
+        moverFundo();
+      });
+      principal.addEventListener('mouseleave', function () { ponteiroX = 0; moverFundo(); });
     }
     if (midias.length) {
       var capa = midias.findIndex(function (m) { return m.capa; });
@@ -418,6 +452,7 @@
     return {
       destruir: function () {
         document.removeEventListener('keydown', aoTeclar);
+        global.removeEventListener('scroll', moverFundo);
         if (desligarCompartilhar) { desligarCompartilhar(); }
         limparViewer();
       }

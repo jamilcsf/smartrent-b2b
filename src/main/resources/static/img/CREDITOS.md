@@ -16,7 +16,7 @@
 
 ## email.svg
 
-- Tema: ícone da opção E-mail na caixa de compartilhar o anúncio.
+- Tema: ícone da opção Gmail na caixa de compartilhar o anúncio.
 - Origem: SVG Repo (www.svgrepo.com), arquivo fornecido pela equipe do projeto. Autor e licença **não informados**.
 - Usado em `js/compartilhar.js`.
 - PENDENTE: confirmar a licença; a marca pertence ao respectivo dono.
