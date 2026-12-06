@@ -27,3 +27,7 @@
   #consFaixa .cons-acoes { flex: 1 1 100%; }
   #consFaixa .cons-btn { flex: 1 1 0; min-width: 0; }
 }
+.cons-politicas { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; margin-top: .5rem; font-size: .75rem; }
+.cons-politicas a { color: #1d4ed8; text-decoration: underline; padding: .5rem .25rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.cons-politicas a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+#consFaixa .cons-detalhes a { color: #1d4ed8; text-decoration: underline; font-weight: 600; }
