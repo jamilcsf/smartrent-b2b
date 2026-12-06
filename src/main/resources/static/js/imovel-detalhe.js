@@ -80,6 +80,14 @@
            'aria-label="Mídia ' + (indice + 1) + '">' + conteudo + '</button>';
   }
 
+  /** Seta lateral sobre a midia principal. */
+  function seta(id, lado, icone, rotulo) {
+    return '<button type="button" id="' + id + '" aria-label="' + rotulo + '" title="' + rotulo + '" ' +
+           'class="absolute ' + lado + ' top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white ' +
+           'text-slate-800 shadow-lg flex items-center justify-center transition focus:outline-none focus:ring-2 ' +
+           'focus:ring-blue-500"><i data-lucide="' + icone + '" class="w-5 h-5 pointer-events-none"></i></button>';
+  }
+
   function galeria(midias) {
     if (!midias.length) {
       return '<div class="h-64 sm:h-80 rounded-2xl bg-gradient-to-br from-slate-200 to-slate-300 flex flex-col ' +
@@ -87,8 +95,17 @@
              '<i data-lucide="image-off" class="w-8 h-8 mb-2 text-slate-400"></i>' +
              '<span class="text-xs font-semibold">Fotos ainda não cadastradas</span></div>';
     }
-    return '<div id="galeriaPrincipal" class="h-64 sm:h-[26rem] rounded-2xl bg-slate-900 border border-slate-200 ' +
-           'overflow-hidden relative"></div>' +
+    // As setas ficam fora de #galeriaPrincipal porque o conteudo dele e recriado a cada troca de midia.
+    return '<div class="relative">' +
+             '<div id="galeriaPrincipal" class="h-64 sm:h-[26rem] rounded-2xl bg-slate-900 border border-slate-200 ' +
+             'overflow-hidden relative"></div>' +
+             (midias.length > 1
+               ? seta('galeriaAnterior', 'left-3', 'chevron-left', 'Mídia anterior') +
+                 seta('galeriaProxima', 'right-3', 'chevron-right', 'Próxima mídia') +
+                 '<span id="galeriaContador" aria-live="polite" class="absolute top-3 right-3 z-10 text-[10px] font-bold ' +
+                 'bg-black/70 text-white px-2 py-1 rounded pointer-events-none"></span>'
+               : '') +
+           '</div>' +
            '<div id="galeriaFaixa" class="flex gap-2 overflow-x-auto mt-3 pb-1">' +
              midias.map(miniatura).join('') +
            '</div>';
@@ -179,6 +196,8 @@
               '<span class="text-[10px] font-semibold px-2.5 py-1 rounded ' +
                 (imovel.ativo === false ? 'bg-slate-200 text-slate-600' : 'bg-emerald-100 text-emerald-700') + '">' +
                 (imovel.ativo === false ? 'Inativo' : 'Disponível') + '</span>' +
+              // No preview o anuncio ainda nao tem endereco publico para compartilhar.
+              (!opcoes.preview && global.Compartilhar ? global.Compartilhar.montar(imovel) : '') +
             '</div>' +
             '<h2 class="text-2xl font-bold text-slate-900 leading-tight">' + escapar(imovel.titulo || 'Título do anúncio') + '</h2>' +
             '<p class="flex items-center gap-1.5 text-sm text-slate-500 mt-1.5">' +
@@ -236,6 +255,7 @@
     var midias = imovel.midias || [];
     var principal = raiz.querySelector('#galeriaPrincipal');
     var viewer = null;
+    var atual = 0;
 
     function limparViewer() {
       if (viewer && viewer.destroy) { try { viewer.destroy(); } catch (e) { /* ignorado */ } }
@@ -246,10 +266,15 @@
       var m = midias[indice];
       if (!m || !principal) { return; }
       limparViewer();
+      atual = indice;
       raiz.querySelectorAll('.galeria-item').forEach(function (b) {
-        b.classList.toggle('border-blue-600', Number(b.dataset.indice) === indice);
-        b.classList.toggle('border-transparent', Number(b.dataset.indice) !== indice);
+        var marcado = Number(b.dataset.indice) === indice;
+        b.classList.toggle('border-blue-600', marcado);
+        b.classList.toggle('border-transparent', !marcado);
+        if (marcado) { revelarMiniatura(b); }
       });
+      var contador = raiz.querySelector('#galeriaContador');
+      if (contador) { contador.textContent = (indice + 1) + ' / ' + midias.length; }
 
       if (m.tipo === 'VIDEO') {
         // Sem autoplay e sem som automatico; so carrega o necessario (preload leve + poster). HLS onde o
@@ -275,9 +300,37 @@
       }
     }
 
+    /** Rola so a faixa de miniaturas (scrollIntoView moveria a pagina inteira). */
+    function revelarMiniatura(b) {
+      var faixa = b.parentNode;
+      var f = faixa.getBoundingClientRect(), m = b.getBoundingClientRect();
+      if (m.left < f.left) { faixa.scrollLeft -= f.left - m.left; }
+      else if (m.right > f.right) { faixa.scrollLeft += m.right - f.right; }
+    }
+
+    /** Anda `passo` posicoes, voltando ao comeco depois da ultima midia. */
+    function avancar(passo) {
+      mostrar((atual + passo + midias.length) % midias.length);
+    }
+
+    function aoTeclar(e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') { return; }
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
+      // Campos, video e visor 360 ja usam as setas; com modal aberto ou galeria oculta nao ha o que trocar.
+      if (e.target.closest && e.target.closest('input, textarea, select, video, [contenteditable="true"], #visor360')) { return; }
+      if (document.querySelector('[aria-modal="true"]:not(.hidden)') || !principal.getClientRects().length) { return; }
+      e.preventDefault();
+      avancar(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+
     raiz.querySelectorAll('.galeria-item').forEach(function (b) {
       b.addEventListener('click', function () { mostrar(Number(b.dataset.indice)); });
     });
+    if (midias.length > 1 && principal) {
+      raiz.querySelector('#galeriaAnterior').addEventListener('click', function () { avancar(-1); });
+      raiz.querySelector('#galeriaProxima').addEventListener('click', function () { avancar(1); });
+      document.addEventListener('keydown', aoTeclar);
+    }
     if (midias.length) {
       var capa = midias.findIndex(function (m) { return m.capa; });
       mostrar(capa >= 0 ? capa : 0);
@@ -354,13 +407,21 @@
       });
     }
 
+    var desligarCompartilhar = global.Compartilhar ? global.Compartilhar.ativar(raiz, imovel) : null;
+
     var btnChat = raiz.querySelector('#btnChat');
     if (btnChat && btnChat.tagName === 'BUTTON' && opcoes.aoAbrirChat) {
       btnChat.addEventListener('click', function () { opcoes.aoAbrirChat(); });
     }
 
     if (global.lucide) { global.lucide.createIcons(); }
-    return { destruir: limparViewer };
+    return {
+      destruir: function () {
+        document.removeEventListener('keydown', aoTeclar);
+        if (desligarCompartilhar) { desligarCompartilhar(); }
+        limparViewer();
+      }
+    };
   }
 
   global.ImovelDetalhe = { montar: montar, ativar: ativar, escapar: escapar, moeda: moeda };
