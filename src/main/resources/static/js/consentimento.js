@@ -160,12 +160,13 @@
       rodape.className = 'cons-rodape';
       doc.body.appendChild(rodape);
     }
-    rodape.appendChild(botao);
     var politicas = doc.createElement('nav');
     politicas.className = 'cons-politicas';
     politicas.setAttribute('aria-label', 'Políticas da plataforma');
-    politicas.innerHTML = '<a href="/privacidade.html">Privacidade</a><a href="/cookies.html">Cookies</a><a href="/qualidade.html">Qualidade</a>';
-    rodape.insertBefore(politicas, botao);
+    politicas.innerHTML = '<a href="/privacidade.html">Política de Privacidade</a>' +
+      '<a href="/cookies.html">Política de Cookies</a><a href="/qualidade.html">Política de Qualidade</a>';
+    politicas.appendChild(botao);
+    rodape.appendChild(politicas);
   }
 
   function iniciar() {
