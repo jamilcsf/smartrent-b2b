@@ -19,7 +19,6 @@
 #consFaixa [hidden] { display: none; }
 .cons-link { background: none; border: 0; padding: .5rem .25rem; min-height: 2.75rem; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 #consFaixa .cons-link { color: #1d4ed8; font-weight: 600; padding-left: 0; }
-.cons-preferencias { display: block; margin: .25rem auto 0; font-size: .75rem; }
 .cons-rodape { text-align: center; color: #64748b; padding: .5rem 1rem; }
 #consFaixa .cons-btn:focus-visible, .cons-link:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 
@@ -27,7 +26,21 @@
   #consFaixa .cons-acoes { flex: 1 1 100%; }
   #consFaixa .cons-btn { flex: 1 1 0; min-width: 0; }
 }
-.cons-politicas { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; margin-top: .5rem; font-size: .75rem; }
-.cons-politicas a { color: #1d4ed8; text-decoration: underline; padding: .5rem .25rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
+/* Links do rodape: linha divisoria, centralizados, em negrito cinza e separados por "|". */
+footer.bg-white { background-color: #f1f2f4; }
+.cons-politicas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; max-width: 80rem;
+  margin: .75rem auto 0; padding: .25rem 1rem 0; border-top: 1px solid #d1d5db; color: #5f6368; font-size: .6875rem; font-weight: 700; }
+.cons-politicas a, .cons-politicas .cons-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 0;
+  font-weight: inherit; text-decoration: none; }
+.cons-politicas a:hover, .cons-politicas .cons-link:hover { color: #1f2937; text-decoration: underline; }
+.cons-politicas > * + *::before { content: "|"; display: inline-block; margin: 0 .375rem; text-decoration: none; }
 .cons-politicas a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+/* Login e cadastro tem fundo escuro: os links acompanham a cor do rodape. */
+footer.text-blue-200 .cons-politicas { color: inherit; border-top-color: rgba(255, 255, 255, .2); }
+footer.text-blue-200 .cons-politicas a:hover, footer.text-blue-200 .cons-politicas .cons-link:hover { color: #ffffff; }
+/* Em tela estreita os itens ficam empilhados e o separador perde o sentido. */
+@media (max-width: 639px) {
+  .cons-politicas { flex-direction: column; }
+  .cons-politicas > * + *::before { content: none; }
+}
 #consFaixa .cons-detalhes a { color: #1d4ed8; text-decoration: underline; font-weight: 600; }
