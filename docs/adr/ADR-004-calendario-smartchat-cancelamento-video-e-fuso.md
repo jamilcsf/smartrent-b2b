@@ -1,8 +1,8 @@
-# ADR-004 — Calendário, bloqueios, SmartChat, cancelamento, vídeos e fuso horário
+# ADR-004 — Calendário, bloqueios, Chat Locanas, cancelamento, vídeos e fuso horário
 
 **Status:** Aceita
 **Data:** 2026-10-03
-**Contexto do projeto:** SmartRent B2B — Projeto Aplicado IV, UniSENAI/ADS
+**Contexto do projeto:** Locanas — Projeto Aplicado IV, UniSENAI/ADS
 
 ---
 
@@ -16,7 +16,7 @@ foi decidido e o que ficou como suposição.
 
 ## Decisões
 
-1. **Fuso único.** `smartrent.timezone` (`APP_TIMEZONE`, padrão `America/Sao_Paulo`) alimenta o `Clock` da
+1. **Fuso único.** `locanas.timezone` (`APP_TIMEZONE`, padrão `America/Sao_Paulo`) alimenta o `Clock` da
    aplicação, que agora usa esse nome IANA e não o fuso da JVM. Instantes **novos** são `Instant` em UTC
    (`timestamptz`); datas de calendário (check-in/out, bloqueios) são `date`; colunas antigas `timestamp` seguem
    como horário local da plataforma (não houve migração destrutiva). Durações (24h, 2h, lembretes, expiração) somam
@@ -45,7 +45,7 @@ foi decidido e o que ficou como suposição.
    espera crescente e alerta ao gestor. Estados novos: `CANCELADA_COM_REEMBOLSO`, `CANCELADA_SEM_REEMBOLSO`,
    `CANCELADA_PELO_GESTOR`; reserva pendente cancelada/expirada usa `CANCELADA_SEM_REEMBOLSO` com regra
    `PENDENTE_SEM_COBRANCA`.
-7. **SmartChat.** Conversa única por cliente + gestor + imóvel (restrição no banco). Criada automaticamente depois do
+7. **Chat Locanas.** Conversa única por cliente + gestor + imóvel (restrição no banco). Criada automaticamente depois do
    commit da reserva (`@TransactionalEventListener(AFTER_COMMIT)` em transação nova): falha registra erro e a
    reconciliação (job de 5 min) refaz, **sem desfazer a reserva**. Mensagem de sistema com chave de idempotência única.
    A aba do cliente é a flag `usuarios.smartchat_liberado` (no backend). Tempo quase real por **SSE com ticket de uso
@@ -86,7 +86,7 @@ foi decidido e o que ficou como suposição.
 - Texto definitivo da política de cancelamento e dos termos; hoje há um texto **provisório** em
   `textos-pendentes-juridico.properties`, claramente marcado.
 - Direito de arrependimento (CDC, art. 49): ponto de extensão `CANCEL_REGRET_DAYS=0` (desligado e sem efeito).
-- **Termo de uso** (`TermoUso`): em 2026-12-03 a versão 1.1 trocou a menção ao WhatsApp pelo SmartChat e acrescentou o item de
+- **Termo de uso** (`TermoUso`): em 2026-12-03 a versão 1.1 trocou a menção ao WhatsApp pelo Chat Locanas e acrescentou o item de
   conteúdo gerado ou alterado por IA. Não há aceite forçado: a 1.1 é pedida na próxima criação, publicação ou confirmação de edição.
   O texto segue pendente de revisão jurídica, inclusive a decisão de exigir novo aceite de quem já tem anúncio publicado.
 

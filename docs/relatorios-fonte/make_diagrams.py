@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Gera os diagramas (PNG) usados no Relatório Técnico do SmartRent B2B."""
+"""Gera os diagramas (PNG) usados no Relatório Técnico do Locanas."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -122,7 +122,7 @@ link(ax, imovel, endereco, "r", "l", diamond_at=1)
 link(ax, imovel, reserva, "b", "t", "1", "0..*")
 link(ax, imovel, sugestao, "r", "t", "1", "0..*")
 
-ax.text(20, 8, "Diagrama de Classes — Domínio SmartRent B2B  (setas: associação · losango: composição)",
+ax.text(20, 8, "Diagrama de Classes — Domínio Locanas  (setas: associação · losango: composição)",
         fontsize=10, color=TEAL_DARK, fontweight="bold")
 ax.set_xlim(0, 870)
 ax.set_ylim(450, -22)
@@ -157,7 +157,7 @@ def usecase(ax, x, y, w, h, label):
 sys_box = FancyBboxPatch((150, 48), 620, 960, boxstyle="round,pad=0.4,rounding_size=4",
                           linewidth=1.6, edgecolor=TEAL, facecolor="#FBFEFE", linestyle="--", zorder=1)
 ax.add_patch(sys_box)
-ax.text(150 + 310, 64, "SmartRent B2B", ha="center", fontsize=11, fontweight="bold", color=TEAL_DARK)
+ax.text(150 + 310, 64, "Locanas", ha="center", fontsize=11, fontweight="bold", color=TEAL_DARK)
 
 a1 = actor(ax, 60, 380, "Anfitrião /\nAdministrador\nde Imóveis")
 a2 = actor(ax, 840, 200, "Motor de IA\n(Groq · Llama 3.3)")
@@ -203,7 +203,7 @@ admin_ucs = [
 for uc in admin_ucs:
     ax.plot([a4[0], uc[0]], [a4[1] - 13, uc[1] + uc[3] / 2], color=SLATE, linewidth=0.9, zorder=2)
 
-ax.text(20, 12, "Diagrama de Casos de Uso — SmartRent B2B", fontsize=10, color=TEAL_DARK, fontweight="bold")
+ax.text(20, 12, "Diagrama de Casos de Uso — Locanas", fontsize=10, color=TEAL_DARK, fontweight="bold")
 ax.set_xlim(0, 900)
 ax.set_ylim(1040, -30)
 plt.savefig(f"{OUT}/diagrama_casos_de_uso.png", facecolor="white")
@@ -311,7 +311,7 @@ ax.set_xticks(range(0, 31, 5))
 ax.set_xlabel("Dias corridos do MVP (escopo de 30 dias)", fontsize=9)
 for spine in ["top", "right", "left"]:
     ax.spines[spine].set_visible(False)
-ax.set_title("Cronograma do Projeto — SmartRent B2B (visão macro)", fontsize=11, color=TEAL_DARK, fontweight="bold", loc="left")
+ax.set_title("Cronograma do Projeto — Locanas (visão macro)", fontsize=11, color=TEAL_DARK, fontweight="bold", loc="left")
 ax.grid(axis="x", linestyle=(0, (2, 3)), color="#CBD5E1", zorder=0)
 plt.tight_layout()
 plt.savefig(f"{OUT}/gantt_cronograma.png", bbox_inches="tight", facecolor="white")

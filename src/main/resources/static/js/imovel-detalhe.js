@@ -112,16 +112,16 @@
   }
 
   /**
-   * Unico canal de contato com o gestor e o SmartChat. O botao exige login (visitante
+   * Unico canal de contato com o gestor e o Chat Locanas. O botao exige login (visitante
    * e levado ao login e volta para esta pagina) e o servidor so o libera enquanto o
    * anuncio esta publicado (esta pagina so existe para anuncios no catalogo).
    */
   function blocoContato(imovel, opcoes) {
     if (opcoes.gestor) { return ''; } // o gestor nao conversa consigo mesmo
     if (opcoes.preview) {
-      return '<p class="text-[10px] text-slate-400 text-center mt-3">O botão "Conversar com o anfitrião" (SmartChat) aparece aqui para clientes logados.</p>';
+      return '<p class="text-[10px] text-slate-400 text-center mt-3">O botão "Conversar com o anfitrião" (Chat Locanas) aparece aqui para clientes logados.</p>';
     }
-    var rotulo = '<i data-lucide="message-circle" class="w-4 h-4"></i> Conversar com o anfitrião no SmartChat';
+    var rotulo = '<i data-lucide="message-circle" class="w-4 h-4"></i> Conversar com o anfitrião no Chat Locanas';
     if (!opcoes.logado) {
       var destino = '/login.html?redirectTo=' + encodeURIComponent(location.pathname + location.search);
       return '<a href="' + destino + '" id="btnChat" class="mt-3 flex items-center justify-center gap-2 w-full border ' +

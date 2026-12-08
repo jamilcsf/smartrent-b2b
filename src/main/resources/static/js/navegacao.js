@@ -2,7 +2,7 @@
  * Menu principal, montado a partir do perfil de quem esta logado.
  *
  * Visitante e cliente veem "Imoveis"; o admin ve tambem "Admin"; o gestor ve tambem "Dashboard" (estatisticas),
- * "Painel do Gestor" (operacao) e "Mercado" (dados de Canasvieiras e previsao de preco). A aba "SmartChat" aparece sempre para o gestor
+ * "Painel do Gestor" (operacao) e "Mercado" (dados de Canasvieiras e previsao de preco). A aba "Chat Locanas" aparece sempre para o gestor
  * e, para o cliente, so depois da primeira interacao (flag guardada no backend:
  * usuario.smartchatLiberado). E conveniencia de interface: o servidor e quem
  * nega o acesso. Cada pagina so precisa de <nav id="navPrincipal">.
@@ -31,7 +31,7 @@
       lista.push({ href: '/reserva.html', icone: 'ticket', texto: 'Minhas reservas' });
     }
     if (estado.isAuthenticated && (gestor || u.smartchatLiberado)) {
-      lista.push({ href: '/smartchat.html', icone: 'message-circle', texto: 'SmartChat', id: 'navSmartChat' });
+      lista.push({ href: '/smartchat.html', icone: 'message-circle', texto: 'Chat Locanas', id: 'navSmartChat' });
     }
     if (estado.isAuthenticated) {
       lista.push({ href: '/comunicados.html', icone: 'bell', texto: 'Avisos', id: 'navAvisos' });
@@ -62,7 +62,7 @@
   }
 
   /**
-   * A flag da aba SmartChat vive no backend (nao no navegador): o cliente que acabou
+   * A flag da aba Chat Locanas vive no backend (nao no navegador): o cliente que acabou
    * de ter a primeira interacao (ou entrou em outro dispositivo) a ve assim que a
    * pagina consulta /api/auth/me.
    */
@@ -82,7 +82,7 @@
     } catch (e) { /* segue com o que ja se sabe */ }
   }
 
-  /** Contador de nao lidas no item SmartChat do menu (por polling leve; o chat usa SSE na propria pagina). */
+  /** Contador de nao lidas no item Chat Locanas do menu (por polling leve; o chat usa SSE na propria pagina). */
   async function atualizarContador() {
     var item = document.getElementById('navSmartChat');
     if (!item || !global.Api) { return; }

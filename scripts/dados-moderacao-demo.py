@@ -1,12 +1,12 @@
 """
-SmartRent B2B - dados de demonstracao da MODERACAO (denuncias e alertas), pelo caminho real da aplicacao.
+Locanas - dados de demonstracao da MODERACAO (denuncias e alertas), pelo caminho real da aplicacao.
 
 Nao e migration. Com o servidor no ar (porta 8082 por padrao aqui; ajuste B) e os dados de demonstracao carregados
 (scripts/dados-demonstracao.sql), o script: abre uma conversa do cliente com a gestora, troca mensagens (o filtro age de
 verdade: telefone, e-mail, contato externo, link e pedido de pagamento por fora) e registra 3 denuncias.
 O alerta de ENVIO_EM_MASSA nao se reproduz com 2 usuarios; para te-lo na demo:
 
-  docker exec -i smartrent-pg psql -U postgres -d smartrent_demo -c "insert into alertas_internos
+  docker exec -i locanas-pg psql -U postgres -d locanas_demo -c "insert into alertas_internos
     (usuario_id,tipo,contagem,janela_inicio,janela_fim,status,criado_em) values
     (2,'ENVIO_EM_MASSA',6, now()-interval '12 minutes', now()-interval '2 minutes','ABERTO', now()-interval '2 minutes')"
 
@@ -31,8 +31,8 @@ def req(metodo, caminho, corpo=None, token=None):
 def login(email):
     return req('POST', '/api/auth/login', {'email': email, 'senha': 'senhaSegura123', 'captchaToken': 'x'})['token']
 
-tc = login('cliente@smartrent.dev')
-tg = login('ana@smartrent.dev')
+tc = login('cliente@locanas.dev')
+tg = login('ana@locanas.dev')
 conv = req('POST', '/conversas/por-imovel/1'.replace('/conversas', '/api/smartchat/conversas'), None, tc)
 print('conversa', conv.get('codigo') if conv else conv)
 cod = conv['codigo']

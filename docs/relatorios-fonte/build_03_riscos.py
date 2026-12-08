@@ -9,7 +9,7 @@ styles = get_styles()
 reset_counters()
 story = []
 
-story += capa(styles, "SmartRent B2B — Matriz de Riscos",
+story += capa(styles, "Locanas — Matriz de Riscos",
               "Identificação, probabilidade, impacto e mitigação dos principais riscos do MVP")
 
 story.append(Paragraph("1 METODOLOGIA", styles["H1"]))
@@ -53,7 +53,7 @@ riscos = [
             "novo deploy nem escalarem para mais de um servidor.", "Alta", "Médio", "Alta",
      "Fotos já podem ir para armazenamento S3 (Cloudflare R2 ou Supabase Storage) pela interface "
      "MidiaStorage; em produção as fotos continuaram disponíveis após o deploy de 2026-12-03; os vídeos seguem no disco."),
-    ("R10", "Lembretes de edição esquecida, avisos do SmartChat e de cancelamento não chegarem por "
+    ("R10", "Lembretes de edição esquecida, avisos do Chat Locanas e de cancelamento não chegarem por "
             "e-mail, hoje apenas registrados em log.", "Alta", "Médio",
      "Alta", "Os avisos in-app, o selo de destaque no painel e a contagem de tempo em edição "
      "funcionam; o contrato NotificadorEmail só tem a implementação de log, a ser ligada a um provedor."),
@@ -69,7 +69,7 @@ riscos = [
             "setor jurídico (o direito de arrependimento está em espera).", "Média", "Alto", "Alta",
      "Textos provisórios centralizados em um único arquivo marcado como pendente; parâmetro "
      "CANCEL_REGRET_DAYS desligado e sem efeito; parâmetros da política gravados no snapshot da reserva."),
-    ("R14", "O filtro de conteúdo do SmartChat ocultar texto legítimo ou deixar passar contatos "
+    ("R14", "O filtro de conteúdo do Chat Locanas ocultar texto legítimo ou deixar passar contatos "
             "disfarçados.", "Média", "Médio", "Média",
      "Regras e listas configuráveis, dados legítimos da reserva protegidos, mais de cem casos de "
      "teste e texto original guardado para revisão futura."),
@@ -104,10 +104,10 @@ riscos = [
     ("R23", "As restrições temporárias trancarem o usuário legítimo para fora da própria conta.", "Baixa", "Médio", "Baixa",
      "Restrições parciais (login, senha, chat, reembolsos e bloqueio de datas nunca são restritos), "
      "cancelamento a qualquer momento, link “não fui eu”, aviso fixo e chave para desligar."),
-    ("R24", "Perda ou vazamento da chave de cifra do SmartChat (SMARTCHAT_CRYPTO_KEY).", "Baixa", "Alto", "Média",
+    ("R24", "Perda ou vazamento da chave de cifra do Chat Locanas (SMARTCHAT_CRYPTO_KEY).", "Baixa", "Alto", "Média",
      "Perder a chave torna as mensagens irrecuperáveis: guardá-la em cofre, com backup separado do banco. "
      "Vazar a chave junto com o banco anula a proteção. Formato versionado (v1) prepara a rotação, ainda sem rotina."),
-    ("R25", "Golpes e spam no SmartChat (pagamento por fora, contato fora da plataforma, envio em massa).", "Média", "Alto", "Alta",
+    ("R25", "Golpes e spam no Chat Locanas (pagamento por fora, contato fora da plataforma, envio em massa).", "Média", "Alto", "Alta",
      "Aviso fixo; alerta ao destinatário e alerta interno sem bloquear; HMAC do texto para detectar envio em massa; limite de envio restrito; "
      "e-mail verificado para escrever. Fraude por IA e verificação de identidade ficam para a V2."),
     ("R26", "Vazamento de localização por foto (GPS no EXIF) ou por vídeo sem FFmpeg.", "Média", "Alto", "Alta",

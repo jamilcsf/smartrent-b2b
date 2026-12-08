@@ -1,4 +1,4 @@
-"""Modelo de viabilidade economica do MVP do SmartRent B2B.
+"""Modelo de viabilidade economica do MVP do Locanas.
 
 Os valores abaixo sao HIPOTESES a validar com anfitrioes reais, nao fatos
 medidos. O script existe para que a analise seja reproduzivel: mude um

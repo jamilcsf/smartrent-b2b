@@ -2,7 +2,7 @@
 # servidor (nada de consultar servicos externos). Uma por linha; linhas com # sao comentarios.
 # A comparacao ignora maiusculas, acentos, pontuacao e trocas tipo "4" por "a" e "0" por "o",
 # e tambem ignora numeros colocados no fim (senha2025 vale como senha).
-# Para usar outra lista, aponte smartrent.perfil.senhas-comuns-arquivo (PERFIL_SENHAS_COMUNS_ARQUIVO).
+# Para usar outra lista, aponte locanas.perfil.senhas-comuns-arquivo (PERFIL_SENHAS_COMUNS_ARQUIVO).
 123456
 1234567
 12345678
@@ -117,6 +117,10 @@ smartrent
 smartrent123
 smartrentb2b
 smartrent2026
+locanas
+locanas123
+locanasb2b
+locanas2026
 unisenai
 unisenai123
 canasvieiras

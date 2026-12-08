@@ -2,7 +2,7 @@
  * Calendário do Painel do Gestor: 3 meses lado a lado, UM imóvel por vez.
  *
  * - "Hoje" e o mês atual vêm do servidor (horário de Brasília), nunca do navegador.
- * - Cinza = reserva confirmada (popover com hóspede, e-mail, datas e SmartChat);
+ * - Cinza = reserva confirmada (popover com hóspede, e-mail, datas e Chat Locanas);
  *   hachurado = reserva pendente; vermelho com listras e cadeado = bloqueado pelo
  *   gestor (não depende só da cor). Dia de troca (saída e entrada) é dividido na diagonal.
  * - Bloqueio: clicar na data inicial e na final, ou "Bloquear datas". Motivo e
@@ -231,8 +231,8 @@
   function htmlReserva(r, saida) {
     var pend = r.status === 'PENDENTE';
     var chat = r.chatDisponivel
-      ? '<a href="/smartchat.html?reserva=' + r.id + '" class="mt-2 flex items-center justify-center gap-1.5 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg text-xs">Abrir conversa no SmartChat</a>'
-      : '<p class="mt-2 text-[10px] text-slate-500">Este hóspede não tem conta na plataforma: não há conversa no SmartChat.</p>';
+      ? '<a href="/smartchat.html?reserva=' + r.id + '" class="mt-2 flex items-center justify-center gap-1.5 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg text-xs">Abrir conversa no Chat Locanas</a>'
+      : '<p class="mt-2 text-[10px] text-slate-500">Este hóspede não tem conta na plataforma: não há conversa no Chat Locanas.</p>';
     return '<p class="font-bold text-slate-900 text-sm">' + esc(r.hospedeNome) + '</p>' +
       '<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold ' + (pend ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-slate-100 text-slate-700 border border-slate-200') + '">' +
         (pend ? 'Pendente (aguardando pagamento)' : (r.status === 'CONCLUIDA' ? 'Concluída' : 'Confirmada')) + '</span>' +

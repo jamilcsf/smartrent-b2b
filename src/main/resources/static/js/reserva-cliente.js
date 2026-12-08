@@ -1,6 +1,6 @@
 /**
  * "Minhas reservas" do cliente: situação, valores do snapshot, política,
- * pagamento pendente, cancelamento com simulação e acesso ao SmartChat.
+ * pagamento pendente, cancelamento com simulação e acesso ao Chat Locanas.
  * Nada é calculado aqui: reembolso, prazo e regra vêm do servidor.
  */
 (function (global) {

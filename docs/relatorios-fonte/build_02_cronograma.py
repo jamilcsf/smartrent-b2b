@@ -10,12 +10,12 @@ styles = get_styles()
 reset_counters()
 story = []
 
-story += capa(styles, "SmartRent B2B — Cronograma",
+story += capa(styles, "Locanas — Cronograma",
               "Planejamento macro do MVP em 30 dias corridos, alinhado à matriz MoSCoW")
 
 story.append(Paragraph("1 VISÃO GERAL", styles["H1"]))
 story.append(Paragraph(
-    "O escopo do SmartRent B2B foi delimitado para caber em 30 dias corridos. Qualquer demanda "
+    "O escopo do Locanas foi delimitado para caber em 30 dias corridos. Qualquer demanda "
     "fora desse prazo, como aplicativos móveis nativos, um gateway de pagamento real ou a "
     "sincronização bidirecional de reservas via iCal com plataformas externas, é registrada "
     "como Visão Futura e não integra este cronograma.", styles["Body"]))
@@ -68,7 +68,7 @@ story.append(Paragraph(
 
 story.append(Paragraph(
     "Depois do plano macro, o desenvolvimento seguiu em rodadas curtas, cada uma com decisões "
-    "registradas em ADR própria: fluxo de anúncios, calendário, SmartChat e cancelamento, perfil e "
+    "registradas em ADR própria: fluxo de anúncios, calendário, Chat Locanas e cancelamento, perfil e "
     "exclusão de dados, auditoria de segurança do chat e dos uploads e, em 8 de outubro de 2026, o "
     "painel de administração com telemetria de uso e mapas de calor (ADR-009) e a área de moderação "
     "com denúncias, decisões automáticas, suspensão de contas e avisos aos usuários (ADR-010). Essas "

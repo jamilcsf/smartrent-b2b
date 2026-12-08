@@ -1,4 +1,4 @@
-# Análise de Viabilidade e Impacto Inicial do MVP — SmartRent B2B
+# Análise de Viabilidade e Impacto Inicial do MVP — Locanas
 
 **Disciplina:** Projeto Aplicado IV — AV Inteligência de Dados · **Data:** 2026-10-20
 
@@ -70,7 +70,7 @@ Evolução técnica priorizada: (a) registrar sugestão × preço praticado × o
 |---|---|
 | Modelar, tratar e analisar dados | DER e 22 migrations; `EstatisticasService`; telemetria e exportação CSV/NDJSON (ADR-009) |
 | Dashboards e indicadores | `/dashboard.html` e `/estatisticas.html` (gestor), `/admin.html` com mapas de calor (admin) |
-| Modelo ou serviço de IA | `GroqPricingSuggestionProvider` (Llama 3.3 70B) + `ContextoDadosService` (dados da plataforma no prompt), `PrecificacaoLoteService`, decisões automáticas do SmartChat com revisão humana (ADR-010) |
+| Modelo ou serviço de IA | `GroqPricingSuggestionProvider` (Llama 3.3 70B) + `ContextoDadosService` (dados da plataforma no prompt), `PrecificacaoLoteService`, decisões automáticas do Chat Locanas com revisão humana (ADR-010) |
 | Integração à arquitetura | Camadas `controller/service/repository`, interface `PricingSuggestionService`, CI, Docker, Render |
 | Viabilidade e impacto do MVP | **Este documento** + `scripts/analise_viabilidade.py` |
 | Colaboração e prazos | Histórico de commits e PRs, `STATUS_PROJETO.md` e cronograma em `docs/relatorios-fonte` |

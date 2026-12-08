@@ -1,11 +1,11 @@
 @echo off
 setlocal enabledelayedexpansion
 
-title Script de Implantacao - SmartRent B2B
+title Script de Implantacao - Locanas
 cls
 
 echo =========================================================
-echo       SMARTRENT B2B - SCRIPT DE IMPLANTACAO (ISI)
+echo       LOCANAS - SCRIPT DE IMPLANTACAO (ISI)
 echo =========================================================
 echo.
 
@@ -17,7 +17,7 @@ if "%DIR_BASE%"=="" (
     exit /b 1
 )
 
-set ESTRUTURA_DIR=%DIR_BASE%\SmartRentB2B
+set ESTRUTURA_DIR=%DIR_BASE%\Locanas
 set PASTA_BIN=%ESTRUTURA_DIR%\bin
 set PASTA_CONFIG=%ESTRUTURA_DIR%\config
 set PASTA_LOGS=%ESTRUTURA_DIR%\logs
@@ -31,12 +31,12 @@ mkdir "%PASTA_LOGS%" 2>nul
 echo [%DATE% %TIME%] [INFO] Inicio do processo de implantacao > "%ARQ_LOG%"
 echo [%DATE% %TIME%] [OK] Diretorios criados em %ESTRUTURA_DIR% >> "%ARQ_LOG%"
 
-set ARQ_JAR_ORIGEM=origem\SmartRentB2B.jar
+set ARQ_JAR_ORIGEM=origem\Locanas.jar
 set ARQ_INI_ORIGEM=origem\application.ini
 
 REM O JAR nao e versionado (pode embutir configuracao): gere com "mvnw -DskipTests package" na raiz do projeto.
 if not exist "%ARQ_JAR_ORIGEM%" (
-    for %%J in ("..\target\smartrent-b2b-*.jar") do if exist "%%~J" copy /Y "%%~J" "%ARQ_JAR_ORIGEM%" >nul
+    for %%J in ("..\target\locanas-*.jar") do if exist "%%~J" copy /Y "%%~J" "%ARQ_JAR_ORIGEM%" >nul
 )
 if not exist "%ARQ_JAR_ORIGEM%" (
     echo [%DATE% %TIME%] [ERRO] Arquivo de execucao %ARQ_JAR_ORIGEM% nao foi encontrado! >> "%ARQ_LOG%"

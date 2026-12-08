@@ -1,0 +1,24 @@
+/* Nome da marca nos cabecalhos, na fonte Timmana (Google Fonts). */
+@import url('https://fonts.googleapis.com/css2?family=Timmana&display=swap');
+
+.marca {
+  display: block;
+  width: max-content;
+  /* A Timmana ja e desenhada inclinada: o skew deixa as letras em pe. */
+  transform: skewX(11deg);
+  transform-origin: left center;
+  font-family: 'Timmana', sans-serif;
+  font-weight: 400;
+  font-size: 1.625rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.01em;
+  color: #1e293b;
+  position: relative;
+  top: 5.5px; /* base das letras no meio do icone */
+}
+
+/* Base da descricao na altura da base do icone. */
+*:has(> .marca) + p {
+  position: relative;
+  top: 3.5px;
+}

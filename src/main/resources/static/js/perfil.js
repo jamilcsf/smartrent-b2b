@@ -490,7 +490,7 @@
         '<p>' + UI.escapar(info.textoModal) + '</p>' +
         '<p class="mt-3 font-semibold text-slate-800">Enquanto o pedido estiver em análise, ficam temporariamente indisponíveis:</p>' +
         '<ul class="list-disc pl-5 mt-1 text-xs">' + lista + '</ul>' +
-        '<p class="mt-2 text-xs">Continuam funcionando: login, troca de senha, SmartChat, reservas já confirmadas, cancelamentos e reembolsos.</p>' +
+        '<p class="mt-2 text-xs">Continuam funcionando: login, troca de senha, Chat Locanas, reservas já confirmadas, cancelamentos e reembolsos.</p>' +
         '<label for="motivoExclusao" class="block text-xs font-medium text-slate-500 mt-4 mb-1">Motivo (opcional)</label>' +
         '<textarea id="motivoExclusao" maxlength="500" rows="3" class="w-full px-3 py-2 border rounded-xl border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>' +
         '<div class="mt-3" data-reauth></div>' +

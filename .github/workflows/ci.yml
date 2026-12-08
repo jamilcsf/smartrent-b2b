@@ -1,4 +1,4 @@
-name: CI - SmartRent B2B Pipeline
+name: CI - Locanas Pipeline
 
 on:
   push:

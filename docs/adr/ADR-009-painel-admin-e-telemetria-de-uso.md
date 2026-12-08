@@ -2,7 +2,7 @@
 
 **Status:** Aceita
 **Data:** 2026-10-08
-**Contexto do projeto:** SmartRent B2B — Projeto Aplicado IV, UniSENAI/ADS
+**Contexto do projeto:** Locanas — Projeto Aplicado IV, UniSENAI/ADS
 
 ---
 
@@ -23,7 +23,7 @@ calor do uso**, para saber quais partes do site são mais usadas e alimentar an�
 - **Única escrita:** ativar/desativar conta (`PATCH /api/admin/usuarios/{id}/ativo`). Desativar derruba as sessões abertas (o filtro JWT
   exige conta ativa). O admin **não** altera a própria conta nem a de outro admin (evita se trancar fora e escalada lateral) e cada
   mudança vai para `auditoria_conta` (`ADMIN_CONTA_DESATIVADA`/`ADMIN_CONTA_ATIVADA`, só o id de quem fez, sem dados pessoais).
-- O painel **não** lê o texto do SmartChat nem tem ação sobre pedidos de exclusão de dados: mostra apenas contagens (pedidos em andamento,
+- O painel **não** lê o texto do Chat Locanas nem tem ação sobre pedidos de exclusão de dados: mostra apenas contagens (pedidos em andamento,
   denúncias pendentes). Esses fluxos seguem as ADR-005/006/008.
 - Não há criação de admin pela interface (o cadastro público nunca cria `ADMIN`). A promoção é deliberada, por SQL:
   `update usuarios set papel = 'ADMIN' where email = '...';`.

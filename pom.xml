@@ -12,9 +12,9 @@
     </parent>
     
     <groupId>br.com.unisenai</groupId>
-    <artifactId>smartrent-b2b</artifactId>
+    <artifactId>locanas</artifactId>
     <version>1.0.0</version>
-    <name>smartrent-b2b</name>
+    <name>locanas</name>
     <description>Sistema de Gestao e Precificacao de Imoveis B2B</description>
 
     <properties>

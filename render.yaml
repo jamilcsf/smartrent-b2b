@@ -1,4 +1,4 @@
-# Blueprint do Render para o SmartRent B2B (Runtime Docker, ver Dockerfile).
+# Blueprint do Render para o Locanas (Runtime Docker, ver Dockerfile).
 # NENHUM valor secreto fica neste arquivo: as variaveis "sync: false" sao digitadas no painel do Render
 # (RNF03) e as "generateValue: true" sao geradas pelo Render uma unica vez (valor aleatorio de 256 bits em Base64).
 services:

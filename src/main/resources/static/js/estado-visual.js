@@ -1,5 +1,5 @@
 /**
- * Estados visuais do SmartRent: carregando e erro, com a arte propria do site
+ * Estados visuais do Locanas: carregando e erro, com a arte propria do site
  * (o predio do logotipo, animado). Sem dependencias; o CSS fica em
  * /css/estado-visual.css, carregado por este script se a pagina nao o incluiu.
  *
@@ -122,7 +122,7 @@
     var s = o.status;
     if (s === 0) {
       return { titulo: 'Sem conexão com o servidor', selo: '!',
-        texto: 'Não conseguimos falar com o SmartRent agora. Confira sua internet; se estiver tudo certo, o servidor pode estar acordando.' };
+        texto: 'Não conseguimos falar com o Locanas agora. Confira sua internet; se estiver tudo certo, o servidor pode estar acordando.' };
     }
     if (s === 404) { return { titulo: 'Não encontramos isso', selo: '?', texto: null }; }
     if (s === 403) { return { titulo: 'Acesso não permitido', selo: '!', texto: null }; }

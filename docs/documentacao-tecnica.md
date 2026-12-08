@@ -305,7 +305,7 @@ sequenceDiagram
     A->>R: restricoes terminam (auditado)
 ```
 
-## 3.6 SmartChat: cifragem em repouso (migration V15)
+## 3.6 Chat Locanas: cifragem em repouso (migration V15)
 
 Decisões, modelo de ameaça e pendências: [ADR-006](adr/ADR-006-cifragem-em-repouso-do-smartchat.md). É cifragem **na aplicação**,
 em repouso; o servidor continua lendo o texto, porque o filtro de conteúdo e as denúncias (ADR-004, decisões 8 e 9) dependem disso.
@@ -316,7 +316,7 @@ em repouso; o servidor continua lendo o texto, porque o filtro de conteúdo e as
 | Formato gravado | `v1:` + Base64(IV ‖ ciphertext+tag); o prefixo é a versão da chave. Valor sem prefixo é texto puro legado e é devolvido como está |
 | Campos | `smartchat_mensagens.texto_filtrado`, `smartchat_mensagens.texto_original`, `smartchat_denuncias.descricao` e `notificacoes.mensagem` (prévia; todas `TEXT` na V15) |
 | Aplicação | `TextoCifradoConverter` (`AttributeConverter`) sobre os atributos; `SmartChatService` e DTOs não mudam |
-| Chave | `smartrent.chat.crypto-key` ← `SMARTCHAT_CRYPTO_KEY` (Base64 de 32 bytes); sem ela, fora de `dev`/`test`, a aplicação não inicia |
+| Chave | `locanas.chat.crypto-key` ← `SMARTCHAT_CRYPTO_KEY` (Base64 de 32 bytes); sem ela, fora de `dev`/`test`, a aplicação não inicia |
 | Migração | `MigracaoCifraChat`: lotes por id via JDBC, só valores sem prefixo, idempotente, registra só contagens |
 
 ```mermaid
@@ -338,7 +338,7 @@ Nenhuma query filtra ou ordena por essas colunas, e essa é uma regra de projeto
 Em produção, `DATABASE_URL` deve usar `sslmode=require`. Pendentes: retenção de `texto_original`, mensagens na exclusão de conta,
 cofre e rotação da chave.
 
-## 3.7 SmartChat e uploads: reforço de segurança (migrations V16 a V19)
+## 3.7 Chat Locanas e uploads: reforço de segurança (migrations V16 a V19)
 
 Decisões, auditoria das rotas e itens de V2: [ADR-007](adr/ADR-007-reforco-de-seguranca-do-smartchat-e-dos-uploads.md).
 
@@ -355,18 +355,18 @@ Decisões, auditoria das rotas e itens de V2: [ADR-007](adr/ADR-007-reforco-de-s
 | `GET /api/auth/me`, login e cadastro | `usuario.emailVerificado` |
 | `POST /api/gestor/imoveis/{id}/midias` | a imagem é recodificada sem EXIF/GPS antes de gravar |
 
-**Novas propriedades** (`smartrent.chat.*`, `smartrent.perfil.*`, `smartrent.midia.*`; variáveis no `README.md`)
+**Novas propriedades** (`locanas.chat.*`, `locanas.perfil.*`, `locanas.midia.*`; variáveis no `README.md`)
 
 | Propriedade | Padrão | Efeito |
 |---|---|---|
-| `smartrent.chat.hmac-key` | — (obrigatória fora de `dev`/`test`) | chave do HMAC-SHA-256 do texto normalizado (`SMARTCHAT_HMAC_KEY`) |
-| `smartrent.chat.envio-massa-conversas` / `-conta-nova` | 5 / 3 | N: conversas distintas com o mesmo texto que disparam o alerta |
-| `smartrent.chat.envio-massa-minutos` | 10 | M: janela da contagem |
-| `smartrent.chat.conta-nova-dias` | 7 | X: até quantos dias a conta é "nova" |
-| `smartrent.chat.limite-restrito-por-minuto` / `-minutos` | 3 / 60 | limite de envio após o alerta e por quanto tempo |
-| `smartrent.chat.alerta-janela-minutos` | 60 | não repete o mesmo alerta do mesmo usuário na janela |
-| `smartrent.perfil.email-verificacao-horas` | 24 | validade do link de verificação |
-| `smartrent.midia.sanear-ao-iniciar` | true | reprocessa, uma vez, as fotos de anúncio antigas |
+| `locanas.chat.hmac-key` | — (obrigatória fora de `dev`/`test`) | chave do HMAC-SHA-256 do texto normalizado (`SMARTCHAT_HMAC_KEY`) |
+| `locanas.chat.envio-massa-conversas` / `-conta-nova` | 5 / 3 | N: conversas distintas com o mesmo texto que disparam o alerta |
+| `locanas.chat.envio-massa-minutos` | 10 | M: janela da contagem |
+| `locanas.chat.conta-nova-dias` | 7 | X: até quantos dias a conta é "nova" |
+| `locanas.chat.limite-restrito-por-minuto` / `-minutos` | 3 / 60 | limite de envio após o alerta e por quanto tempo |
+| `locanas.chat.alerta-janela-minutos` | 60 | não repete o mesmo alerta do mesmo usuário na janela |
+| `locanas.perfil.email-verificacao-horas` | 24 | validade do link de verificação |
+| `locanas.midia.sanear-ao-iniciar` | true | reprocessa, uma vez, as fotos de anúncio antigas |
 
 **Tabelas e colunas novas:** `imovel_midias.metadados_removidos`; `smartchat_mensagens.texto_hmac` (HMAC, nunca o texto) e `alertas_internos`
 (usuário, tipo, contagem, janela, status; sem conteúdo); `usuarios.email_verificado_em` e `verificacao_email` (só o SHA-256 do token);

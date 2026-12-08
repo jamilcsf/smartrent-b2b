@@ -175,7 +175,7 @@ def tabela(titulo, cab, linhas, larguras, fonte="elaborado pelos autores (2026)"
     story.append(Spacer(1, 6))
 
 
-TITULO = "SmartRent B2B — Viabilidade e Impacto do MVP"
+TITULO = "Locanas — Viabilidade e Impacto do MVP"
 SUBTITULO = "Inteligência de dados, inteligência artificial e análise crítica do produto mínimo viável"
 
 story += capa(styles, TITULO, SUBTITULO)
@@ -184,7 +184,7 @@ story += folha_de_rosto(styles, TITULO, SUBTITULO,
     "Aplicado IV, do curso de Tecnologia em Análise e Desenvolvimento de Sistemas do UniSENAI.")
 story += resumo_page(styles,
     "Este documento analisa a viabilidade técnica, econômica e de impacto do produto mínimo "
-    "viável (MVP) do SmartRent B2B, plataforma de gestão de reservas e sugestão de preço de "
+    "viável (MVP) do Locanas, plataforma de gestão de reservas e sugestão de preço de "
     "diárias para pequenos anfitriões da Grande Florianópolis. Descreve como os dados são "
     "modelados, tratados e analisados, quais indicadores o sistema entrega e como o serviço de "
     "inteligência artificial (Llama 3.3 70B, via Groq) foi integrado à arquitetura e "
@@ -210,7 +210,7 @@ body("Anfitriões independentes e pequenos gestores de imóveis de temporada na 
      "pensadas para operações maiores, com custo e complexidade incompatíveis com quem administra de "
      "um a cinco imóveis.")
 h2("1.2 Objetivos")
-body("O objetivo geral é avaliar, antes da implementação completa do projeto, se o MVP do SmartRent B2B "
+body("O objetivo geral é avaliar, antes da implementação completa do projeto, se o MVP do Locanas "
      "é viável e que impacto inicial se espera dele. Os objetivos específicos são: (a) demonstrar como os "
      "dados são modelados, tratados e analisados e quais indicadores são entregues; (b) descrever a "
      "integração do serviço de inteligência artificial à arquitetura; (c) estimar a viabilidade "
@@ -230,7 +230,7 @@ h1("2 O MVP E O CICLO DE DADOS")
 h2("2.1 Escopo entregue")
 body("O MVP vai além do planejado inicialmente (autenticação, imóveis, reservas e sugestão de preço): "
      "inclui fluxo completo de anúncios com máquina de estados, reserva do cliente com política de "
-     "cancelamento e reembolso, calendário com bloqueio de datas, SmartChat entre gestor e cliente, "
+     "cancelamento e reembolso, calendário com bloqueio de datas, Chat Locanas entre gestor e cliente, "
      "página de perfil com exclusão de dados, painel de administração com mapas de calor e moderação "
      "de denúncias. A suíte automatizada conta 725 testes (JUnit 5, Mockito, <i>@WebMvcTest</i> e "
      "<i>@DataJpaTest</i>) executados sem falhas, e há integração contínua no GitHub Actions.")
@@ -459,7 +459,7 @@ body("(a) Registrar sugestão, preço praticado e ocupação resultante para med
 
 # ---------------- 10
 h1("10 CONCLUSÃO")
-body("O MVP do SmartRent B2B é tecnicamente viável: os dados são modelados com integridade, tratados e "
+body("O MVP do Locanas é tecnicamente viável: os dados são modelados com integridade, tratados e "
      "apresentados em indicadores úteis, e o serviço de IA está integrado à arquitetura, alimentado "
      "pelos dados da própria plataforma, com privacidade preservada e degradação segura. "
      "Economicamente é plausível: o custo de IA é marginal e o equilíbrio exige poucos imóveis pagantes, "
@@ -494,7 +494,7 @@ refs = [
     "Acesso em: 20 out. 2026.",
     "SPRING. <b>Spring Framework Reference</b>: RestClient. [S. l.]: VMware, [2024]. Disponível em: "
     "https://docs.spring.io/spring-framework/reference/. Acesso em: 20 out. 2026.",
-    "UNISENAI. <b>Repositório do projeto SmartRent B2B</b>: código-fonte, testes, ADRs e "
+    "UNISENAI. <b>Repositório do projeto Locanas</b>: código-fonte, testes, ADRs e "
     "STATUS_PROJETO.md. Florianópolis, 2026.",
 ]
 story += referencias_page(styles, refs)

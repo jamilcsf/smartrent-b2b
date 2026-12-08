@@ -10,17 +10,17 @@ styles = get_styles()
 reset_counters()
 story = []
 
-story += capa(styles, "SmartRent B2B — Business Model Canvas",
+story += capa(styles, "Locanas — Business Model Canvas",
               "Modelo de negócio da plataforma, segundo o framework de Osterwalder e Pigneur")
 
 story.append(Paragraph("1 VISÃO GERAL DO MODELO DE NEGÓCIO", styles["H1"]))
 story.append(Paragraph(
-    "O Business Model Canvas organiza, em nove blocos, como o SmartRent B2B cria, entrega e "
+    "O Business Model Canvas organiza, em nove blocos, como o Locanas cria, entrega e "
     "captura valor. O modelo aqui descrito reflete o escopo do MVP de 30 dias: os itens "
     "marcados como Visão Futura (V2) representam frentes de receita ou de parceria já "
     "identificadas, mas ainda fora do que será construído no ciclo atual.", styles["Body"]))
 story.append(figura(styles, f"{A}/business_model_canvas.png",
-                     "Business Model Canvas do SmartRent B2B", 172, 1632 / 2635))
+                     "Business Model Canvas do Locanas", 172, 1632 / 2635))
 
 story.append(Paragraph("2 DETALHAMENTO DOS NOVE BLOCOS", styles["H1"]))
 

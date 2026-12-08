@@ -1,8 +1,8 @@
 # 🧭 Status Executivo e Tracking do Projeto Aplicado
 
-**Projeto:** SmartRent B2B — Sistema de Gestão Inteligente para Aluguel por Temporada  
+**Projeto:** Locanas — Sistema de Gestão Inteligente para Aluguel por Temporada  
 **Instituição:** UniSENAI — ADS (Florianópolis/SC)[cite: 1, 4]  
-**Última Atualização:** 2026-10-06 — Auditoria de segurança do SmartChat e dos uploads, com correções (filtro de contatos contra Unicode e letras espaçadas, UUID nas mensagens, 404 uniforme, cifra v2, limites de login, JWT sem segredo padrão, Spring Boot 3.5.16); antes: reforço do chat e dos uploads; cifragem em repouso (nome, foto, senha, e-mail), pedido de exclusão de dados com análise manual e restrições temporárias; antes: calendário, bloqueio de datas, reserva e cancelamento com reembolso, SmartChat, vídeos de 1:30, fuso de Brasília e remoção do WhatsApp  
+**Última Atualização:** 2026-10-06 — Auditoria de segurança do Chat Locanas e dos uploads, com correções (filtro de contatos contra Unicode e letras espaçadas, UUID nas mensagens, 404 uniforme, cifra v2, limites de login, JWT sem segredo padrão, Spring Boot 3.5.16); antes: reforço do chat e dos uploads; cifragem em repouso (nome, foto, senha, e-mail), pedido de exclusão de dados com análise manual e restrições temporárias; antes: calendário, bloqueio de datas, reserva e cancelamento com reembolso, Chat Locanas, vídeos de 1:30, fuso de Brasília e remoção do WhatsApp  
 
 ---
 
@@ -45,13 +45,13 @@
 - [x] Autenticação (login e cadastro) com JWT e acesso público por padrão
 - [x] Dashboard de estatísticas do gestor, calendário de 3 meses por imóvel e bloqueio manual de datas seguro contra concorrência ([ADR-004](adr/ADR-004-calendario-smartchat-cancelamento-video-e-fuso.md))
 - [x] Reserva do cliente com gateway de pagamento **simulado**, política de cancelamento e reembolso (idempotente, com retry) e snapshot dos termos e da política
-- [x] SmartChat (conversa única, criação idempotente na confirmação, SSE, filtro de conteúdo no servidor, denúncia e bloqueio como protótipo)
+- [x] Chat Locanas (conversa única, criação idempotente na confirmação, SSE, filtro de conteúdo no servidor, denúncia e bloqueio como protótipo)
 - [x] Vídeos de até 1:30 com envio em partes retomável e processamento assíncrono (FFmpeg com fallback); fuso de Brasília; WhatsApp removido de ponta a ponta
 - [x] Página **Meu perfil** acessada pelo cabeçalho: nome de exibição, foto (PNG/JPG reprocessada, sem metadados), troca de senha (política, lista local de senhas comuns, encerramento das demais sessões) e troca de e-mail com verificação por link de uso único ([ADR-005](adr/ADR-005-perfil-seguranca-da-conta-e-exclusao-de-dados.md))
 - [x] Solicitação de **exclusão de dados** com análise manual (nada é excluído automaticamente), antifraude (período mínimo, link "não fui eu", sinais de risco), restrições temporárias parciais centralizadas em `AccountRestrictionService` e trava de aprovação; serviço de revisão pronto, sem tela
-- [x] **Cifragem em repouso** do texto do SmartChat (AES-256-GCM na aplicação, chave `SMARTCHAT_CRYPTO_KEY`, migração idempotente dos dados antigos, logs sem texto de mensagem). O servidor continua lendo o texto (filtro e denúncias); a cifragem entre os usuários (E2EE) ficou como Visão Futura V2 ([ADR-006](adr/ADR-006-cifragem-em-repouso-do-smartchat.md))
-- [x] **Reforço de segurança do SmartChat e dos uploads** ([ADR-007](adr/ADR-007-reforco-de-seguranca-do-smartchat-e-dos-uploads.md)): faixa fixa de aviso; fotos de anúncio recodificadas sem EXIF/GPS (e job que reprocessa as antigas); categoria `SUSPEITA_FRAUDE` (alerta ao destinatário, sem bloquear); alertas internos de envio em massa e de fraude com limite de envio restrito e `texto_hmac`; verificação de e-mail para escrever; UUID público nas conversas (não participante recebe o mesmo 404). Auditoria das rotas com id sequencial: nenhuma permite acesso a dado de terceiros
-- [x] **Auditoria de segurança do SmartChat e dos uploads** ([ADR-008](adr/ADR-008-seguranca-chat-uploads.md)): 21 achados classificados (1 crítico, 5 altos, 9 médios, 6 baixos) e corrigidos em 11 etapas — JAR com credenciais removido do repositório, `JWT_SECRET` e reCAPTCHA reais obrigatórios fora de `dev`/`test`, limites de login e cadastro, `/api/precificacao/sugerir` só para o gestor dono, filtro de contatos com NFKC/invisíveis/letras espaçadas/mensageiros isolados, UUID nas mensagens e 404 uniforme, teto de 30 MP e vídeo recusado sem FFmpeg, cifra `v2` com AAD, sanitização OWASP, Bean Validation, teto de corpo JSON, CSP básica, CORS por configuração, CI e Docker endurecidos
+- [x] **Cifragem em repouso** do texto do Chat Locanas (AES-256-GCM na aplicação, chave `SMARTCHAT_CRYPTO_KEY`, migração idempotente dos dados antigos, logs sem texto de mensagem). O servidor continua lendo o texto (filtro e denúncias); a cifragem entre os usuários (E2EE) ficou como Visão Futura V2 ([ADR-006](adr/ADR-006-cifragem-em-repouso-do-smartchat.md))
+- [x] **Reforço de segurança do Chat Locanas e dos uploads** ([ADR-007](adr/ADR-007-reforco-de-seguranca-do-smartchat-e-dos-uploads.md)): faixa fixa de aviso; fotos de anúncio recodificadas sem EXIF/GPS (e job que reprocessa as antigas); categoria `SUSPEITA_FRAUDE` (alerta ao destinatário, sem bloquear); alertas internos de envio em massa e de fraude com limite de envio restrito e `texto_hmac`; verificação de e-mail para escrever; UUID público nas conversas (não participante recebe o mesmo 404). Auditoria das rotas com id sequencial: nenhuma permite acesso a dado de terceiros
+- [x] **Auditoria de segurança do Chat Locanas e dos uploads** ([ADR-008](adr/ADR-008-seguranca-chat-uploads.md)): 21 achados classificados (1 crítico, 5 altos, 9 médios, 6 baixos) e corrigidos em 11 etapas — JAR com credenciais removido do repositório, `JWT_SECRET` e reCAPTCHA reais obrigatórios fora de `dev`/`test`, limites de login e cadastro, `/api/precificacao/sugerir` só para o gestor dono, filtro de contatos com NFKC/invisíveis/letras espaçadas/mensageiros isolados, UUID nas mensagens e 404 uniforme, teto de 30 MP e vídeo recusado sem FFmpeg, cifra `v2` com AAD, sanitização OWASP, Bean Validation, teto de corpo JSON, CSP básica, CORS por configuração, CI e Docker endurecidos
 - [x] Suíte de testes automatizados — 671 testes (JUnit 5, Mockito, `@WebMvcTest`, `@DataJpaTest` em H2, concorrência); o front tem só verificações estáticas dos arquivos (falta teste automatizado de interface)
 - [ ] Primeiro boot contra o Supabase com o schema aplicado
 
@@ -99,7 +99,7 @@ automatizados do front.
 
 Em 2026-10-03 foi entregue também a segunda rodada (ver [ADR-004](adr/ADR-004-calendario-smartchat-cancelamento-video-e-fuso.md) e o `README.md`):
 migrations V7 a V13, Dashboard (antigo Portal da transparência), calendário e bloqueio de datas, reserva do cliente com
-cancelamento e reembolso, SmartChat, vídeos de 1:30 e fuso de Brasília. As migrations foram aplicadas em PostgreSQL 16 (inclusive
+cancelamento e reembolso, Chat Locanas, vídeos de 1:30 e fuso de Brasília. As migrations foram aplicadas em PostgreSQL 16 (inclusive
 com dados legados de WhatsApp) e os fluxos exercitados de ponta a ponta contra a API em execução.
 
 Pendente (depende de decisão ou de terceiros): **revisão jurídica** da política de cancelamento, dos termos e do item 5 do
@@ -139,7 +139,7 @@ Decisões e limites na [ADR-009](adr/ADR-009-painel-admin-e-telemetria-de-uso.md
 Decisões e limites na [ADR-010](adr/ADR-010-moderacao-denuncias-decisoes-automaticas-e-avisos.md).
 
 - **Entregue:** `/moderacao.html` (só ADMIN) com denúncias (decisão com justificativa, suspensão e avisos opcionais; abrir evidência fica registrado),
-  decisões automáticas do SmartChat com o efeito aplicado e revisão (descartar alerta remove a restrição de envio), contas suspensas, avisos enviados e
+  decisões automáticas do Chat Locanas com o efeito aplicado e revisão (descartar alerta remove a restrição de envio), contas suspensas, avisos enviados e
   histórico imutável (V22: `moderacao_acoes`, `comunicados`). Mensagens diretas a qualquer usuário em nome de um nível (administração, moderação, suporte,
   segurança), lidas em `/comunicados.html`. Suspender tira os anúncios do gestor do catálogo. O liga/desliga simples da ADR-009 foi substituído por esse fluxo.
 - **A confirmar com o usuário:** "demais níveis de gerência" foi lido como o nível remetente do aviso; não há hierarquia de permissões entre admins.
@@ -150,7 +150,7 @@ Decisões e limites na [ADR-010](adr/ADR-010-moderacao-denuncias-decisoes-automa
 
 - **Suíte:** 720 testes, 0 falhas. **Cobertura de linhas (JaCoCo 0.8.12 como plugin avulso; não está no `pom.xml`): 85,3%** (era 84,0% na rodada de 06/10).
   Uma primeira medição, antes dos testes de serviço, deu 81,3%: `TelemetriaAnaliseService`, `AdminService` e `ComunicadoService` estavam quase sem teste automatizado (só validados à mão).
-  Foram cobertos por testes de unidade, de controller e de integração com H2 e SmartChat real (`ModeracaoIntegracaoTest`). Agora: `AdminService` 99%, `TelemetriaAnaliseService` 98%,
+  Foram cobertos por testes de unidade, de controller e de integração com H2 e Chat Locanas real (`ModeracaoIntegracaoTest`). Agora: `AdminService` 99%, `TelemetriaAnaliseService` 98%,
   `ModeracaoService` 94%, `TelemetriaService` 89%, controllers novos 86% a 100%. Segue sem teste automatizado de interface.
 - **Pitch (`pitch/`)**: 27 slides (eram 25). Novas demos animadas: painel de admin com mapa de calor (simulação) e moderação (da denúncia à decisão). Reescritos o slide de Dados (agora cita a telemetria
   e a exportação) e o de Big Data (a coleta existe, o processamento distribuído continua roadmap), além de contagens (18 telas, 24 controladores, 28 tabelas, migrations V1–V22), casos de teste e checklist.
@@ -158,7 +158,7 @@ Decisões e limites na [ADR-010](adr/ADR-010-moderacao-denuncias-decisoes-automa
 ## 📱 Revisão mobile (2026-10-06)
 
 Auditoria de responsividade das 14 páginas do front (login, cadastro, catálogo, detalhe do imóvel, reserva do cliente, perfil, Dashboard,
-Painel do Gestor com as três abas, formulário de anúncio, SmartChat e as telas de confirmação por link) em 320, 360, 375, 390, 414 e 768 px
+Painel do Gestor com as três abas, formulário de anúncio, Chat Locanas e as telas de confirmação por link) em 320, 360, 375, 390, 414 e 768 px
 (retrato) e 667 px (paisagem), com 1280 px como controle de regressão. Metodologia: Playwright com o Edge da máquina e emulação de toque,
 medindo rolagem horizontal, elementos fora da tela, alvos de toque, `font-size` dos campos e erros de console/rede, mais capturas de tela de cada
 página em cada largura. Na primeira passada o backend não pôde ser usado (Docker Desktop travado), então a API foi **simulada** por um servidor Node
@@ -204,7 +204,7 @@ com toque em 375 e 320 px (20 verificações, todas aprovadas):
   popover da reserva ao toque, dentro da tela.
 - Sugestão de preço por IA em estado de contingência (sem chave configurada): a tabela mostra "A sugestão por IA não está configurada neste ambiente",
   sem rolagem horizontal, e o valor pode ser definido à mão.
-- Sino de notificações, SmartChat (SSE real, sem erro de console) e perfil sem rolagem horizontal.
+- Sino de notificações, Chat Locanas (SSE real, sem erro de console) e perfil sem rolagem horizontal.
 
 Dois defeitos novos achados e corrigidos nesta passada: as abas do Painel do Gestor se sobrepunham em 320 px (`[role=tablist]` agora não encolhe as abas) e a
 tira de abas do formulário de anúncio passou a rolar em vez de estourar a página; o `favicon.ico` inexistente (404) ganhou `img/favicon.svg`.
@@ -215,7 +215,7 @@ de e-mail de teste devolve 400 por token inválido.
 Ainda pendente: envio do formulário de login/cadastro (exige resolver o reCAPTCHA, que a automação não faz), caminho feliz da sugestão de preço da IA
 (sem chave Groq configurada), teclado virtual e rolagem em aparelhos reais (iOS Safari/Android Chrome).
 
-Em 2026-10-05 foi entregue a cifragem em repouso do SmartChat (ver [ADR-006](adr/ADR-006-cifragem-em-repouso-do-smartchat.md) e o `README.md`):
+Em 2026-10-05 foi entregue a cifragem em repouso do Chat Locanas (ver [ADR-006](adr/ADR-006-cifragem-em-repouso-do-smartchat.md) e o `README.md`):
 migration V15 (as três colunas de texto viram `TEXT`), `CifraCampo` (AES-256-GCM, `v1:` + Base64), conversor JPA, falha na inicialização
 sem `SMARTCHAT_CRYPTO_KEY` fora de `dev`/`test` e job idempotente que cifra o legado. A V15 e a migração foram exercitadas em PostgreSQL 16
 com `ddl-auto=validate`.
@@ -224,7 +224,7 @@ Pendente (decisão do jurídico ou de infraestrutura): **prazo de retenção de 
 conta** (ADR-005, executor ainda sem implementação); cofre e backup
 da chave (perdê-la torna as mensagens irrecuperáveis) e rotina de rotação; E2EE como V2.
 
-Em 2026-10-05 foi entregue também o reforço de segurança do SmartChat e dos uploads (ver [ADR-007](adr/ADR-007-reforco-de-seguranca-do-smartchat-e-dos-uploads.md) e o `README.md`):
+Em 2026-10-05 foi entregue também o reforço de segurança do Chat Locanas e dos uploads (ver [ADR-007](adr/ADR-007-reforco-de-seguranca-do-smartchat-e-dos-uploads.md) e o `README.md`):
 migrations V16 a V19 (`metadados_removidos` nas mídias, `texto_hmac` e `alertas_internos`, `email_verificado_em` e `verificacao_email`, `codigo_publico` das conversas),
 `ImagemSegura`/`SaneamentoFotosAnuncio`, `AnaliseComportamentoChat`, `VerificacaoEmailService` e as rotas `/api/smartchat/conversas/{codigo}`. As migrations V15 a V19 foram aplicadas em
 PostgreSQL 16 e o fluxo foi exercitado contra a API em execução.
@@ -238,7 +238,7 @@ Em 2026-10-06 o serviço foi publicado no Render (Docker) com o banco no Supabas
 (`BREVO_API_KEY` e `EMAIL_REMETENTE`; o Render gratuito bloqueia SMTP), que substitui o log quando a chave existe e nunca registra corpo nem endereços; e foi removida a senha padrão que o Spring Boot
 imprimia no log. Pendente: configurar a conta da Brevo e o reCAPTCHA real no ambiente; o e-mail de notificações do chat (`NotificadorEmailLog`) continua só em log.
 
-Em 2026-10-06 foi concluída a auditoria de segurança do SmartChat e dos uploads (ver [ADR-008](adr/ADR-008-seguranca-chat-uploads.md), o `README.md` e o `.env.example`):
+Em 2026-10-06 foi concluída a auditoria de segurança do Chat Locanas e dos uploads (ver [ADR-008](adr/ADR-008-seguranca-chat-uploads.md), o `README.md` e o `.env.example`):
 migration V20 (`codigo_publico` das mensagens), `AcessoOcultoException`, `LimitesDeAutenticacao`, `JwtConfig`, cifra `v2` com um conversor por coluna, `LimiteDeCorpoFilter`,
 `VideoProcessingIndisponivel`, Spring Boot 3.5.16 com Flyway 11. A suíte passa com 671 testes; a cobertura de linhas medida com o JaCoCo é de 84,0% no total, e os componentes novos ficam
 entre 86% e 100% (`JwtConfig` 86%, `LimitesDeAutenticacao` 100%, `Sanitizador` 100%, `LimiteDeCorpoFilter` 100%, `CifraCampo` 93%, `MessageFilterService` 96%); `ChatEventos` (65%) e `VideoConfig`
@@ -261,7 +261,7 @@ Os achados do relatório de auditoria foram conferidos no código da `main` (`c3
 | ID | Limitação | Situação |
 |---|---|---|
 | A1 | Pagamento por `GatewayPagamentoSandbox`, sem cobrança real | Simulado no protótipo |
-| A2 | `NotificadorEmail` (SmartChat, cancelamento, lembrete de edição) só registra em log; `EmailSender` (conta, exclusão de dados, moderação) envia pela Brevo se houver chave | Parcialmente simulado |
+| A2 | `NotificadorEmail` (Chat Locanas, cancelamento, lembrete de edição) só registra em log; `EmailSender` (conta, exclusão de dados, moderação) envia pela Brevo se houver chave | Parcialmente simulado |
 | A3 | `DataDeletionExecutor` sem implementação: a exclusão ou anonimização não é executada | **Pendente** |
 | A4 | Termos, política de cancelamento e textos de privacidade sem revisão jurídica; o termo do anunciante passou à versão 1.1 (sem a menção ao WhatsApp, com cláusula sobre IA) | Pendente (jurídico) |
 | A5 | Não há geração de imagens por IA | Fora do escopo |
@@ -295,7 +295,7 @@ e `/api/imoveis` publicados decodificam como UTF-8 válido.
 ## 📜 Termo do anunciante 1.1 (2026-12-03)
 
 - **Entregue:** novo item 3 (conteúdo gerado ou substancialmente alterado por IA deve ser identificado e não pode induzir a erro) e o item
-  de contato reescrito para o SmartChat, sem o WhatsApp; `SemWhatsappTest` deixou de abrir exceção para `TermoUso`.
+  de contato reescrito para o Chat Locanas, sem o WhatsApp; `SemWhatsappTest` deixou de abrir exceção para `TermoUso`.
 - **Aceite:** cada aceite grava a versão. Quem já aceitou a 1.0 aceita a 1.1 na próxima criação, publicação ou confirmação de edição;
   anúncios publicados continuam no ar. Sem migration.
 - **Verificação:** suíte com 789 testes, 0 falhas (CT1286 e CT1287 são novos).

@@ -1,4 +1,4 @@
-# SmartRent B2B: imagem de producao (usada pelo Render, ver render.yaml).
+# Locanas: imagem de producao (usada pelo Render, ver render.yaml).
 # Etapa 1 compila com Maven + JDK 17; etapa 2 roda so o .jar num JRE 17 enxuto.
 
 FROM maven:3.9.9-eclipse-temurin-17 AS build
@@ -9,7 +9,7 @@ RUN mvn -B -q dependency:go-offline
 COPY src ./src
 # Os testes rodam no CI/local; aqui so se empacota.
 RUN mvn -B -q -DskipTests package \
-    && cp target/smartrent-b2b-*.jar /build/app.jar
+    && cp target/locanas-*.jar /build/app.jar
 
 FROM eclipse-temurin:17.0.13_11-jre
 # FFmpeg: sem ele o processamento de video cai no modo basico, que NAO remove metadados
@@ -17,13 +17,13 @@ FROM eclipse-temurin:17.0.13_11-jre
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd --system --create-home --home-dir /app smartrent
+    && useradd --system --create-home --home-dir /app locanas
 WORKDIR /app
 COPY --from=build /build/app.jar app.jar
 # Midias em disco local (MidiaStorageDisco). Em plano gratuito o disco e efemero: some a cada deploy.
 ENV MIDIA_DIRETORIO=/app/dados/midias
-RUN mkdir -p /app/dados/midias && chown -R smartrent:smartrent /app
-USER smartrent
+RUN mkdir -p /app/dados/midias && chown -R locanas:locanas /app
+USER locanas
 
 # Memoria ajustada para instancias de 512 MB (plano gratuito do Render), onde um heap de 70% somado ao que a JVM
 # usa fora dele estourava o limite na subida:

@@ -1,5 +1,5 @@
 -- =====================================================================
--- SmartRent B2B — eventos de uso SINTETICOS para demonstrar o painel de admin (mapas de calor, uso do site)
+-- Locanas — eventos de uso SINTETICOS para demonstrar o painel de admin (mapas de calor, uso do site)
 --
 -- NAO e migration (fica fora de db/migration de proposito) e NAO tem dados reais: gera ~2.400 sessoes ficticias
 -- dos ultimos 30 dias, com identificadores "demo-NNNNNN". Os cliques so existem para DESKTOP, em torno dos
@@ -9,7 +9,7 @@
 --
 -- Rode depois que a aplicacao tiver subido (a migration V21 cria a tabela):
 --
---   docker exec -i smartrent-pg psql -U postgres -d smartrent_demo < scripts/dados-telemetria-demo.sql
+--   docker exec -i locanas-pg psql -U postgres -d locanas_demo < scripts/dados-telemetria-demo.sql
 --
 -- Idempotente: apaga so as linhas "demo-%" antes de inserir; eventos coletados de verdade nao sao tocados.
 -- =====================================================================

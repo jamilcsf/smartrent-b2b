@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Camada comum ABNT para os documentos do SmartRent B2B (Projeto Aplicado IV)."""
+"""Camada comum ABNT para os documentos do Locanas (Projeto Aplicado IV)."""
 import os
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm, cm

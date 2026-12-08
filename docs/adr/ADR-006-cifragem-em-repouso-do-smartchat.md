@@ -1,14 +1,14 @@
-# ADR-006 — Cifragem em repouso das mensagens do SmartChat
+# ADR-006 — Cifragem em repouso das mensagens do Chat Locanas
 
 **Status:** Aceita
 **Data:** 2026-10-05
-**Contexto do projeto:** SmartRent B2B — Projeto Aplicado IV, UniSENAI/ADS
+**Contexto do projeto:** Locanas — Projeto Aplicado IV, UniSENAI/ADS
 
 ---
 
 ## Contexto
 
-O SmartChat ([ADR-004](ADR-004-calendario-smartchat-cancelamento-video-e-fuso.md), decisões 7 a 9) guardava o texto
+O Chat Locanas ([ADR-004](ADR-004-calendario-smartchat-cancelamento-video-e-fuso.md), decisões 7 a 9) guardava o texto
 das mensagens em claro no PostgreSQL (Supabase): `smartchat_mensagens.texto_filtrado` (o que o usuário vê),
 `smartchat_mensagens.texto_original` (restrito ao backend, insumo de moderação) e `smartchat_denuncias.descricao`
 (texto livre do denunciante). Quem tivesse acesso ao banco, a um backup ou ao painel do Supabase lia tudo.
@@ -34,8 +34,8 @@ texto, porque o filtro de conteúdo roda nele e a denúncia exige o original (AD
    (derivada, JPQL ou nativa) filtra ou ordena por essas colunas; as consultas de `SmartChatMensagemRepository` e
    `DenunciaChatRepository` usam só ids, status, tipo, datas e vínculos. **Regra daqui em diante: não filtrar, ordenar
    nem buscar por essas colunas** (o banco só vê texto cifrado; busca exigiria outra decisão).
-5. **Chave por ambiente.** `smartrent.chat.crypto-key`, lida de `SMARTCHAT_CRYPTO_KEY` (Base64 de 32 bytes), no padrão das
-   demais `smartrent.chat.*`. Fora dos perfis `dev` e `test` a aplicação **não sobe** sem a chave ou com tamanho errado
+5. **Chave por ambiente.** `locanas.chat.crypto-key`, lida de `SMARTCHAT_CRYPTO_KEY` (Base64 de 32 bytes), no padrão das
+   demais `locanas.chat.*`. Fora dos perfis `dev` e `test` a aplicação **não sobe** sem a chave ou com tamanho errado
    (mensagem clara, sem repetir o valor). Nos perfis `dev`/`test`, sem chave, usa-se uma chave **pública** de
    desenvolvimento embutida, com aviso no log. O `ChatProperties.toString()` mascara a chave. A chave nunca vai a log.
 6. **Schema.** Migration `V15` (Flyway, o mesmo mecanismo das anteriores; `ddl-auto=validate` segue valendo) passa as
@@ -49,7 +49,7 @@ texto, porque o filtro de conteúdo roda nele e a denúncia exige o original (AD
 8. **Logs.** Revisados `SmartChatService`, `ChatEventos`, `ChatReconciliador`, `ChatReservaListener`,
    `ContentModerationService` e as notificações: nenhum registrava texto de mensagem, **com uma exceção**: o e-mail de
    "Nova mensagem" levava a prévia (80 caracteres) no corpo e o `NotificadorEmailLog` grava o corpo em log. O e-mail passou
-   a dizer só "Você recebeu uma nova mensagem no SmartChat."; a prévia da notificação no app passou a ser cifrada (decisão 4).
+   a dizer só "Você recebeu uma nova mensagem no Chat Locanas."; a prévia da notificação no app passou a ser cifrada (decisão 4).
 9. **Trânsito.** `DATABASE_URL` de produção deve usar `sslmode=require` (documentado no README); a aplicação não força isso.
 
 ## Por que E2EE foi descartado (Visão Futura, V2)

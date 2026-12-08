@@ -10,7 +10,7 @@ styles = get_styles()
 reset_counters()
 story = []
 
-TITULO = "SmartRent B2B"
+TITULO = "Locanas"
 SUBTITULO = ("Plataforma de precificação preditiva de diárias para pequenos anfitriões "
              "e administradores de imóveis da Grande Florianópolis")
 
@@ -25,7 +25,7 @@ story += resumo_page(styles,
     "diária por intuição, sem levar em conta a sazonalidade ou a localização específica do "
     "imóvel. Esse cenário favorece a ocorrência de reservas sobrepostas para o mesmo período "
     "e mantém os imóveis ociosos fora da alta temporada. Este trabalho descreve o "
-    "desenvolvimento do SmartRent B2B, uma plataforma para gestão de imóveis e reservas que "
+    "desenvolvimento do Locanas, uma plataforma para gestão de imóveis e reservas que "
     "inclui uma verificação automática de conflito de datas e um mecanismo de sugestão de "
     "preço baseado em inteligência artificial generativa, com um cálculo alternativo "
     "determinístico para os casos em que o serviço de IA não responde. O sistema foi "
@@ -34,7 +34,7 @@ story += resumo_page(styles,
     "a um microempreendedor uma ferramenta de gestão antes restrita a operações de maior "
     "porte. São apresentados o levantamento de requisitos, a modelagem do domínio, os "
     "diagramas UML da solução e o estado atual da implementação.",
-    "SmartRent B2B; precificação dinâmica; gestão de reservas; sistemas distribuídos; "
+    "Locanas; precificação dinâmica; gestão de reservas; sistemas distribuídos; "
     "Objetivo de Desenvolvimento Sustentável 8")
 story += sumario_page(styles)
 
@@ -64,7 +64,7 @@ story.append(Paragraph(
 
 story.append(Paragraph("1.2 Solução proposta", styles["H2"]))
 story.append(Paragraph(
-    "O SmartRent B2B é uma plataforma para gestão de imóveis e reservas de temporada, "
+    "O Locanas é uma plataforma para gestão de imóveis e reservas de temporada, "
     "desenvolvida com escopo delimitado por uma matriz MoSCoW para caber em um ciclo de 30 "
     "dias. O sistema mantém um cadastro de imóveis e reservas com verificação automática de "
     "conflito de datas, calcula uma sugestão de preço de diária combinando sazonalidade, "
@@ -83,8 +83,8 @@ story.append(Paragraph(
     "O projeto se relaciona com o Objetivo de Desenvolvimento Sustentável 8 da Agenda 2030, "
     "voltado ao trabalho decente e ao crescimento econômico (ORGANIZAÇÃO DAS NAÇÕES UNIDAS, "
     "2015), em três de suas metas.", styles["Body"]))
-story.extend(quadro(styles, "Alinhamento do SmartRent B2B com as metas do ODS 8", quadro_table(
-    [[Paragraph("Meta", styles["CellHeader"]), Paragraph("Contribuição do SmartRent B2B", styles["CellHeader"])],
+story.extend(quadro(styles, "Alinhamento do Locanas com as metas do ODS 8", quadro_table(
+    [[Paragraph("Meta", styles["CellHeader"]), Paragraph("Contribuição do Locanas", styles["CellHeader"])],
      [Paragraph("8.2 — diversificação, modernização tecnológica e inovação produtiva", styles["Cell"]),
       Paragraph("Leva a um microempreendedor de temporada um instrumento de precificação orientado a "
                 "dados, hoje restrito a redes hoteleiras de maior porte.", styles["Cell"])],
@@ -117,7 +117,7 @@ story.append(Paragraph(
     "<i>overbooking</i>: aceitou duas reservas para o mesmo apartamento no mesmo fim de "
     "semana. O preço da diária é definido observando anúncios parecidos em outras "
     "plataformas, sem um critério mais sistemático. Marina não tem tempo nem conhecimento "
-    "técnico para operar uma ferramenta de revenue management corporativa; do SmartRent B2B "
+    "técnico para operar uma ferramenta de revenue management corporativa; do Locanas "
     "ela espera sobretudo a garantia de que duas reservas nunca vão colidir e uma sugestão de "
     "preço simples, que possa aceitar ou ajustar sem precisar entender a lógica estatística "
     "por trás do número.", styles["Body"]))
@@ -187,7 +187,7 @@ rf_list = [
              "somadas), até 2 vídeos de no máximo 1 minuto e 30 segundos, quantidade mínima de "
              "diárias, taxa de limpeza, limite de hóspedes e aceite obrigatório do termo de uso, "
              "validando limites e formatos também no servidor. O contato com o gestor é "
-             "exclusivamente pelo SmartChat: não há campo nem link de WhatsApp.",
+             "exclusivamente pelo Chat Locanas: não há campo nem link de WhatsApp.",
      "Must"),
     ("RF16", "O anúncio deve seguir um ciclo de vida com transições validadas no servidor: "
              "pré-publicação sem preço, janela de 24 horas contada da primeira confirmação de "
@@ -228,10 +228,10 @@ rf_list = [
              "2 dias antes do horário de check-in, sem reembolso depois, reembolso integral "
              "quando o gestor cancela e cancelamento sem cobrança para reservas pendentes, com "
              "reembolso idempotente, retry em falha do gateway e libertação imediata das datas.", "Must"),
-    ("RF29", "O sistema deve oferecer o SmartChat como canal único entre cliente e gestor, com "
+    ("RF29", "O sistema deve oferecer o Chat Locanas como canal único entre cliente e gestor, com "
              "conversa única por cliente, gestor e imóvel, criada automaticamente de forma "
              "idempotente na confirmação da reserva, tempo quase real e contador de não lidas.", "Must"),
-    ("RF30", "As mensagens do SmartChat devem ter telefones, links externos, e-mails e conteúdo "
+    ("RF30", "As mensagens do Chat Locanas devem ter telefones, links externos, e-mails e conteúdo "
              "impróprio ocultados no servidor, preservando o original apenas em campo restrito; "
              "a denúncia é analisada na área de moderação (RF50) e a solicitação de bloqueio de "
              "usuário é apenas registrada (protótipo, sem efeito funcional).", "Must"),
@@ -263,7 +263,7 @@ rf_list = [
              "temporárias parciais (novas reservas, publicação e confirmação de edição, e-mail), "
              "sem bloquear login, senha, chat, reservas confirmadas, reembolsos ou bloqueio de "
              "datas; a aprovação é barrada por reservas futuras, reembolso pendente ou denúncia aberta.", "Must"),
-    ("RF40", "O SmartChat deve exibir, sempre visível e sem poder ser dispensada, uma faixa de aviso para o "
+    ("RF40", "O Chat Locanas deve exibir, sempre visível e sem poder ser dispensada, uma faixa de aviso para o "
              "usuário nunca fazer pagamentos nem compartilhar contatos fora da plataforma.", "Must"),
     ("RF41", "As fotos de anúncio devem ser recodificadas no servidor sem EXIF, GPS, XMP nem miniatura embutida, "
              "com a orientação aplicada, e as já armazenadas devem ser reprocessadas uma única vez.", "Must"),
@@ -271,7 +271,7 @@ rf_list = [
              "destinatário vê um alerta e a equipe recebe um alerta interno.", "Must"),
     ("RF43", "O mesmo texto enviado a várias conversas em pouco tempo deve gerar um alerta interno (sem guardar "
              "o texto) e restringir o limite de envio do usuário, sem suspender a conta.", "Should"),
-    ("RF44", "Só usuários com e-mail verificado podem enviar mensagens ou iniciar conversas no SmartChat; ler "
+    ("RF44", "Só usuários com e-mail verificado podem enviar mensagens ou iniciar conversas no Chat Locanas; ler "
              "continua livre e o perfil mostra o selo \"E-mail verificado\".", "Must"),
     ("RF45", "As conversas devem ser identificadas por UUID nas rotas, nos eventos e nos links; conversa "
              "inexistente e conversa de terceiros devem dar a mesma resposta.", "Must"),
@@ -290,11 +290,11 @@ rf_list = [
              "página.", "Should"),
     ("RF49", "O painel deve exportar os eventos de uso brutos em CSV ou NDJSON, em fluxo e em lotes, para "
              "análise externa, com proteção contra injeção de fórmula em planilhas.", "Should"),
-    ("RF50", "A administração deve analisar as denúncias do SmartChat, vendo apenas as mensagens que o "
+    ("RF50", "A administração deve analisar as denúncias do Chat Locanas, vendo apenas as mensagens que o "
              "denunciante anexou (a abertura do detalhe é registrada) e decidindo como procedente ou "
              "improcedente com justificativa obrigatória, com a opção de suspender o denunciado e de avisar "
              "denunciante e denunciado.", "Must"),
-    ("RF51", "A administração deve ver as decisões automáticas do SmartChat (alertas de envio em massa e de "
+    ("RF51", "A administração deve ver as decisões automáticas do Chat Locanas (alertas de envio em massa e de "
              "suspeita de fraude, com o efeito aplicado) e o resumo do filtro de mensagens, somente com "
              "contagens, e poder confirmar um alerta ou descartá-lo como falso positivo, o que remove a "
              "restrição de envio.", "Should"),
@@ -353,7 +353,7 @@ rnf_list = [
     ("RNF11", "Ações sensíveis da conta (senha, e-mail, exclusão de dados) devem exigir "
               "reautenticação, limitar tentativas incorretas e ser auditadas com usuário, "
               "endereço IP e instante em UTC.", "Segurança"),
-    ("RNF12", "O texto das mensagens do SmartChat, o das denúncias e a prévia das notificações devem ser "
+    ("RNF12", "O texto das mensagens do Chat Locanas, o das denúncias e a prévia das notificações devem ser "
               "gravados cifrados em repouso (AES-256-GCM, chave fora do código) e o texto das mensagens "
               "não pode ser registrado em log; o servidor continua lendo o texto para filtro e denúncia.", "Segurança"),
     ("RNF13", "A aplicação não deve subir fora de desenvolvimento sem segredo do token e sem reCAPTCHA reais; login e "
@@ -382,7 +382,7 @@ story.append(PageBreak())
 # ---------------------------------------------------------------------
 story.append(Paragraph("4 CASOS DE USO", styles["H1"]))
 story.append(figura(styles, f"{A}/diagrama_casos_de_uso.png",
-                     "diagrama de casos de uso do SmartRent B2B", 158, 2057 / 2210))
+                     "diagrama de casos de uso do Locanas", 158, 2057 / 2210))
 
 story.append(Paragraph("4.1 Gerenciar reservas e verificar conflito de datas", styles["H2"]))
 uc1 = [
@@ -522,7 +522,7 @@ tables_ddl = [
         ("email", "varchar(150)", "obrigatório, único"), ("senha_hash", "varchar(60)", "obrigatório"),
         ("papel", "varchar(20)", "obrigatório"), ("telefone", "varchar(20)", "opcional"),
         ("ativo", "boolean", "obrigatório"), ("data_criacao", "timestamp", "obrigatório"),
-        ("smartchat_liberado", "boolean", "aba SmartChat do cliente; guardada no backend"),
+        ("smartchat_liberado", "boolean", "aba Chat Locanas do cliente; guardada no backend"),
         ("foto_arquivo, foto_versao", "varchar(64) / integer", "foto de perfil: nome aleatório e versão contra cache"),
         ("sessao_versao", "integer", "sobe na troca de senha ou e-mail; o token só vale na versão atual"),
         ("senha_definida", "boolean", "falso em conta criada pelo Google, sem senha conhecida"),
@@ -678,7 +678,7 @@ tables_ddl = [
         ("ocorrida_em, autor_id, observacao", "timestamptz / bigint / varchar", "autor nulo quando é o usuário ou o sistema"),
     ]),
     ("alertas_internos", [
-        ("id, usuario_id", "bigserial / bigint", "alerta de comportamento no SmartChat; sem conteúdo de mensagem"),
+        ("id, usuario_id", "bigserial / bigint", "alerta de comportamento no Chat Locanas; sem conteúdo de mensagem"),
         ("tipo, contagem", "varchar(30) / integer", "ENVIO_EM_MASSA ou SUSPEITA_FRAUDE e o que o disparou"),
         ("janela_inicio, janela_fim, criado_em", "timestamptz", "janela observada"),
         ("status", "varchar(15)", "ABERTO, REVISADO ou DESCARTADO; descartado não restringe mais o envio"),
@@ -695,7 +695,7 @@ tables_ddl = [
     ("moderacao_acoes", [
         ("id, usuario_id, admin_id", "bigserial / bigint", "conta que sofreu a ação e administrador que agiu"),
         ("tipo", "varchar(30)", "SUSPENSAO, REATIVACAO, MENSAGEM, DENUNCIA_PROCEDENTE, DENUNCIA_IMPROCEDENTE, DENUNCIA_ABERTA, ALERTA_REVISADO ou ALERTA_DESCARTADO"),
-        ("motivo", "varchar(500)", "justificativa sanitizada; nunca conteúdo de mensagem do SmartChat"),
+        ("motivo", "varchar(500)", "justificativa sanitizada; nunca conteúdo de mensagem do Chat Locanas"),
         ("denuncia_id, alerta_id, criado_em", "bigint / timestamptz", "referências opcionais; linha imutável depois de gravada"),
     ]),
     ("comunicados", [
@@ -726,7 +726,7 @@ story.append(Paragraph(
     "do usuário é garantida por restrição de unicidade na própria coluna, não por índice "
     "nomeado. O fluxo de anúncios acrescentou os índices idx_imoveis_status, "
     "idx_midias_imovel, idx_hist_preco_imovel, idx_aceites_imovel, idx_auditoria_imovel e "
-    "idx_notificacoes_usuario, além da restrição de unicidade uk_lembrete. As migrations V7 a V13 acrescentaram os campos comerciais e o snapshot da política, os pagamentos e reembolsos (com chaves de idempotência únicas), os bloqueios de datas, o SmartChat, o processamento de vídeo e o arquivamento seguido do descarte das colunas de WhatsApp. A migration V14 acrescentou a foto, a versão de sessão e o indicador de senha definida ao usuário, a auditoria de conta, os pedidos de troca de e-mail (com índice único parcial de um pedido pendente por usuário) e a solicitação de exclusão de dados com seu histórico (com índice único parcial de uma solicitação em andamento por usuário); nenhuma dessas tabelas guarda senha, hash em claro ou token, apenas o SHA-256 dos tokens de uso único. A migration V15 passou para TEXT as colunas de texto do SmartChat (mensagens, denúncias e a prévia das notificações), que agora guardam o valor cifrado no formato v1:Base64. As migrations V16 a V19 acrescentaram a marca de foto sem metadados, o HMAC do texto das mensagens e a tabela de alertas internos (sem conteúdo de mensagem), a verificação de e-mail (data na conta e links de uso único, só com o hash do token) e o código público (UUID) das conversas. As migrations V20 a V22 acrescentaram o código público (UUID) das mensagens, a tabela append-only de eventos de uso (com colunas desnormalizadas de dia, hora e grade do mapa de calor, e três índices voltados às consultas do painel) e as tabelas de trilha de moderação e de avisos da plataforma. Nenhuma delas guarda senha, token, IP, texto digitado nem conteúdo de mensagem do SmartChat.", styles["Body"]))
+    "idx_notificacoes_usuario, além da restrição de unicidade uk_lembrete. As migrations V7 a V13 acrescentaram os campos comerciais e o snapshot da política, os pagamentos e reembolsos (com chaves de idempotência únicas), os bloqueios de datas, o Chat Locanas, o processamento de vídeo e o arquivamento seguido do descarte das colunas de WhatsApp. A migration V14 acrescentou a foto, a versão de sessão e o indicador de senha definida ao usuário, a auditoria de conta, os pedidos de troca de e-mail (com índice único parcial de um pedido pendente por usuário) e a solicitação de exclusão de dados com seu histórico (com índice único parcial de uma solicitação em andamento por usuário); nenhuma dessas tabelas guarda senha, hash em claro ou token, apenas o SHA-256 dos tokens de uso único. A migration V15 passou para TEXT as colunas de texto do Chat Locanas (mensagens, denúncias e a prévia das notificações), que agora guardam o valor cifrado no formato v1:Base64. As migrations V16 a V19 acrescentaram a marca de foto sem metadados, o HMAC do texto das mensagens e a tabela de alertas internos (sem conteúdo de mensagem), a verificação de e-mail (data na conta e links de uso único, só com o hash do token) e o código público (UUID) das conversas. As migrations V20 a V22 acrescentaram o código público (UUID) das mensagens, a tabela append-only de eventos de uso (com colunas desnormalizadas de dia, hora e grade do mapa de calor, e três índices voltados às consultas do painel) e as tabelas de trilha de moderação e de avisos da plataforma. Nenhuma delas guarda senha, token, IP, texto digitado nem conteúdo de mensagem do Chat Locanas.", styles["Body"]))
 story.append(PageBreak())
 
 # ---------------------------------------------------------------------
@@ -734,7 +734,7 @@ story.append(PageBreak())
 # ---------------------------------------------------------------------
 story.append(Paragraph("7 TELAS", styles["H1"]))
 story.append(Paragraph(
-    "Os protótipos de tela do SmartRent B2B já foram elaborados, mas ainda não haviam sido "
+    "Os protótipos de tela do Locanas já foram elaborados, mas ainda não haviam sido "
     "disponibilizados para incorporação a este relatório até o fechamento desta versão. O "
     "quadro a seguir relaciona as telas previstas para o MVP; será substituído pelas capturas "
     "reais assim que estas forem fornecidas.", styles["Body"]))

@@ -1,5 +1,5 @@
 /**
- * Assistente de mercado, fixado no topo do SmartChat do gestor. Não é uma conversa do SmartChat: usa as
+ * Assistente de mercado, fixado no topo do Chat Locanas do gestor. Não é uma conversa do Chat Locanas: usa as
  * próprias rotas (/api/gestor/assistente). Pergunta e resposta entram na página só como texto, nunca como
  * HTML. O servidor mascara contatos, limita o uso e decide o que vai para a IA.
  */
@@ -115,7 +115,7 @@
     await carregar();
   }
 
-  /** Chamado pelo SmartChat quando outra tela toma o lugar do assistente. */
+  /** Chamado pelo Chat Locanas quando outra tela toma o lugar do assistente. */
   function fechado() {
     S.aberto = false;
     marcarItem();

@@ -1,11 +1,11 @@
-# Termos do filtro de conteudo do SmartChat (um por linha: CATEGORIA|termo).
+# Termos do filtro de conteudo do Chat Locanas (um por linha: CATEGORIA|termo).
 #
 # Categorias: OFENSA (xingamentos e ofensas) e SEXUAL (termos sexuais explicitos).
 # Os termos sao comparados sem acentos e sem diferenca de maiusculas, toleram letras
 # repetidas, simbolos no lugar de letras (p0rra, put@) e espacos/pontos entre as
 # letras (p.u.t.a). A comparacao respeita limites de palavra: "disputa" e
 # "computador" NAO casam com "puta". Para ajustar sem mexer em codigo, aponte
-# smartrent.chat.termos-arquivo (SMARTCHAT_TERMOS_ARQUIVO) para um arquivo seu com
+# locanas.chat.termos-arquivo (SMARTCHAT_TERMOS_ARQUIVO) para um arquivo seu com
 # o mesmo formato; ele substitui esta lista.
 
 OFENSA|puta

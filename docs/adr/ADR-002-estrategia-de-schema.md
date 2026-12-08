@@ -3,7 +3,7 @@
 **Status:** Aceita — diretriz vigente; a implementação correspondente foi removida
 em 2026-09-16 com a reinicialização da base de código (ver seção final)
 **Data:** 2026-09-09
-**Contexto do projeto:** SmartRent B2B — Projeto Aplicado IV, UniSENAI/ADS
+**Contexto do projeto:** Locanas — Projeto Aplicado IV, UniSENAI/ADS
 
 ---
 

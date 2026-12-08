@@ -2,13 +2,13 @@
 
 **Status:** Aceita
 **Data:** 2026-10-08
-**Contexto do projeto:** SmartRent B2B — Projeto Aplicado IV, UniSENAI/ADS
+**Contexto do projeto:** Locanas — Projeto Aplicado IV, UniSENAI/ADS
 
 ---
 
 ## Contexto
 
-As denúncias do SmartChat eram só gravadas ("para o futuro módulo de administração"), os alertas automáticos de comportamento
+As denúncias do Chat Locanas eram só gravadas ("para o futuro módulo de administração"), os alertas automáticos de comportamento
 (envio em massa, suspeita de fraude) não tinham tela, o "bloqueio" era um protótipo sem efeito e a única ação sobre uma conta era o
 liga/desliga da [ADR-009](ADR-009-painel-admin-e-telemetria-de-uso.md). Pediu-se uma área dedicada para administrar denúncias, ver as
 decisões automáticas, suspender/reativar contas e **falar diretamente com os usuários** em nome da plataforma e de outros níveis.
@@ -23,7 +23,7 @@ mensagem a qualquer usuário e suspender uma conta. A página de Usuários do pa
 ### 2. Toda ação exige justificativa e deixa trilha imutável (V22)
 
 `moderacao_acoes` guarda quem, o quê, em quem, a justificativa (≤ 500 caracteres, sanitizada) e a referência (denúncia/alerta). Não guarda
-conteúdo de mensagem do SmartChat. Suspensão e reativação também vão para `auditoria_conta`. Regras mantidas da ADR-009: o admin não
+conteúdo de mensagem do Chat Locanas. Suspensão e reativação também vão para `auditoria_conta`. Regras mantidas da ADR-009: o admin não
 altera a própria conta nem a de outro admin.
 
 ### 3. Denúncias
@@ -38,7 +38,7 @@ altera a própria conta nem a de outro admin.
 
 ### 4. Decisões automáticas: ver, revisar e reverter
 
-O que o sistema decide sozinho no SmartChat, agora visível: (1) **oculta** telefone, e-mail, link, contato externo e conteúdo impróprio;
+O que o sistema decide sozinho no Chat Locanas, agora visível: (1) **oculta** telefone, e-mail, link, contato externo e conteúdo impróprio;
 (2) **reduz o limite de envio** de quem manda o mesmo texto a várias conversas (alerta `ENVIO_EM_MASSA`); (3) **sinaliza** pagamento ou
 contato fora da plataforma (`SUSPEITA_FRAUDE`, sem restrição). A tela mostra cada alerta com a explicação e o **efeito aplicado**
 ("Limite de envio reduzido a N mensagens/min até HH:mm"), mais um resumo do filtro (por dia, por tipo e por usuário) com **só contagens,

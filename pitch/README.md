@@ -1,7 +1,7 @@
-# Pitch SmartRent — Produto & Protótipo
+# Pitch Locanas — Produto & Protótipo
 
-Deck de 27 slides no mesmo formato do pitch de referência (EcoWatt), com os dados do SmartRent.
-Arquivo único, sem dependências externas: `smartrent_pitch.html`.
+Deck de 27 slides no mesmo formato do pitch de referência (EcoWatt), com os dados do Locanas.
+Arquivo único, sem dependências externas: `locanas_pitch.html`.
 
 ## Como abrir
 
@@ -11,7 +11,7 @@ Duplo clique no arquivo, ou servindo a pasta:
 npx --yes http-server . -p 5500
 ```
 
-Depois acesse `http://127.0.0.1:5500/smartrent_pitch.html`. Navegação: setas, Espaço, PageUp/PageDown, Home/End,
+Depois acesse `http://127.0.0.1:5500/locanas_pitch.html`. Navegação: setas, Espaço, PageUp/PageDown, Home/End,
 os botões do canto ou `#/N` na URL (0 a 26). Para PDF, imprima pelo navegador (um slide por página).
 
 ## Roteiro
@@ -20,7 +20,7 @@ os botões do canto ou `#/N` na URL (0 a 26). Para PDF, imprima pelo navegador (
 |---|---|
 | 1–2 | Capa e roteiro |
 | 3–5 | Bloco 1: estado do produto e telas |
-| 6–11 | **Demos animadas**: ciclo do anúncio, calendário com conflito de datas, SmartChat borrando contatos, preço da IA × preço fixo, **painel de admin com mapa de calor** e **moderação (da denúncia à decisão)** |
+| 6–11 | **Demos animadas**: ciclo do anúncio, calendário com conflito de datas, Chat Locanas borrando contatos, preço da IA × preço fixo, **painel de admin com mapa de calor** e **moderação (da denúncia à decisão)** |
 | 12–15 | Casos de teste, resultados, **gráficos de qualidade** (cobertura, achados por severidade, cobertura por componente) e falhas |
 | 16–20 | Bloco 2: stack, ambiente, camada de dados (com a telemetria de uso) e Big Data planejado |
 | 21–23 | Bloco 3: proposta de valor, impacto, modelo e público-alvo |

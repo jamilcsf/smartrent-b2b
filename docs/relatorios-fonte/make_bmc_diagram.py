@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Gera o diagrama do Business Model Canvas do SmartRent B2B.
+"""Gera o diagrama do Business Model Canvas do Locanas.
 
 Diferença da v1: em vez de estimar quantos caracteres cabem por linha
 (o que causou texto vazando da caixa), aqui cada linha é medida de
@@ -179,7 +179,7 @@ cell(c1_x + half + 7, BOTTOM_ROW_Y + 14, half - 7, BOTTOM_ROW_H - 14, "Fontes de
     "Taxa de onboarding assistido para clientes de menor afinidade técnica (V2)",
 ], title_bg=SAND_DARK)
 
-ax.text(20, 22, "Business Model Canvas — SmartRent B2B", fontsize=13.5, fontweight="bold",
+ax.text(20, 22, "Business Model Canvas — Locanas", fontsize=13.5, fontweight="bold",
         color=TEAL_DARK)
 ax.set_ylim(H - 10, -10)
 plt.savefig(f"{OUT}/business_model_canvas.png", facecolor="white")

@@ -2,11 +2,11 @@
 
 > Executor: execução direta na sessão. O usuário faz os commits.
 
-**Goal:** simulador anual, alertas de temporada e de preço (tela e sino) e assistente de mercado no SmartChat.
+**Goal:** simulador anual, alertas de temporada e de preço (tela e sino) e assistente de mercado no Chat Locanas.
 
 **Architecture:** o simulador é só front sobre a previsão existente; os alertas são calculados na hora para a
 tela e gravados (sem repetição) para o sino; o assistente tem tabela, serviço, cliente de IA e rota próprios e
-só divide a tela com o SmartChat.
+só divide a tela com o Chat Locanas.
 
 **Spec:** `docs/superpowers/specs/2026-11-30-mercado-canasvieiras-design.md` (§6 Simulador, §7, §8)
 

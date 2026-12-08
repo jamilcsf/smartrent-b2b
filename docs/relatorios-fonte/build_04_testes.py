@@ -9,7 +9,7 @@ styles = get_styles()
 reset_counters()
 story = []
 
-story += capa(styles, "SmartRent B2B — Plano de Testes",
+story += capa(styles, "Locanas — Plano de Testes",
               "Estratégia de testes automatizados e matriz de casos de teste do MVP")
 
 story.append(Paragraph("1 ESTRATÉGIA DE TESTES", styles["H1"]))
@@ -113,7 +113,7 @@ casos = [
     ("CT400–436", "Filtro de conteúdo: telefones em vários formatos e disfarçados, links externos e "
                     "do domínio da plataforma, ofensas e termos sexuais com variações, dados "
                     "legítimos preservados, marcador não forjável, original ausente da saída", "RF30", "Unitário", "Crítica", "Implementado"),
-    ("CT500–533", "SmartChat: conversa única, criação idempotente na confirmação, falha sem impedir "
+    ("CT500–533", "Chat Locanas: conversa única, criação idempotente na confirmação, falha sem impedir "
                     "a reserva, filtro no envio, notificações filtradas e agrupadas, não lidas, "
                     "isolamento, rate limit, denúncia e bloqueio sem efeito, perfil sem contato", "RF29, RF30", "Serviço e banco (H2)", "Crítica", "Implementado"),
     ("CT600–606, CT610–612, CT620–623, CT630–631, CT640, CT650, CT700–707", "Vídeos: limite de 90 s "
@@ -145,12 +145,12 @@ casos = [
                     "e confirmação de edição barradas, e-mail travado (inclusive link anterior); "
                     "senha, chat, reembolsos, descarte e bloqueio liberados; chave desligada; "
                     "checagem central", "RF39", "Serviço, banco e unitário", "Crítica", "Implementado"),
-    ("CT560–CT599", "Reforço do SmartChat e dos uploads: faixa fixa de aviso; foto JPEG com EXIF/GPS/XMP sai sem metadados e "
+    ("CT560–CT599", "Reforço do Chat Locanas e dos uploads: faixa fixa de aviso; foto JPEG com EXIF/GPS/XMP sai sem metadados e "
                     "com a orientação aplicada, PNG aceito, arquivo .jpg falso rejeitado, regra 2:1 do 360; job de saneamento idempotente; "
                     "termos de fraude com variações e frases legítimas que não disparam; envio em massa (limiar, conta nova, textos "
                     "diferentes, só o HMAC guardado, limite restrito); e-mail verificado (link de uso único, expirado, reenvio com limite, "
                     "sem verificação só lê); UUID (mesmo 404, nenhum id numérico, evento SSE e link só com UUID)", "RF40–RF45", "Unitário, serviço e banco (H2)", "Crítica", "Implementado"),
-    ("CT540–CT556", "Cifra em repouso do SmartChat: ida e volta com acento e emoji, IV diferente a cada "
+    ("CT540–CT556", "Cifra em repouso do Chat Locanas: ida e volta com acento e emoji, IV diferente a cada "
                     "cifragem, adulteração e chave errada lançam exceção, legado sem prefixo intacto, null "
                     "preservado, falha na inicialização sem chave fora de dev/test, banco guarda só texto "
                     "cifrado, migração idempotente (inclusive notificações e legado com prefixo vN:)", "RNF12", "Unitário, banco (H2)", "Crítica", "Implementado"),
@@ -173,7 +173,7 @@ casos = [
                     "procedente com suspensão e avisos (o denunciante não sabe da sanção); improcedente não suspende nem avisa o denunciado; "
                     "decisão uma só vez; revisão de alerta; mensagem em nome de um nível, sem HTML, com limite por hora; falha de e-mail não desfaz; "
                     "avisos só do dono", "RF50–RF54", "Unitário (simulado)", "Crítica", "Implementado"),
-    ("CT1135–CT1138, CT1147–CT1151", "Moderação com banco e SmartChat reais: alerta descartado deixa de restringir o envio; denúncia lista, detalhe com "
+    ("CT1135–CT1138, CT1147–CT1151", "Moderação com banco e Chat Locanas reais: alerta descartado deixa de restringir o envio; denúncia lista, detalhe com "
                     "evidências ocultadas e abertura registrada; resumo do filtro por categoria, dia e autor; suspensão tira o anúncio do catálogo e "
                     "reativar devolve; avisos entregues; listas do painel filtradas; visão geral com valor movimentado; textos escapados no front", "RF50–RF54, RNF15", "Banco (H2), integração e estático", "Crítica", "Implementado"),
 ]
@@ -185,8 +185,8 @@ casos.append(
     ("CT1283–CT1285", "Avisos das limitações do protótipo: pagamento simulado sem cobrança real; pedido de exclusão informa que a execução ainda "
                     "não existe; assistente avisa que mascarar contatos não garante anonimização", "RF27, RF38", "Estático", "Média", "Implementado"))
 casos.append(
-    ("CT1286–CT1287", "Termo do anunciante 1.1: conteúdo gerado ou alterado por IA deve ser identificado e não pode induzir a erro; contato "
-                    "só pelo SmartChat, sem WhatsApp, e itens em sequência", "RF15, RF22", "Unitário", "Média", "Implementado"))
+    ("CT1286–CT1287", "Termo do anunciante 1.2: conteúdo gerado ou alterado por IA deve ser identificado e não pode induzir a erro; contato "
+                    "só pelo Chat Locanas, sem WhatsApp, e itens em sequência", "RF15, RF22", "Unitário", "Média", "Implementado"))
 cdata = [[Paragraph("ID", styles["CellHeader"]), Paragraph("Caso de teste", styles["CellHeader"]),
           Paragraph("RF", styles["CellHeaderCenter"]), Paragraph("Nível", styles["CellHeader"]),
           Paragraph("Prior.", styles["CellHeaderCenter"]), Paragraph("Situação", styles["CellHeaderCenter"])]]
@@ -205,7 +205,7 @@ story.extend(quadro(styles, "Matriz de casos de teste", quadro_table(
 story.append(Paragraph(
     "A suíte automatizada executa hoje 789 testes a cada integração (a última medição de cobertura de linhas pelo JaCoCo, em 8 de outubro de 2026, foi de 85,3%); as faixas de "
     "identificadores acrescentadas ao quadro (CT50 em diante) agrupam os casos do fluxo de "
-    "anúncios, do calendário, do cancelamento, do SmartChat, dos vídeos, do fuso horário, do perfil do usuário, da telemetria de uso e da moderação. Nenhum deles depende de rede ou de um PostgreSQL externo: as consultas são "
+    "anúncios, do calendário, do cancelamento, do Chat Locanas, dos vídeos, do fuso horário, do perfil do usuário, da telemetria de uso e da moderação. Nenhum deles depende de rede ou de um PostgreSQL externo: as consultas são "
     "exercitadas em banco H2 em memória e as chamadas externas são simuladas, de modo que a "
     "esteira de integração contínua executa a suíte completa sem infraestrutura auxiliar, "
     "conforme o RNF04. As migrations, por sua vez, foram validadas manualmente contra "

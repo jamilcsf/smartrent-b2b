@@ -1,8 +1,8 @@
-# ADR-008 — Auditoria de segurança do SmartChat e dos uploads (correções)
+# ADR-008 — Auditoria de segurança do Chat Locanas e dos uploads (correções)
 
 **Status:** Aceita
 **Data:** 2026-10-06
-**Contexto do projeto:** SmartRent B2B — Projeto Aplicado IV, UniSENAI/ADS
+**Contexto do projeto:** Locanas — Projeto Aplicado IV, UniSENAI/ADS
 
 ---
 

@@ -1,5 +1,5 @@
 -- =====================================================================
--- SmartRent B2B — dados de demonstração
+-- Locanas — dados de demonstração
 --
 -- Popula o banco com um anfitrião, onze imóveis em Canasvieiras (nove no ar e
 -- dois em pré-publicação, para testar a sugestão de preço) e reservas que
@@ -15,7 +15,7 @@
 -- aplicação tiver subido e criado o esquema, SEMPRE indicando o banco de
 -- demonstração com -d (o script APAGA usuários, imóveis e reservas):
 --
---   docker exec -i smartrent-pg psql -U postgres -d smartrent_demo < scripts/dados-demonstracao.sql
+--   docker exec -i locanas-pg psql -U postgres -d locanas_demo < scripts/dados-demonstracao.sql
 --
 -- É idempotente: apaga o que existir antes de inserir, então pode ser
 -- executado quantas vezes for preciso, inclusive para reiniciar a demo.
@@ -61,14 +61,14 @@ select setval(pg_get_serial_sequence('reservas', 'id'), 1, false);
 select setval(pg_get_serial_sequence('sugestoes_preco', 'id'), 1, false);
 
 -- Senha de todos: "senhaSegura123" (hash BCrypt).
--- ana@smartrent.dev e gestora (ANFITRIAO); cliente@smartrent.dev e usuario comum (CLIENTE);
--- admin@smartrent.dev e o administrador (ADMIN), que acessa /admin.html (painel e mapas de calor).
+-- ana@locanas.dev e gestora (ANFITRIAO); cliente@locanas.dev e usuario comum (CLIENTE);
+-- admin@locanas.dev e o administrador (ADMIN), que acessa /admin.html (painel e mapas de calor).
 insert into usuarios (ativo, data_criacao, email_verificado_em, email, nome, papel, senha_hash) values
-  (true, now(), now(), 'ana@smartrent.dev', 'Ana Beatriz Rocha', 'ANFITRIAO',
+  (true, now(), now(), 'ana@locanas.dev', 'Ana Beatriz Rocha', 'ANFITRIAO',
    '$2a$10$IGtVQ5X8CUmd3/v6eljUGeCeD6R751CNhvx7QKtwJ6G1HkD3ICA5S'),
-  (true, now(), now(), 'cliente@smartrent.dev', 'Cliente de Teste', 'CLIENTE',
+  (true, now(), now(), 'cliente@locanas.dev', 'Cliente de Teste', 'CLIENTE',
    '$2a$10$IGtVQ5X8CUmd3/v6eljUGeCeD6R751CNhvx7QKtwJ6G1HkD3ICA5S'),
-  (true, now(), now(), 'admin@smartrent.dev', 'Administrador da Plataforma', 'ADMIN',
+  (true, now(), now(), 'admin@locanas.dev', 'Administrador da Plataforma', 'ADMIN',
    '$2a$10$IGtVQ5X8CUmd3/v6eljUGeCeD6R751CNhvx7QKtwJ6G1HkD3ICA5S');
 
 -- Imoveis 1 a 9 publicados; 10 e 11 em pre-publicacao, ainda sem preco.
@@ -152,9 +152,9 @@ values
    'BOOKING', now(), 0, 'Aguardando confirmacao de pagamento.', 'BRL', 7, 800, 0, 5600, 'tmp', 4, null, 3),
   (3, 'Fernanda Lima',  'fernanda@exemplo.com', date '2026-11-02', date '2026-11-05', 750.00, 'CANCELADA_SEM_REEMBOLSO',
    'OUTRA_OTA', now(), 0, 'Cancelada pelo hospede.', 'BRL', 3, 250, 0, 750, 'tmp', 2, null, 2),
-  -- Reserva do cliente de teste (cliente@smartrent.dev), com pagamento aprovado: ao rodar o job de
-  -- reconciliacao do SmartChat (ou ao abrir a conversa pela reserva) a conversa com a gestora aparece.
-  (3, 'Cliente de Teste', 'cliente@smartrent.dev', date '2027-02-10', date '2027-02-13', 1950.00, 'CONFIRMADA',
+  -- Reserva do cliente de teste (cliente@locanas.dev), com pagamento aprovado: ao rodar o job de
+  -- reconciliacao do Chat Locanas (ou ao abrir a conversa pela reserva) a conversa com a gestora aparece.
+  (3, 'Cliente de Teste', 'cliente@locanas.dev', date '2027-02-10', date '2027-02-13', 1950.00, 'CONFIRMADA',
    'DIRETA', now(), 0, null, 'BRL', 3, 650, 0, 1950, 'tmp', 2, 2, 2);
 
 -- ---------------------------------------------------------------------

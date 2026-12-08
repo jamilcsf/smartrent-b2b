@@ -2,7 +2,7 @@
 
 **Status:** Aceita
 **Data:** 2026-10-03
-**Contexto do projeto:** SmartRent B2B — Projeto Aplicado IV, UniSENAI/ADS
+**Contexto do projeto:** Locanas — Projeto Aplicado IV, UniSENAI/ADS
 
 ---
 

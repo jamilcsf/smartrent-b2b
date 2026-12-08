@@ -1,14 +1,14 @@
-# ADR-007 — Reforço de segurança do SmartChat e dos uploads
+# ADR-007 — Reforço de segurança do Chat Locanas e dos uploads
 
 **Status:** Aceita
 **Data:** 2026-10-05
-**Contexto do projeto:** SmartRent B2B — Projeto Aplicado IV, UniSENAI/ADS
+**Contexto do projeto:** Locanas — Projeto Aplicado IV, UniSENAI/ADS
 
 ---
 
 ## Contexto
 
-Depois da cifragem em repouso ([ADR-006](ADR-006-cifragem-em-repouso-do-smartchat.md)), o SmartChat e os uploads ainda
+Depois da cifragem em repouso ([ADR-006](ADR-006-cifragem-em-repouso-do-smartchat.md)), o Chat Locanas e os uploads ainda
 tinham lacunas de segurança: nada lembrava o usuário de não pagar nem passar contato fora da plataforma; as fotos de
 anúncio eram publicadas como chegavam do celular (com as coordenadas de GPS); mensagens que tentam levar o negócio para
 fora da plataforma ou que são disparadas em massa passavam sem qualquer sinal para a equipe; qualquer conta nova, com

@@ -1,5 +1,5 @@
 /**
- * SmartChat: lista de conversas à esquerda, conversa à direita (no celular, duas
+ * Chat Locanas: lista de conversas à esquerda, conversa à direita (no celular, duas
  * telas com botão de voltar). O front só renderiza: o filtro de conteúdo roda no
  * servidor, e o texto que chega aqui já vem com os trechos sensíveis trocados por
  * marcadores sobre texto de preenchimento. O borrão é desenhado sobre esse
@@ -11,7 +11,7 @@
 
   var ABRE = '', FECHA = '';
   var ROTULO_CAT = { T: 'Telefone ocultado', E: 'E-mail ocultado', L: 'Link externo ocultado', C: 'Contato externo ocultado', S: 'Conteúdo impróprio ocultado', O: 'Conteúdo ofensivo ocultado' };
-  var AVISO_FILTRO = 'Alguns trechos foram ocultados por conterem telefone, link externo ou conteúdo impróprio. Use o SmartChat para tratar tudo sobre a reserva.';
+  var AVISO_FILTRO = 'Alguns trechos foram ocultados por conterem telefone, link externo ou conteúdo impróprio. Use o Chat Locanas para tratar tudo sobre a reserva.';
   var AVISO_FRAUDE = 'Esta mensagem menciona pagamento ou contato fora da plataforma. Pagamentos feitos por fora não têm proteção.';
   var STATUS_RESERVA = { PENDENTE: 'Pendente', CONFIRMADA: 'Confirmada', CONCLUIDA: 'Concluída', CANCELADA_COM_REEMBOLSO: 'Cancelada', CANCELADA_SEM_REEMBOLSO: 'Cancelada', CANCELADA_PELO_GESTOR: 'Cancelada' };
   var MOTIVOS = [
@@ -331,7 +331,7 @@
           '<div><dt class="text-slate-500">Imóvel</dt><dd class="font-semibold">' + esc(p.imovel.codigo) + ' · ' + esc(p.imovel.titulo) + '</dd></div>' +
           (p.reserva ? '<div><dt class="text-slate-500">Reserva</dt><dd class="font-semibold">' + esc(chipReserva(p.reserva)) + ' · ' + p.reserva.numeroHospedes + ' hóspede(s)</dd></div>' : '') +
         '</dl>' +
-        '<p class="text-[10px] text-slate-400">Por segurança, e-mail, telefone e outros contatos não são exibidos. Use o SmartChat para tratar tudo sobre a reserva.</p>' +
+        '<p class="text-[10px] text-slate-400">Por segurança, e-mail, telefone e outros contatos não são exibidos. Use o Chat Locanas para tratar tudo sobre a reserva.</p>' +
         '<div class="space-y-2 pt-2 border-t border-slate-100">' +
           '<button type="button" data-perfil="denunciar" class="w-full border border-rose-300 text-rose-700 hover:bg-rose-50 font-bold py-2 rounded-xl text-xs">Denunciar</button>' +
           '<button type="button" data-perfil="bloquear" class="w-full border border-slate-300 text-slate-700 hover:bg-slate-50 font-bold py-2 rounded-xl text-xs">Bloquear</button></div>';

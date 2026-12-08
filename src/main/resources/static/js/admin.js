@@ -28,7 +28,7 @@
   var NOME_PAGINA = {
     '/imoveis.html': 'Catálogo de imóveis', '/imoveis/{id}': 'Detalhe do anúncio', '/login.html': 'Login',
     '/cadastro.html': 'Cadastro', '/dashboard.html': 'Painel do gestor', '/estatisticas.html': 'Dashboard (estatísticas)',
-    '/reserva.html': 'Minhas reservas', '/reservas.html': 'Reservas (gestão)', '/smartchat.html': 'SmartChat',
+    '/reserva.html': 'Minhas reservas', '/reservas.html': 'Reservas (gestão)', '/smartchat.html': 'Chat Locanas',
     '/perfil.html': 'Meu perfil', '/verificar-email.html': 'Verificar e-mail',
     '/mercado.html': 'Mercado em Canasvieiras', '/metodologia.html': 'Fontes e metodologia',
     '/confirmar-email.html': 'Confirmar e-mail', '/cancelar-exclusao.html': 'Cancelar exclusão de dados'

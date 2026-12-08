@@ -9,7 +9,7 @@ styles = get_styles()
 reset_counters()
 story = []
 
-story += capa(styles, "SmartRent B2B — Matriz de Rastreabilidade",
+story += capa(styles, "Locanas — Matriz de Rastreabilidade",
               "Requisito funcional, caso de uso, componente de código e caso de teste")
 
 story.append(Paragraph("1 OBJETIVO", styles["H1"]))
@@ -51,7 +51,7 @@ rows = [
     ("RF26", "Campos comerciais e snapshot dos termos", "4.1", "Imovel, Reserva, ReservaService, AnuncioDados", "CT200–CT205"),
     ("RF27", "Reserva do cliente e pagamento", "4.1", "ReservaClienteService, GatewayPagamento, Pagamento", "CT310–CT315, CT1283"),
     ("RF28", "Cancelamento e reembolso", "4.1", "CancelamentoService, RefundPolicyService, ReembolsoService", "CT300–CT308, CT320–CT324"),
-    ("RF29", "SmartChat: canal único e criação na confirmação", "4.3", "SmartChatService, ChatEventos, ChatReservaListener, ChatReconciliador", "CT500–CT515, CT525–CT529"),
+    ("RF29", "Chat Locanas: canal único e criação na confirmação", "4.3", "SmartChatService, ChatEventos, ChatReservaListener, ChatReconciliador", "CT500–CT515, CT525–CT529"),
     ("RF30", "Filtro de conteúdo, denúncia e bloqueio (protótipo)", "4.3", "MessageFilterService, ContentModerationService, SmartChatService", "CT400–CT436, CT520–CT524, CT530–CT533"),
     ("RF31", "Vídeos: 1:30, envio retomável e processamento", "4.3", "VideoUploadService, VideoWorker, VideoProcessingService", "CT600–CT650, CT700–CT707"),
     ("RF32", "Fuso horário de Brasília", "4.3", "ClockConfig, PlataformaTempo, Agora, ConfigController", "CT820–CT823"),
@@ -62,7 +62,7 @@ rows = [
     ("RF37", "Alteração de e-mail com verificação", "4.3", "TrocaEmailService, TokenSeguro, EmailSender", "CT471–CT479"),
     ("RF38", "Solicitação de exclusão de dados", "4.3", "ExclusaoDadosService, SinaisDeRisco, DataDeletionReviewService", "CT480–CT488, CT1284"),
     ("RF39", "Restrições temporárias e trava de aprovação", "4.3", "AccountRestrictionService", "CT489–CT499, CT900–CT901"),
-    ("RF40", "Aviso fixo de segurança no SmartChat", "4.3", "smartchat.html", "CT560–CT599"),
+    ("RF40", "Aviso fixo de segurança no Chat Locanas", "4.3", "smartchat.html", "CT560–CT599"),
     ("RF41", "Fotos de anúncio sem EXIF/GPS", "4.3", "ImagemSegura, MidiaProcessador, MidiaService, SaneamentoFotosAnuncio", "CT560–CT599"),
     ("RF42", "Alerta de suspeita de fraude (sem bloquear)", "4.3", "MessageFilterService, SmartChatService, AnaliseComportamentoChat", "CT560–CT599"),
     ("RF43", "Alertas internos e limite restrito", "4.3", "AnaliseComportamentoChat, HmacTexto, AlertaInterno, SinaisDeRisco", "CT560–CT599"),
@@ -80,7 +80,7 @@ rows = [
     ("RF55", "Aceite de cookies antes das métricas", "4.3", "consentimento.js, consentimento.css, telemetria.js", "CT1280–CT1282"),
     ("RNF14", "Telemetria anônima, com retenção e coleta desligável", "4.3", "TelemetriaService, EventoUso, telemetria.js", "CT1103–CT1109, CT1122"),
     ("RNF15", "Ações administrativas com justificativa, trilha e texto escapado; iframe só da própria origem", "4.3", "ModeracaoService, SecurityConfig, moderacao.js, admin.js", "CT1083, CT1123, CT1127, CT1138"),
-    ("RNF12", "Cifra em repouso do SmartChat (AES-256-GCM)", "4.3", "CifraCampo, TextoCifradoConverter, CifraCampoConfig, MigracaoCifraChat", "CT540–CT556"),
+    ("RNF12", "Cifra em repouso do Chat Locanas (AES-256-GCM)", "4.3", "CifraCampo, TextoCifradoConverter, CifraCampoConfig, MigracaoCifraChat", "CT540–CT556"),
     ("RNF13", "Segurança de acesso e de entrada (segredos obrigatórios, limites de login, filtro de contatos, UUID, 404 uniforme)", "4.3", "JwtConfig, CaptchaService, LimitesDeAutenticacao, MessageFilterService, Sanitizador, AcessoOcultoException, LimiteDeCorpoFilter, SecurityConfig", "CT1000–CT1102"),
 ]
 tdata = [[Paragraph("RF", styles["CellHeader"]), Paragraph("Descrição", styles["CellHeader"]),

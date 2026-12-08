@@ -1,6 +1,8 @@
 # Projeto_Aplicado_IV
 
-# 🏖️ Sistema B2B de Gestão Inteligente para Aluguel por Temporada
+# 🏖️ Locanas — Sistema B2B de Gestão Inteligente para Aluguel por Temporada
+
+O nome junta **Lo**cação e **Canas**vieiras, o bairro de Florianópolis onde a operação começa.
 
 Plataforma web B2B para anfitriões independentes, pousadas de pequeno porte e gestores de imóveis (*property managers*) da Grande Florianópolis, com sugestão de preços diários via Inteligência Artificial baseada em sazonalidade e localização.
 
@@ -68,7 +70,7 @@ src/main/java/com/temporada/gestao
    export IA_API_KEY=<sua-chave-groq-ou-openai>
    export IA_API_URL=https://api.groq.com/openai/v1/chat/completions
    export IA_API_MODEL=llama-3.3-70b-versatile
-   export SMARTCHAT_CRYPTO_KEY=<base64-de-32-bytes>   # ver "Cifragem em repouso do SmartChat"
+   export SMARTCHAT_CRYPTO_KEY=<base64-de-32-bytes>   # ver "Cifragem em repouso do Chat Locanas"
    export SMARTCHAT_HMAC_KEY=<base64-de-pelo-menos-32-bytes>   # openssl rand -base64 32
    export JWT_SECRET=<pelo-menos-32-bytes>                     # openssl rand -base64 32
    export RECAPTCHA_SITE_KEY=<chave-do-site> RECAPTCHA_SECRET=<chave-secreta>
@@ -133,7 +135,7 @@ PRE_PUBLICACAO_SEM_PRECO ─preço─▶ PRE_PUBLICACAO_AGUARDANDO ─24h─▶ 
 | `GET` | `/api/termos/atual` · `/api/midias/{chave}` | Termo de uso · arquivo da mídia (chave aleatória) |
 
 O catálogo público (`/api/imoveis`) só devolve anúncios **visíveis**: `PUBLICADO`, ou `REPUBLICACAO_AGENDADA` cujo
-horário já chegou (assim um atraso do job não prolonga a suspensão). O contato com o gestor é só pelo SmartChat (o WhatsApp foi removido).
+horário já chegou (assim um atraso do job não prolonga a suspensão). O contato com o gestor é só pelo Chat Locanas (o WhatsApp foi removido).
 Reservas gravam um **snapshot imutável** de preço e dados do imóvel; mudar o preço depois não as afeta.
 
 Variáveis de ambiente (valores padrão entre parênteses):
@@ -156,7 +158,7 @@ O antigo "Portal da transparência" agora é o **Dashboard** (`/estatisticas.htm
 a rota antiga redireciona). O **Painel do Gestor** (`/dashboard.html`) concentra "Criar anúncio", pré-publicação,
 sugestão de preço por IA, anúncios e a aba **Reservas e calendário**: três meses lado a lado do imóvel escolhido (cinza =
 confirmada, hachurado = pendente, vermelho com listras e cadeado = bloqueado, dia de troca dividido na diagonal),
-popover acessível com hóspede, e-mail, datas e "Abrir conversa no SmartChat", e bloqueio de datas (clique inicial e final).
+popover acessível com hóspede, e-mail, datas e "Abrir conversa no Chat Locanas", e bloqueio de datas (clique inicial e final).
 
 | Método | Endpoint | Descrição |
 |---|---|---|
@@ -176,10 +178,10 @@ integral quando o gestor cancela, sem cobrança para reserva pendente; estorno i
 política ficam gravados na reserva. Os textos da política são **provisórios e pendentes de revisão jurídica**
 (`src/main/resources/textos-pendentes-juridico.properties`); `CANCEL_REGRET_DAYS` (arrependimento) fica `0` e sem efeito.
 
-## 💬 SmartChat
+## 💬 Chat Locanas
 
 Canal único entre cliente e gestor (`/smartchat.html`). O cliente abre pela página do anúncio (só publicado), pela
-reserva ou automaticamente quando a reserva é confirmada; a aba "SmartChat" aparece para ele depois da primeira
+reserva ou automaticamente quando a reserva é confirmada; a aba "Chat Locanas" aparece para ele depois da primeira
 interação (flag no backend) e sempre para o gestor. Telefones, e-mails, links externos e conteúdo impróprio são
 **borrados no servidor** (o original nunca chega ao navegador); links de `SMARTCHAT_DOMINIOS_PERMITIDOS` passam.
 Denúncia e bloqueio de usuário são **protótipo**: persistem, sem efeito (`SMARTCHAT_BLOCK_ENFORCEMENT=false`).
@@ -231,10 +233,10 @@ sem fuso, prazos (24h, 2h, lembretes) como tempo decorrido.
 | `MIDIA_MAX_PIXELS_IMAGEM` (30000000) | Teto de pixels da foto (a imagem é decodificada por inteiro) |
 | `VIDEO_FFMPEG_PATH` · `VIDEO_DURACAO_MAX_SEGUNDOS` (90) · `VIDEO_TAMANHO_MAX_MB` (500) · `VIDEO_APAGAR_ORIGINAL` (true) | Processamento e limites de vídeo. **Sem FFmpeg, fora de `dev`/`test`, os vídeos são recusados** (o modo básico não remove metadados nem GPS) |
 
-Contas de demonstração (`scripts/dados-demonstracao.sql`, senha `senhaSegura123`): `ana@smartrent.dev` (gestora) e
-`cliente@smartrent.dev` (cliente) e `admin@smartrent.dev` (administrador). Decisões, suposições e pendências jurídicas: [ADR-004](docs/adr/ADR-004-calendario-smartchat-cancelamento-video-e-fuso.md).
+Contas de demonstração (`scripts/dados-demonstracao.sql`, senha `senhaSegura123`): `ana@locanas.dev` (gestora) e
+`cliente@locanas.dev` (cliente) e `admin@locanas.dev` (administrador). Decisões, suposições e pendências jurídicas: [ADR-004](docs/adr/ADR-004-calendario-smartchat-cancelamento-video-e-fuso.md).
 
-### 🔐 Cifragem em repouso do SmartChat
+### 🔐 Cifragem em repouso do Chat Locanas
 
 O texto das mensagens (`texto_filtrado`, `texto_original`), a descrição das denúncias e a prévia das notificações são gravados **cifrados** com
 AES-256-GCM pela aplicação (formato `v2:` + Base64, com a coluna autenticada; `v1:` dos dados antigos continua legível). Isto protege contra vazamento do banco, de backups e contra acesso
@@ -268,7 +270,7 @@ Avatar + nome no cabeçalho de todas as páginas levam a `/perfil.html` (login o
 |---|---|---|
 | `GET` · `PATCH` | `/api/perfil` | Lê o perfil (com pedido de exclusão e restrições ativas) · altera o nome de exibição |
 | `POST` · `DELETE` | `/api/perfil/foto` | Envia a foto (PNG/JPG, reprocessada no servidor) · remove (volta às iniciais) |
-| `GET` | `/api/perfil/foto/{arquivo}` | Foto pública (nome aleatório); é o que aparece a outros usuários no SmartChat |
+| `GET` | `/api/perfil/foto/{arquivo}` | Foto pública (nome aleatório); é o que aparece a outros usuários no Chat Locanas |
 | `POST` | `/api/perfil/senha` | Troca a senha (exige a atual); derruba as outras sessões e devolve token novo |
 | `POST` | `/api/perfil/email` | Pede a troca do e-mail (exige a senha atual; resposta sempre neutra) |
 | `POST` | `/api/perfil/email/confirmar` | Confirma o link recebido no novo e-mail (público; token de uso único) |
@@ -278,7 +280,7 @@ Avatar + nome no cabeçalho de todas as páginas levam a `/perfil.html` (login o
 **Nada é excluído automaticamente.** O pedido entra em análise da equipe (sem tela ainda: `DataDeletionReviewService`, sem endpoint)
 e, enquanto está em andamento, a conta sofre restrições temporárias parciais: o cliente não cria reservas novas, os anúncios do gestor
 não aceitam novas reservas, e o gestor não publica, não republica nem confirma alteração; ninguém altera o e-mail. Login, leitura,
-troca de senha, SmartChat, reservas confirmadas, cancelamentos e reembolsos, descarte de edição e bloqueio de datas **não** são restritos.
+troca de senha, Chat Locanas, reservas confirmadas, cancelamentos e reembolsos, descarte de edição e bloqueio de datas **não** são restritos.
 
 | Variável | Efeito |
 |---|---|
@@ -286,12 +288,12 @@ troca de senha, SmartChat, reservas confirmadas, cancelamentos e reembolsos, des
 | `PERFIL_SENHA_MINIMA` (10) · `PERFIL_SENHAS_COMUNS_ARQUIVO` | Política da nova senha e lista local de senhas comuns |
 | `PERFIL_SENHA_TENTATIVAS` (5) · `PERFIL_SENHA_JANELA_MINUTOS` (15) · `PERFIL_EMAIL_PEDIDOS_POR_HORA` (3) · `PERFIL_FOTO_UPLOADS_POR_HORA` (10) | Limites de tentativas |
 | `PERFIL_EMAIL_TOKEN_MINUTOS` (60) · `APP_BASE_URL` | Validade e endereço dos links enviados por e-mail |
-| `BREVO_API_KEY` · `EMAIL_REMETENTE` · `EMAIL_REMETENTE_NOME` (SmartRent) | E-mail de verdade pela API HTTPS da Brevo (o Render gratuito bloqueia SMTP). Sem a chave, os e-mails ficam só em log. `EMAIL_REMETENTE` deve ser um endereço verificado na conta |
+| `BREVO_API_KEY` · `EMAIL_REMETENTE` · `EMAIL_REMETENTE_NOME` (Locanas) | E-mail de verdade pela API HTTPS da Brevo (o Render gratuito bloqueia SMTP). Sem a chave, os e-mails ficam só em log. `EMAIL_REMETENTE` deve ser um endereço verificado na conta |
 | `R2_BUCKET` · `R2_ENDPOINT` · `R2_REGION` (`auto`) · `R2_ACCESS_KEY_ID` · `R2_SECRET_ACCESS_KEY` · `R2_URL_PUBLICA` | Fotos (anúncio, miniaturas, perfil) por API S3: Cloudflare R2 ou Supabase Storage. Só ligam com bucket e endpoint (`https://<conta>.r2.cloudflarestorage.com` ou `https://<ref>.supabase.co/storage/v1/s3`); no Supabase, `R2_REGION` é a região do projeto (ex.: `us-east-1`). `R2_URL_PUBLICA` (domínio público do bucket) faz o site redirecionar em vez de servir os bytes. Vídeos continuam no disco |
 | `EMAIL_LOG_CORPO` (true) | Enquanto o e-mail é só log: `false` em produção, para links e tokens não irem ao log |
 | `DATA_DELETION_MIN_REVIEW_HOURS` (48) · `DATA_DELETION_RISK_DAYS` (30) · `DATA_DELETION_NOTIFY_EMAIL` · `DATA_DELETION_RESTRICTIONS_ENABLED` (true) · `DATA_DELETION_REQUESTS_PER_DAY` (3) | Pedido de exclusão: análise mínima, sinais de risco, aviso à equipe e restrições |
 
-Como testar à mão: entre como `cliente@smartrent.dev`, clique no nome no cabeçalho e experimente nome, foto, senha (a de demonstração, `senhaSegura123`,
+Como testar à mão: entre como `cliente@locanas.dev`, clique no nome no cabeçalho e experimente nome, foto, senha (a de demonstração, `senhaSegura123`,
 está na lista de senhas comuns: ela vale como senha **atual**, mas não como nova), e-mail (o link aparece no log do servidor, `[e-mail simulado]`) e
 "Solicitar exclusão de dados" (o link "Não fui eu" também sai no log). Textos de e-mail, modal e avisos são **provisórios** e ficam em
 `src/main/resources/textos-pendentes-juridico.properties`, pendentes de revisão do setor responsável.
@@ -314,9 +316,9 @@ nem cookies; respeita Do Not Track/GPC) e **só acontece depois do "Aceitar" na 
 | `GET` | `/api/admin/uso/exportar?formato=csv\|ndjson&dias=` | Eventos brutos em fluxo, para BI/Spark/DuckDB (big data) |
 
 - **Virar admin:** o cadastro público nunca cria ADMIN. Promova por SQL: `update usuarios set papel = 'ADMIN' where email = 'voce@exemplo.com';`.
-  A demonstração tem `admin@smartrent.dev` (senha `senhaSegura123`, em `scripts/dados-demonstracao.sql`).
+  A demonstração tem `admin@locanas.dev` (senha `senhaSegura123`, em `scripts/dados-demonstracao.sql`).
 - **Dados de demonstração do mapa de calor** (sintéticos, só cliques de desktop): `scripts/dados-telemetria-demo.sql`
-  (`docker exec -i smartrent-pg psql -U postgres -d smartrent_demo < scripts/dados-telemetria-demo.sql`).
+  (`docker exec -i locanas-pg psql -U postgres -d locanas_demo < scripts/dados-telemetria-demo.sql`).
 - `TELEMETRIA_HABILITADA` (true) · `TELEMETRIA_RETENCAO_DIAS` (180) · `TELEMETRIA_LOTES_POR_MINUTO` (60): liga/desliga a coleta, prazo de retenção
   (job diário apaga o que passar) e o limite de lotes por minuto por IP. Atrás de proxy, use `FORWARD_HEADERS_STRATEGY=framework` para o limite enxergar o IP real.
 - Para o iframe do mapa, a CSP agora é `frame-ancestors 'self'` e `X-Frame-Options: SAMEORIGIN` (antes `'none'`/`DENY`): só o próprio site pode emoldurar o site.
@@ -385,7 +387,7 @@ Projeto acadêmico: o que está abaixo é simulado, provisório ou ainda não ex
 | Envio | Contrato | Entrega |
 |---|---|---|
 | Verificação de e-mail, senha, troca de e-mail, exclusão de dados e moderação | `EmailSender` | Real pela Brevo quando `BREVO_API_KEY` está configurada; sem a chave, só log |
-| Notificações do SmartChat, cancelamento e lembrete de edição esquecida | `NotificadorEmail` | **Sempre só log** (`EMAIL_LOG`), mesmo com a Brevo configurada |
+| Notificações do Chat Locanas, cancelamento e lembrete de edição esquecida | `NotificadorEmail` | **Sempre só log** (`EMAIL_LOG`), mesmo com a Brevo configurada |
 
 ## 🗺️ Roadmap (V2)
 
@@ -419,7 +421,7 @@ tudo e descartar o banco, use `parar.bat`.
 Pré-requisitos: **JDK 17 ou superior** e **Docker Desktop** em execução. Maven
 não é necessário — o projeto traz o Maven Wrapper.
 
-Login de demonstração: `ana@smartrent.dev` / `senhaSegura123`.
+Login de demonstração: `ana@locanas.dev` / `senhaSegura123`.
 
 ### Passo a passo manual
 
@@ -433,7 +435,7 @@ Login de demonstração: `ana@smartrent.dev` / `senhaSegura123`.
 ### 1. Suba um PostgreSQL
 
 ```bash
-docker run --rm -d --name smartrent-pg -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres:16
+docker run --rm -d --name locanas-pg -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres:16
 ```
 
 ### 2. Informe as credenciais por variável de ambiente

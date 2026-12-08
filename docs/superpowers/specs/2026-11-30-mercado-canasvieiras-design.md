@@ -13,7 +13,7 @@ Decisões tomadas na implementação da fase 2, aprovadas pelo usuário em 01/12
   abertas, e a diária é média enquanto o faturamento típico é mediana.
 - O preço da diária do imóvel **não** é enviado à IA do assistente; o bairro também não, só se está em
   Canasvieiras.
-- E-mail não verificado também impede perguntar ao assistente, como no envio do SmartChat.
+- E-mail não verificado também impede perguntar ao assistente, como no envio do Chat Locanas.
 - O histórico é gravado já com e-mails e telefones mascarados.
 - A altura do chat em telas pequenas passou a descontar o cabeçalho de duas linhas (o campo ficava cortado).
 
@@ -26,7 +26,7 @@ Marcação usada: **[U]** decisão do usuário; **[C]** escolha de quem escreveu
 
 ## 1. Intenção
 
-Usar o relatório "Panorama — Canasvieiras" (Seazone) para popular o SmartRent B2B e fazer a
+Usar o relatório "Panorama — Canasvieiras" (Seazone) para popular o Locanas e fazer a
 sugestão de preço levar em conta sazonalidade e tamanho do imóvel, com fontes citadas.
 
 Hoje:
@@ -115,7 +115,7 @@ Faturamento típico é mediana e não equivale a diária × ocupação × dias; 
 As variações de 2026 são de jan–set e aplicadas a todos os meses (hipótese declarada).
 
 Estratégia escolhida pelo gestor **[U]**, percentuais **[C]**: ocupar mais −10%; mercado 0%;
-premium +15%. São regra do SmartRent, não dado da Seazone.
+premium +15%. São regra do Locanas, não dado da Seazone.
 
 Papel da IA: a partir da referência já com a estratégia, ajusta em no máximo ±15% **[C]** por
 banheiros, vagas, área, capacidade e comodidades, e justifica. Valor fora da faixa é limitado e
@@ -159,7 +159,7 @@ O usuário não pediu citação junto de cada sugestão.
 
 Rotina diária; no máximo um aviso por gestor, tipo, imóvel e mês de referência **[C]**.
 
-## 8. Assistente de mercado no SmartChat **[U]**
+## 8. Assistente de mercado no Chat Locanas **[U]**
 
 - Item fixado no topo da lista, só para gestor; motor e tabelas próprios, sem alterar as tabelas
   de conversa.
@@ -194,7 +194,7 @@ Testes mínimos: fórmulas com valores exatos; soma dos meses de 2025 = R$ 52.23
 ordenados; IA fora da faixa, indisponível e sem chave; acesso negado a cliente; assistente sem
 dado pessoal no que é enviado; alerta sem repetição.
 
-Padrões do projeto: pacote `br.com.unisenai.smartrent`, records como DTO, injeção por construtor,
+Padrões do projeto: pacote `br.com.unisenai.locanas`, records como DTO, injeção por construtor,
 `RestClient`, front em JavaScript puro, Flyway. Respeitar os testes de inventário de rotas.
 
 ## 11. Fica a cargo de quem implementa

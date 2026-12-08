@@ -1,4 +1,4 @@
-# Documentação do SmartRent B2B — código-fonte dos PDFs
+# Documentação do Locanas — código-fonte dos PDFs
 
 Esta pasta gera os 7 documentos PDF do projeto (Relatório Técnico, Cronograma,
 Matriz de Riscos, Plano de Testes, Matriz de Rastreabilidade, Business Model

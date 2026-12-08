@@ -2,13 +2,13 @@
 
 **Status:** Aceita
 **Data:** 2026-10-04
-**Contexto do projeto:** SmartRent B2B — Projeto Aplicado IV, UniSENAI/ADS
+**Contexto do projeto:** Locanas — Projeto Aplicado IV, UniSENAI/ADS
 
 ---
 
 ## Contexto
 
-Depois do fluxo de anúncios ([ADR-003](ADR-003-ciclo-de-vida-do-anuncio.md)) e do calendário, SmartChat e
+Depois do fluxo de anúncios ([ADR-003](ADR-003-ciclo-de-vida-do-anuncio.md)) e do calendário, Chat Locanas e
 cancelamento ([ADR-004](ADR-004-calendario-smartchat-cancelamento-video-e-fuso.md)), o usuário ainda não tinha
 uma área para cuidar da própria conta. Esta ADR registra a página **Meu perfil** (nome, foto, senha, e-mail) e o
 pedido de **exclusão de dados** com análise manual e restrições temporárias antifraude. O que já existia e foi
@@ -34,7 +34,7 @@ reaproveitado: JWT stateless + BCrypt, `LimitadorDeTaxa`, `MessageFilterService`
    amplia); **recodificação sempre em JPEG sem metadados** (EXIF/GPS não sobrevivem) e sobre fundo branco. O
    original não é guardado. Arquivo com nome aleatório de 128 bits em `avatares/`, **uma por usuário** (a anterior é
    apagada **após o commit**; se a transação falhar, descarta-se a nova). Acesso **público** por nome imprevisível
-   (o avatar aparece a outros usuários no SmartChat), `Cache-Control` imutável de 1 ano e URL com `?v=` para furar
+   (o avatar aparece a outros usuários no Chat Locanas), `Cache-Control` imutável de 1 ano e URL com `?v=` para furar
    cache. Hoje em disco local, atrás de `MidiaStorage` (trocar por Supabase/S3 = outra implementação).
 5. **Senha.** Reautenticação com a senha atual (ou, em conta criada pelo Google, que não tem senha conhecida, uma
    credencial do Google verificada no servidor com o mesmo e-mail — nova coluna `senha_definida`). Política da nova
@@ -86,7 +86,7 @@ reaproveitado: JWT stateless + BCrypt, `LimitadorDeTaxa`, `MessageFilterService`
      confirma alteração e não altera o e-mail. O anúncio continua listado (leitura nunca é restringida).
    - *Nunca restritos*: login, leitura, troca de senha, cancelar a própria solicitação, reservas confirmadas,
      cancelamentos e reembolsos (inclusive o do gestor com reembolso integral), descartar edição, editar rascunho,
-     bloqueio de datas e SmartChat. Confirmar um link de troca de e-mail pedido **antes** do pedido de exclusão também é
+     bloqueio de datas e Chat Locanas. Confirmar um link de troca de e-mail pedido **antes** do pedido de exclusão também é
      recusado (o token segue válido até o pedido acabar, ser cancelado ou o link vencer).
    - Início e fim das restrições são auditados; o aviso fixo ("Há uma solicitação de exclusão em análise. Algumas ações
      estão temporariamente indisponíveis.") aparece no perfil e nos painéis e é genérico para não afirmar restrições

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Gera (ou regenera) todos os documentos PDF do SmartRent B2B.
+Gera (ou regenera) todos os documentos PDF do Locanas.
 
 Uso:
     python3 gerar_todos.py              # gera todos os diagramas + todos os PDFs

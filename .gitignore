@@ -58,7 +58,7 @@ Thumbs.db
 __pycache__/
 *.pyc
 
-# Midias enviadas em desenvolvimento (smartrent.midia.diretorio)
+# Midias enviadas em desenvolvimento (locanas.midia.diretorio)
 dados/
 
 # Preferencias pessoais do assistente de IA (as diretrizes do projeto ficam no CLAUDE.md, versionado)

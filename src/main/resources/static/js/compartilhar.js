@@ -4,7 +4,7 @@
  * "Compartilhar" abre uma caixa flutuante com os destinos de envio. São apenas
  * links que o próprio visitante abre para mandar o endereço do anúncio a quem
  * quiser; nada é enviado pela plataforma e o contato com o anfitrião continua
- * sendo só pelo SmartChat.
+ * sendo só pelo Chat Locanas.
  */
 (function (global) {
   'use strict';
@@ -52,7 +52,7 @@
   /** HTML dos botões e da caixa (fechada). Depois de inserir no DOM, chame {@link ativar}. */
   function montar(imovel) {
     var url = linkDoAnuncio(imovel);
-    var titulo = String(imovel.titulo || 'Anúncio SmartRent');
+    var titulo = String(imovel.titulo || 'Anúncio Locanas');
     var escapar = global.ImovelDetalhe.escapar;
 
     var destinos = DESTINOS.map(function (d) {

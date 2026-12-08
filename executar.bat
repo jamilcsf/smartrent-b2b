@@ -1,10 +1,10 @@
 @echo off
 setlocal enabledelayedexpansion
-title SmartRent B2B - Executar
+title Locanas - Executar
 cd /d "%~dp0"
 
 echo =========================================================
-echo   SmartRent B2B
+echo   Locanas
 echo =========================================================
 echo.
 
@@ -28,12 +28,12 @@ if not defined JAVA_EXE (
 
 REM Le a versao maior do Java. Grava num arquivo antes de parsear: aninhar
 REM aspas dentro de for /f quebra quando o caminho do java tem espacos.
-"%JAVA_EXE%" -version > "%TEMP%\smartrent_java.txt" 2>&1
+"%JAVA_EXE%" -version > "%TEMP%\locanas_java.txt" 2>&1
 set "VER="
-for /f "tokens=3" %%v in ('findstr /i "version" "%TEMP%\smartrent_java.txt"') do (
+for /f "tokens=3" %%v in ('findstr /i "version" "%TEMP%\locanas_java.txt"') do (
     if not defined VER set "VER=%%~v"
 )
-del "%TEMP%\smartrent_java.txt" >nul 2>&1
+del "%TEMP%\locanas_java.txt" >nul 2>&1
 if not defined VER (
     echo   [ERRO] Nao foi possivel identificar a versao do Java.
     goto :falha
@@ -65,8 +65,10 @@ REM 2. Banco de dados
 REM ---------------------------------------------------------------
 REM A porta 55432 evita conflito com um PostgreSQL ja instalado na 5432.
 set "PGPORTA=55432"
-set "PGNOME=smartrent-pg"
+set "PGNOME=locanas-pg"
 set "SEMEAR=nao"
+REM Container criado antes da troca de marca: renomeia e preserva os dados.
+docker rename smartrent-pg %PGNOME% >nul 2>&1
 
 echo [2/5] Preparando o banco de dados...
 docker ps -q -f "name=%PGNOME%" | findstr . >nul
@@ -118,7 +120,7 @@ echo.
 REM Sobe a aplicacao numa janela propria, para este script seguir adiante.
 REM Caminho absoluto: em alguns ambientes o cmd nao procura no diretorio
 REM atual (NoDefaultCurrentDirectoryInExePath), e "mvnw.cmd" falharia.
-start "SmartRent B2B - Servidor" cmd /c ""%~dp0mvnw.cmd" spring-boot:run || pause"
+start "Locanas - Servidor" cmd /c ""%~dp0mvnw.cmd" spring-boot:run || pause"
 
 REM ---------------------------------------------------------------
 REM 4. Espera a aplicacao responder
@@ -131,7 +133,7 @@ curl -s -o nul -w "" http://localhost:8080/api/imoveis >nul 2>&1
 if not errorlevel 1 goto :apppronta
 if !TENTATIVA! GEQ 180 (
     echo   [ERRO] A aplicacao nao respondeu em 3 minutos.
-    echo          Veja a janela "SmartRent B2B - Servidor" para o motivo.
+    echo          Veja a janela "Locanas - Servidor" para o motivo.
     goto :falha
 )
 timeout /t 1 /nobreak >nul
@@ -161,7 +163,7 @@ echo =========================================================
 echo   Pronto. Abrindo http://localhost:8080
 echo.
 echo   Login de demonstracao:
-echo     ana@smartrent.dev  /  senhaSegura123
+echo     ana@locanas.dev  /  senhaSegura123
 echo.
 echo   Para encerrar tudo, rode: parar.bat
 echo =========================================================
