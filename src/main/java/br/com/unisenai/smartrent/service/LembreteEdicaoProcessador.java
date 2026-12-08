@@ -54,7 +54,7 @@ public class LembreteEdicaoProcessador {
                                      NotificadorEmail notificadorEmail,
                                      AnuncioProperties props,
                                      Clock clock,
-                                     @Value("${smartrent.app.url:http://localhost:8080}") String urlBase) {
+                                     @Value("${smartrent.perfil.base-url:http://localhost:8080}") String urlBase) {
         this.imovelRepository = imovelRepository;
         this.lembreteRepository = lembreteRepository;
         this.notificacaoService = notificacaoService;
