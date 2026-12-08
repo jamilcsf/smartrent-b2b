@@ -90,21 +90,21 @@ class MessageFilterServiceTest {
     @Test
     @DisplayName("CT412 - Links do dominio da plataforma (e subdominios) passam; os de fora, no mesmo texto, nao")
     void dominioDaPlataformaPassa() {
-        String ok = "veja https://smartrent-b2b.onrender.com/imoveis/1 e também www.smartrent-b2b.onrender.com e app.smartrent-b2b.onrender.com/x e http://localhost:8081/imoveis/2";
+        String ok = "veja https://locanas.onrender.com/imoveis/1 e também www.locanas.onrender.com e app.locanas.onrender.com/x e http://localhost:8081/imoveis/2";
         assertEquals(0, f(ok).ocorrencias(), f(ok).texto());
 
-        Resultado misto = f("veja smartrent-b2b.onrender.com/imoveis/1 mas não https://outro.com/y");
+        Resultado misto = f("veja locanas.onrender.com/imoveis/1 mas não https://outro.com/y");
         assertEquals(1, misto.ocorrencias());
-        assertTrue(misto.texto().contains("smartrent-b2b.onrender.com/imoveis/1"));
+        assertTrue(misto.texto().contains("locanas.onrender.com/imoveis/1"));
         assertSemOriginal(misto, "outro.com");
     }
 
     @Test
     @DisplayName("CT413 - Dominio parecido com o da plataforma, mas de outro dono, e borrado")
     void dominioParecidoNaoPassa() {
-        assertTrue(f("https://smartrent-b2b.onrender.com.golpe.com/x").alterado());
-        assertTrue(f("https://notsmartrent-b2b.onrender.com/x").alterado());
-        assertTrue(f("https://smartrent-b2b.onrender.com@golpe.com/x").alterado());
+        assertTrue(f("https://locanas.onrender.com.golpe.com/x").alterado());
+        assertTrue(f("https://notlocanas.onrender.com/x").alterado());
+        assertTrue(f("https://locanas.onrender.com@golpe.com/x").alterado());
     }
 
     @ParameterizedTest(name = "nao e link: {0}")
@@ -254,7 +254,7 @@ class MessageFilterServiceTest {
     void listaConfiguravel() throws java.io.IOException {
         java.nio.file.Path arq = java.nio.file.Files.createTempFile("termos", ".txt");
         java.nio.file.Files.writeString(arq, "SUSPEITA_FRAUDE|cripto direto\nOFENSA|bobalhao\n");
-        ChatProperties props = new ChatProperties(java.util.List.of("smartrent-b2b.onrender.com"), arq.toString(), false, 1000, 20, 10, 300, "", false);
+        ChatProperties props = new ChatProperties(java.util.List.of("locanas.onrender.com"), arq.toString(), false, 1000, 20, 10, 300, "", false);
         MessageFilterService custom = new MessageFilterService(props);
         assertTrue(custom.filtrar("aceito cripto direto").suspeitaFraude());
         assertFalse(custom.filtrar("pix direto").suspeitaFraude(), "o arquivo proprio substitui a lista");

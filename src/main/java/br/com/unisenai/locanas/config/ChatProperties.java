@@ -20,7 +20,7 @@ import java.util.List;
  */
 @ConfigurationProperties(prefix = "locanas.chat")
 public record ChatProperties(
-        @DefaultValue({"smartrent-b2b.onrender.com", "localhost"}) List<String> dominiosPermitidos,
+        @DefaultValue({"locanas.onrender.com", "localhost"}) List<String> dominiosPermitidos,
         @DefaultValue("") String termosArquivo,
         @DefaultValue("false") boolean bloqueioAtivo,
         @DefaultValue("1000") int maxCaracteres,
@@ -31,7 +31,7 @@ public record ChatProperties(
         @DefaultValue("true") boolean migrarCifraAoIniciar) {
 
     public static ChatProperties padrao() {
-        return new ChatProperties(List.of("smartrent-b2b.onrender.com", "localhost"), "", false, 1000, 20, 10, 300, "", false);
+        return new ChatProperties(List.of("locanas.onrender.com", "localhost"), "", false, 1000, 20, 10, 300, "", false);
     }
 
     /** A chave nao pode aparecer em log nem em dump de configuracao. */

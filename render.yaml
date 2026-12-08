@@ -3,7 +3,7 @@
 # (RNF03) e as "generateValue: true" sao geradas pelo Render uma unica vez (valor aleatorio de 256 bits em Base64).
 services:
   - type: web
-    name: smartrent-b2b
+    name: locanas
     runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free              # 512 MB / 0,1 CPU: apertado para Java e imagens grandes; prefira um plano pago em uso real
@@ -28,7 +28,7 @@ services:
         generateValue: true
 
       # --- Site e e-mail ---
-      - key: APP_BASE_URL        # endereco publico, ex.: https://smartrent-b2b.onrender.com
+      - key: APP_BASE_URL        # endereco publico, ex.: https://locanas.onrender.com
         sync: false
       - key: FORWARD_HEADERS_STRATEGY   # atras do proxy do Render: usa X-Forwarded-For para o IP
         value: framework
