@@ -5,12 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SmartRent B2B - Catálogo de Imóveis</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/mobile.css">
   <link rel="stylesheet" href="/css/estado-visual.css">
   <script src="/js/estado-visual.js"></script>
   <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/js/icones.js" defer></script>
   <style>
     /* Sliders sobrepostos: a trilha nativa some e só o polegar recebe evento,
        para que os dois controles convivam no mesmo espaço. */
@@ -98,14 +98,14 @@
 
     <div id="fundoFiltro" class="hidden fixed inset-0 bg-slate-900/40 z-40 lg:hidden"></div>
   </div>
-  <script src="js/auth.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/header-auth.js"></script>
-  <script src="js/navegacao.js"></script>
-  <script src="js/aviso-restricao.js"></script>
-  <script src="js/imovel-card.js"></script>
-  <script src="js/filtro-imoveis.js"></script>
-  <script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/header-auth.js" defer></script>
+  <script src="js/navegacao.js" defer></script>
+  <script src="js/aviso-restricao.js" defer></script>
+  <script src="js/imovel-card.js" defer></script>
+  <script src="js/filtro-imoveis.js" defer></script>
+  <script type="module">
     lucide.createIcons();
 
     // Catálogo público: sem token a chamada sai sem Authorization e mesmo
