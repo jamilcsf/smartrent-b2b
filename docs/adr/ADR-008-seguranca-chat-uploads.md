@@ -71,7 +71,7 @@ Mantém-se a chave primária numérica interna (migrar a PK é arriscado para o 
 - Bean Validation (`@NotBlank`, `@Size`) e `@Valid` nos pedidos do chat; teto de 1 MB para corpo JSON (`LimiteDeCorpoFilter`).
 - Erros: `IllegalArgumentException` de biblioteca devolve mensagem genérica; `server.error.*` fixado em `never`.
 - Cabeçalhos: CSP com `object-src`, `base-uri`, `frame-ancestors` e `form-action`, Referrer-Policy e Permissions-Policy. A CSP completa
-  (com `script-src` por nonce) exige tirar os scripts inline e o Tailwind por CDN: V2.
+  (com `script-src` por nonce) exige tirar os scripts inline (o Tailwind por CDN já saiu, ver STATUS_PROJETO): V2.
 
 ### 5. Credenciais e acesso
 

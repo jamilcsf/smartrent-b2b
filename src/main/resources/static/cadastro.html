@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SmartRent B2B - Criar conta</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/tailwind.css">
   <link rel="stylesheet" href="/css/mobile.css">
   <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/js/icones.js" defer></script>
   <script src="/js/acessibilidade.js"></script>
 </head>
 <body class="bg-blue-900 min-h-screen flex flex-col items-center justify-center gap-3 p-3 sm:p-6">
@@ -158,12 +158,11 @@
     Foto: Canasvieiras, Florianópolis/SC.
   </footer>
 
-  <script src="js/auth.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/auth-externo.js"></script>
-  <script>lucide.createIcons();</script>
-  <script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/auth-externo.js" defer></script>
+  <script type="module">
     // Volta para onde a pessoa estava. Só aceita caminho relativo do próprio
     // site: um redirectTo apontando para outro domínio seria um vetor de
     // phishing depois do login.

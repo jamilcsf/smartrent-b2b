@@ -129,7 +129,8 @@
   // ------------------------------------------------------------------ estilo
 
   var CSS = [
-    '.srb-fundo{position:fixed;inset:0;z-index:95;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:1rem;font-family:inherit;-webkit-tap-highlight-color:transparent}',
+    // z-index acima do botao de acessibilidade do site (99990): um modal cobre tudo; senao o botao fica por cima da caixa de anexar a captura.
+    '.srb-fundo{position:fixed;inset:0;z-index:100001;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:1rem;font-family:inherit;-webkit-tap-highlight-color:transparent}',
     '.srb-cartao{background:#fff;color:#334155;border-radius:1.25rem;box-shadow:0 25px 60px -12px rgba(15,23,42,.45);width:100%;max-width:30rem;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;animation:srb-entra .22s ease-out}',
     '.srb-topo{position:relative;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#2563eb 100%);color:#fff;padding:1rem 1.25rem 1rem 1.25rem;display:flex;align-items:center;gap:.9rem}',
     '.srb-topo svg{flex:none;width:4.6rem;height:4.6rem}',
@@ -161,7 +162,7 @@
     '.srb-miniatura{display:block;width:100%;max-height:11rem;object-fit:contain;object-position:top;border:1px solid #e2e8f0;border-radius:.75rem;margin-top:.5rem;background:#f1f5f9;transition:opacity .15s}',
     '.srb-miniatura.srb-fora{opacity:.35}',
     '.srb-nota{font-size:.75rem;line-height:1.4;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:.75rem;padding:.55rem .75rem;margin:0 0 .9rem}',
-    '.srb-capturando{position:fixed;z-index:94;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172a;color:#fff;border-radius:9999px;padding:.55rem 1rem;font-size:.8125rem;font-weight:700;box-shadow:0 10px 25px rgba(15,23,42,.35)}',
+    '.srb-capturando{position:fixed;z-index:100001;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172a;color:#fff;border-radius:9999px;padding:.55rem 1rem;font-size:.8125rem;font-weight:700;box-shadow:0 10px 25px rgba(15,23,42,.35)}',
     '.srb-gesto{display:flex;align-items:flex-start;gap:.5rem;margin-top:.8rem;font-size:.75rem;color:#475569;cursor:pointer}',
     '.srb-gesto input{margin-top:.15rem;accent-color:#2563eb;width:1rem;height:1rem}',
     '.srb-rodape{display:flex;justify-content:flex-end;gap:.5rem;padding:.8rem 1.25rem;border-top:1px solid #f1f5f9;padding-bottom:max(.8rem,env(safe-area-inset-bottom))}',
@@ -172,7 +173,8 @@
     '.srb-btn:disabled{opacity:.45;cursor:not-allowed}',
     '.srb-falha{margin:0 0 .8rem;padding:.6rem .75rem;border-radius:.75rem;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:.8125rem;font-weight:600}',
     '.srb-ok{padding:1.6rem 1.25rem 1.2rem;text-align:center}',
-    '.srb-ok svg{width:6rem;height:6rem}',
+    // O Tailwind faz todo svg virar bloco; sem margin auto a ilustracao fica na esquerda enquanto o texto fica centralizado.
+    '.srb-ok svg{display:block;margin:0 auto;width:6rem;height:6rem}',
     '.srb-ok h3{margin:.4rem 0 .2rem;font-size:1.125rem;color:#0f172a;font-weight:800}',
     '.srb-ok p{margin:.2rem 0;font-size:.875rem;color:#475569;line-height:1.45}',
     '.srb-ok .srb-codigo{display:inline-block;margin-top:.5rem;padding:.2rem .6rem;border-radius:9999px;background:#eff6ff;color:#1d4ed8;font-weight:800;font-size:.8125rem}',
@@ -189,7 +191,10 @@
     '@keyframes srb-entra{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}',
     '@keyframes srb-treme{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}',
     '.srb-treme{transform-origin:50% 60%;animation:srb-treme 1.1s ease-in-out infinite}',
-    '@media (max-width:639px){.srb-fundo{align-items:flex-end;padding:0}.srb-cartao{max-width:none;border-bottom-left-radius:0;border-bottom-right-radius:0;max-height:94vh;max-height:94dvh}}',
+    // Celular: folha encostada nas laterais e no fundo, so com os cantos de cima arredondados. O mobile.css poe 1rem de padding
+    // em todo [role=dialog][aria-modal] e limita o filho a 90% da altura; o !important desfaz isso so aqui (a area segura do
+    // aparelho fica por conta do padding do rodape da folha).
+    '@media (max-width:639px){.srb-fundo{align-items:flex-end;padding:0!important}.srb-fundo>.srb-cartao{width:100%;max-width:none;border-radius:1.25rem 1.25rem 0 0;max-height:92vh!important;max-height:92dvh!important}}',
     '@media (prefers-reduced-motion:reduce){.srb-cartao{animation:none}.srb-treme{animation:none}}'
   ].join('\n');
 

@@ -202,8 +202,7 @@ notificações do gestor aberto para fora da tela e sem fechar ao tocar fora; fi
 
 **Pendências / V2:** (1) upload de foto/vídeo com o backend real (a segunda passada, abaixo, cobre reservas, calendário, IA, chat e perfil); (2) teclado virtual: testado só por emulação, sem
 aparelho físico (iOS Safari/Android Chrome reais); (3) células do calendário com 44 px de largura exigem layout de uma ou duas semanas por vez no
-celular (V2); (4) tabelas de reservas em cartões no mobile em vez de rolagem lateral (V2); (5) Tailwind e Lucide vêm de CDN (`cdn.tailwindcss.com`
-é indicado só para desenvolvimento): compilar o CSS e hospedar os ícones localmente é pendência de produção e do tempo de carregamento em 3G;
+celular (V2); (4) tabelas de reservas em cartões no mobile em vez de rolagem lateral (V2); (5) [resolvido na rodada de otimização] Tailwind, ícones e Chart.js deixaram de vir de CDN: `css/tailwind.css` compilado (regerar com `scripts/tailwind/LEIAME.md`), `js/icones.js` com os ícones usados e `vendor/chart.umd.min.js` fixo na 4.6.3, scripts com `defer`, compressão HTTP e cache de estáticos (5 min) no `application.properties`;
 (6) [resolvido na segunda passada] favicon; (7) o texto `PRE_PUBLICACAO_*` aparece cru na lista "Imóveis por situação" do Dashboard
 (rótulo amigável é pendência de conteúdo); (8) testes automatizados do front (Playwright) ainda não entram no pipeline.
 

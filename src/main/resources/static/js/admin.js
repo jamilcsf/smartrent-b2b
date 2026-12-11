@@ -644,7 +644,7 @@
       $('aba-' + a.id).classList.toggle('hidden', !ativa);
       var b = $('btn-' + a.id);
       b.setAttribute('aria-selected', ativa ? 'true' : 'false');
-      b.className = 'flex items-center gap-1.5 px-3 py-2 text-xs font-semibold whitespace-nowrap border-b-2 -mb-px ' +
+      b.className = 'flex items-center gap-1.5 px-3 py-2 text-xs font-semibold whitespace-nowrap border-b-2 ' +
         (ativa ? 'border-blue-600 text-blue-700' : 'border-transparent text-slate-500 hover:text-slate-800');
     });
     try { history.replaceState(null, '', '#' + aba.id); } catch (e) { /* sem histórico */ }
