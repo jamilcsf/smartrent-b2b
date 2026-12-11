@@ -155,6 +155,20 @@ Decisões e limites na [ADR-010](adr/ADR-010-moderacao-denuncias-decisoes-automa
 - **Pitch (`pitch/`)**: 27 slides (eram 25). Novas demos animadas: painel de admin com mapa de calor (simulação) e moderação (da denúncia à decisão). Reescritos o slide de Dados (agora cita a telemetria
   e a exportação) e o de Big Data (a coleta existe, o processamento distribuído continua roadmap), além de contagens (18 telas, 24 controladores, 28 tabelas, migrations V1–V22), casos de teste e checklist.
 
+## 🐞 Relato de problema e gesto de sacudir (2026-12-10)
+
+Decisões e limites na [ADR-011](adr/ADR-011-relato-de-problema-e-gesto-de-sacudir.md).
+
+- **Entregue:** formulário "Reportar problema" (`js/reportar-bug.js`, em todas as páginas menos `index`), aberto **sacudindo o celular**, pelo link do rodapé ou pelo botão
+  discreto das telas sem rodapé. Visitante ou logado; tipo + texto + contexto mínimo (página sem query, classe e tamanho da tela, user-agent truncado). `POST /api/bugs`
+  (público, 5 envios/10 min por IP e 10/h por conta) e aba **Bugs** no `/admin.html` (totais, busca, filtros, situação e nota interna). Migration V27 (`relatorios_bug`).
+- **Captura de tela (V28):** ao abrir o formulário a página é fotografada no navegador (`html2canvas` vendorizado), com prévia e opção de desmarcar; campos de texto cobertos; nunca em chat, login,
+  cadastro, perfil, avisos e e-mail. O servidor recodifica (JPEG sem metadados, limites de bytes e pixels) e só o admin vê. No painel, **clicar no relato abre o detalhe completo** com a imagem.
+- **Detector de sacudida:** impulso da mão (gravidade filtrada), 4 picos em 1,3 s, pausa de 4 s; iOS pede permissão por um convite único; a pessoa pode desligar o gesto.
+- **Verificado:** testes verdes (CT1290–CT1310 novos); migration aplicada no PostgreSQL; fluxo completo no navegador (envio, 401/403/429, XSS escapado, triagem).
+- **Pendente:** teste em iPhone e Android reais (limites do detector validados só com leituras simuladas); texto jurídico do aviso e retenção dos relatos; aviso ao admin
+  quando chega relato novo. Os 6 PDFs de `docs/relatorios-fonte/` foram regenerados em 2026-12-10 (RF56, V27 e V28, risco R39, CT1290–CT1310).
+
 ## 📱 Revisão mobile (2026-10-06)
 
 Auditoria de responsividade das 14 páginas do front (login, cadastro, catálogo, detalhe do imóvel, reserva do cliente, perfil, Dashboard,
