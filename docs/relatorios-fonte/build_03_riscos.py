@@ -143,6 +143,9 @@ riscos = [
     ("R38", "A tabela de eventos de uso crescer além do que o banco transacional comporta.", "Média", "Médio", "Média",
      "Retenção diária, índices só para as consultas do painel, agregação no banco, exportação em lotes por chave. Rollup e particionamento "
      "mensal ficam para a V2."),
+    ("R39", "O formulário de relato de problema (público) ser usado para spam ou abrir sozinho por engano ao sacudir o celular.", "Média", "Baixo", "Baixa",
+     "Limite de 5 envios por IP em 10 minutos e 10 por conta por hora, texto sanitizado e limitado, sem HTML; o gesto pede 4 picos de impulso em 1,3 s, "
+     "tem pausa de 4 s, pode ser desligado pela pessoa e o formulário também abre por um link visível."),
 ]
 rdata = [[Paragraph("ID", styles["CellHeader"]), Paragraph("Risco", styles["CellHeader"]),
           Paragraph("Prob.", styles["CellHeaderCenter"]), Paragraph("Impacto", styles["CellHeaderCenter"]),

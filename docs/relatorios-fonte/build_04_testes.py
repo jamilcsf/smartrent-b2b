@@ -176,6 +176,10 @@ casos = [
     ("CT1135–CT1138, CT1147–CT1151", "Moderação com banco e SmartChat reais: alerta descartado deixa de restringir o envio; denúncia lista, detalhe com "
                     "evidências ocultadas e abertura registrada; resumo do filtro por categoria, dia e autor; suspensão tira o anúncio do catálogo e "
                     "reativar devolve; avisos entregues; listas do painel filtradas; visão geral com valor movimentado; textos escapados no front", "RF50–RF54, RNF15", "Banco (H2), integração e estático", "Crítica", "Implementado"),
+    ("CT1290–CT1310", "Relato de problema: visitante e logado enviam (papel do token, nunca do corpo); texto curto, categoria inválida e controle recusados; "
+                    "página só com caminho, aparelho deduzido da tela e user-agent truncado; limite por IP e por conta (429); triagem muda só status e nota; "
+                    "rota pública para enviar e só do administrador para triar (401/403); filtros, busca sem curinga e totais no banco; todas as páginas carregam o "
+                    "formulário, que não usa query, cookie nem captura de tela, pede permissão do sensor no iOS só por toque e tem opção de desligar o gesto; captura de tela só JPEG/PNG de verdade, com teto de bytes e pixels, recodificada sem metadados, gravada à parte e lida só pelo administrador; nunca capturada em chat, login, cadastro e perfil, com campos cobertos e prévia que se pode desmarcar", "RF56", "Unitário, @WebMvcTest, banco (H2) e estático", "Alta", "Implementado"),
 ]
 casos.append(
     ("CT1280–CT1282", "Aceite de cookies: toda página medida carrega a faixa antes do coletor; sem aceite nada é registrado nem enviado e recusar "

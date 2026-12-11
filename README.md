@@ -321,6 +321,13 @@ nem cookies; respeita Do Not Track/GPC) e **só acontece depois do "Aceitar" na 
   (job diário apaga o que passar) e o limite de lotes por minuto por IP. Atrás de proxy, use `FORWARD_HEADERS_STRATEGY=framework` para o limite enxergar o IP real.
 - Para o iframe do mapa, a CSP agora é `frame-ancestors 'self'` e `X-Frame-Options: SAMEORIGIN` (antes `'none'`/`DENY`): só o próprio site pode emoldurar o site.
 
+### 🐞 Reportar problema (sacudir o celular)
+
+Em qualquer página, a pessoa (logada ou não) abre o relato de problema **sacudindo o celular** ou pelo link **Reportar problema** do rodapé. Escolhe o tipo, escreve
+o que houve e envia; o formulário mostra exatamente o que vai junto (página sem query, classe e tamanho da tela, navegador) e uma **captura da tela** com prévia, que ela pode desmarcar (campos de texto cobertos; nunca em chat, login, cadastro e perfil). No iPhone o gesto pede um toque de
+ativação; em qualquer aparelho dá para desligá-lo. O administrador tria os relatos na aba **Bugs** do `/admin.html`: clicar no relato abre o detalhe completo, com a captura, e a triagem (situação e nota interna). `POST /api/bugs` é
+público e limitado (5 por IP em 10 min, 10 por conta por hora). Decisões e pendências: [ADR-011](docs/adr/ADR-011-relato-de-problema-e-gesto-de-sacudir.md).
+
 ### 🚨 Moderação: denúncias, decisões automáticas, suspensão e avisos
 
 `/moderacao.html` (só **ADMIN**): **Denúncias** (evidência = só as mensagens anexadas; abrir fica registrado; decisão procedente/improcedente com

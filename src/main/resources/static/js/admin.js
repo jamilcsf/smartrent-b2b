@@ -14,6 +14,8 @@
   var estadoListas = { usuarios: 0, imoveis: 0, reservas: 0 };
   var paginasCarregadas = false;
   var usuariosAtuais = [];
+  var paginaBugs = 0;
+  var bugsAtuais = [];
 
   var ABAS = [
     { id: 'visao', titulo: 'Visão geral', icone: 'layout-dashboard', carregar: carregarVisao },
@@ -22,6 +24,7 @@
     { id: 'usuarios', titulo: 'Usuários', icone: 'users', carregar: function () { return carregarLista('usuarios'); } },
     { id: 'imoveis', titulo: 'Imóveis', icone: 'home', carregar: function () { return carregarLista('imoveis'); } },
     { id: 'reservas', titulo: 'Reservas', icone: 'ticket', carregar: function () { return carregarLista('reservas'); } },
+    { id: 'bugs', titulo: 'Bugs', icone: 'bug', carregar: carregarBugs },
     { id: 'dados', titulo: 'Dados (big data)', icone: 'database', carregar: carregarDados }
   ];
 
@@ -413,6 +416,188 @@
     if (feito && acao !== 'mensagem') { await executar(function () { return carregarLista('usuarios'); }); }
   }
 
+  // ---------------------------------------------------------------- Bugs (relatos de problema)
+
+  var COR_STATUS_BUG = {
+    NOVO: 'bg-rose-100 text-rose-700', EM_ANALISE: 'bg-amber-100 text-amber-800',
+    RESOLVIDO: 'bg-emerald-100 text-emerald-700', DESCARTADO: 'bg-slate-200 text-slate-600'
+  };
+  var COR_CATEGORIA_BUG = {
+    VISUAL: 'bg-violet-100 text-violet-700', FUNCIONAL: 'bg-rose-100 text-rose-700',
+    DESEMPENHO: 'bg-amber-100 text-amber-800', OUTRO: 'bg-slate-100 text-slate-600'
+  };
+
+  function etiqueta(cor, texto) {
+    return '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ' + cor + '">' + esc(texto) + '</span>';
+  }
+
+  function cartaoBug(b, i) {
+    var autor = b.autorNome ? esc(b.autorNome) + ' <span class="text-slate-400">(' + esc(b.autorEmail) + ')</span>' : '<span class="text-slate-400">Anônimo</span>';
+    return '<article data-bug="' + i + '" tabindex="0" role="button" aria-label="Ver detalhes do relato ' + b.id + '" class="p-4 space-y-2 cursor-pointer hover:bg-slate-50 focus:outline-none focus:bg-slate-50">' +
+      '<div class="flex flex-wrap items-center gap-2">' +
+        etiqueta(COR_STATUS_BUG[b.status] || COR_STATUS_BUG.NOVO, b.statusRotulo) +
+        etiqueta(COR_CATEGORIA_BUG[b.categoria] || COR_CATEGORIA_BUG.OUTRO, b.categoriaRotulo) +
+        (b.origem === 'SHAKE' ? etiqueta('bg-blue-100 text-blue-700', 'Sacudiu o celular') : '') +
+        (b.temCaptura ? etiqueta('bg-emerald-100 text-emerald-700', 'Com captura') : '') +
+        '<span class="text-[11px] text-slate-400">#' + b.id + ' • ' + dataHora(b.criadoEm) + '</span>' +
+        '<span class="ml-auto text-[11px] font-bold text-blue-700">Ver detalhes</span>' +
+      '</div>' +
+      '<p class="text-sm text-slate-800 break-words" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(b.descricao) + '</p>' +
+      '<p class="text-[11px] text-slate-500"><span class="font-mono">' + esc(b.pagina || '—') + '</span> • ' + esc(rotulo(b.dispositivo)) +
+        (b.tela ? ' ' + esc(b.tela) : '') + ' • ' + autor + '</p>' +
+      (b.notaAdmin ? '<p class="text-xs text-slate-500 truncate"><b>Nota:</b> ' + esc(b.notaAdmin) + '</p>' : '') +
+      '</article>';
+  }
+
+  async function carregarBugs() {
+    mostrarErro('');
+    var q = new URLSearchParams({ pagina: paginaBugs, tamanho: 15 });
+    if ($('buscaBugs').value.trim()) { q.set('busca', $('buscaBugs').value.trim()); }
+    if ($('filtroStatusBug').value) { q.set('status', $('filtroStatusBug').value); }
+    if ($('filtroCategoriaBug').value) { q.set('categoria', $('filtroCategoriaBug').value); }
+    var res = await Promise.all([Api.get('/api/admin/bugs/resumo'), Api.get('/api/admin/bugs?' + q.toString())]);
+    var r = res[0], lista = res[1];
+    $('kpisBugs').innerHTML =
+      cartao('Novos', num(r.novos), 'aguardando triagem') +
+      cartao('Em análise', num(r.emAnalise)) +
+      cartao('Resolvidos', num(r.resolvidos)) +
+      cartao('Descartados', num(r.descartados)) +
+      cartao('Via sacudida', num(r.viaShake), (r.total ? Math.round(r.viaShake / r.total * 100) : 0) + '% dos ' + num(r.total) + ' relatos');
+    bugsAtuais = lista.itens;
+    $('listaBugs').innerHTML = lista.itens.length ? lista.itens.map(cartaoBug).join('') : '<p class="p-6 text-xs text-slate-400">Nenhum relato encontrado.</p>';
+    $('pagBugs').innerHTML = '<span>' + num(lista.total) + ' relato(s) • página ' + (lista.pagina + 1) + ' de ' + Math.max(1, lista.totalPaginas) + '</span>' +
+      '<span class="flex gap-2"><button type="button" data-pg="-1" class="px-3 py-1.5 rounded-lg border border-slate-300 font-semibold disabled:opacity-40"' + (lista.pagina <= 0 ? ' disabled' : '') + '>Anterior</button>' +
+      '<button type="button" data-pg="1" class="px-3 py-1.5 rounded-lg border border-slate-300 font-semibold disabled:opacity-40"' + (lista.pagina + 1 >= lista.totalPaginas ? ' disabled' : '') + '>Próxima</button></span>';
+  }
+
+  /** "Chrome 156 • Android 14" a partir do user-agent (só para leitura rápida; o texto original aparece logo abaixo). */
+  function resumoNavegador(ua) {
+    if (!ua) { return '—'; }
+    var nav = /Edg\/(\d+)/.exec(ua) ? 'Edge ' + /Edg\/(\d+)/.exec(ua)[1]
+      : /Firefox\/(\d+)/.exec(ua) ? 'Firefox ' + /Firefox\/(\d+)/.exec(ua)[1]
+      : /(?:Chrome|CriOS)\/(\d+)/.exec(ua) ? 'Chrome ' + /(?:Chrome|CriOS)\/(\d+)/.exec(ua)[1]
+      : /Version\/(\d+).*Safari/.exec(ua) ? 'Safari ' + /Version\/(\d+)/.exec(ua)[1] : 'Navegador não identificado';
+    var so = /Android (\d+)/.exec(ua) ? 'Android ' + /Android (\d+)/.exec(ua)[1]
+      : /(iPhone|iPad)/.test(ua) ? 'iOS (' + /(iPhone|iPad)/.exec(ua)[1] + ')'
+      : /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'sistema não identificado';
+    return nav + ' • ' + so;
+  }
+
+  function linhaDetalhe(titulo, valorHtml) {
+    return '<div class="py-2 grid grid-cols-3 gap-2"><dt class="text-[11px] font-semibold text-slate-500">' + esc(titulo) +
+      '</dt><dd class="col-span-2 text-xs text-slate-800 break-words">' + valorHtml + '</dd></div>';
+  }
+
+  /** Detalhe do relato: todos os dados, a captura de tela (se houver) e a triagem. A descrição original nunca muda. */
+  function detalheBug(botao) {
+    var b = bugsAtuais[Number(botao.getAttribute('data-bug'))];
+    if (!b) { return; }
+    var opcoes = ['NOVO', 'EM_ANALISE', 'RESOLVIDO', 'DESCARTADO'].map(function (st) {
+      return '<option value="' + st + '"' + (st === b.status ? ' selected' : '') + '>' + esc(rotulo2(st)) + '</option>';
+    }).join('');
+    var autor = b.autorNome ? esc(b.autorNome) + ' <span class="text-slate-400">(' + esc(b.autorEmail) + ')</span>' : 'Anônimo (visitante sem login)';
+    var paginaHtml = b.pagina
+      ? '<span class="font-mono">' + esc(b.pagina) + '</span>' + (b.pagina.indexOf('{') === -1 ? ' <a class="text-blue-700 font-semibold underline" target="_blank" rel="noopener" href="' + esc(b.pagina) + '">abrir</a>' : '')
+      : '—';
+    var capturaHtml = b.temCaptura
+      ? '<p data-cap-estado class="text-xs text-slate-400">Carregando a captura…</p>' +
+        '<a data-cap-link target="_blank" rel="noopener" class="hidden"><img data-cap-img alt="Captura da tela de quem enviou o relato" class="w-full rounded-xl border border-slate-200 bg-slate-100"></a>' +
+        '<p class="text-[11px] text-slate-400 mt-1">Clique na imagem para abrir em tamanho real. Foi tirada no aparelho antes de o formulário abrir; campos de texto saem cobertos.</p>'
+      : '<p class="text-xs text-slate-400 p-4 border border-dashed border-slate-300 rounded-xl">Este relato não tem captura de tela (a pessoa não anexou, a página tem dados pessoais ou a captura falhou).</p>';
+    var urlImagem = null;
+    var m = UI.modal({
+      titulo: 'Relato #' + b.id, largura: 'max-w-4xl',
+      corpo: '<div class="grid md:grid-cols-2 gap-5">' +
+        '<div class="space-y-4 min-w-0">' +
+          '<div><p class="text-[11px] font-semibold text-slate-500 mb-1">O que a pessoa escreveu</p>' +
+          '<p class="text-sm text-slate-900 whitespace-pre-line break-words bg-slate-50 border border-slate-200 rounded-xl p-3">' + esc(b.descricao) + '</p></div>' +
+          '<dl class="divide-y divide-slate-100 border-y border-slate-100">' +
+            linhaDetalhe('Situação', etiqueta(COR_STATUS_BUG[b.status] || COR_STATUS_BUG.NOVO, b.statusRotulo)) +
+            linhaDetalhe('Tipo', etiqueta(COR_CATEGORIA_BUG[b.categoria] || COR_CATEGORIA_BUG.OUTRO, b.categoriaRotulo)) +
+            linhaDetalhe('Como abriu', b.origem === 'SHAKE' ? 'Sacudindo o celular' : 'Link “Reportar problema”') +
+            linhaDetalhe('Enviado em', esc(dataHora(b.criadoEm))) +
+            linhaDetalhe('Página', paginaHtml) +
+            linhaDetalhe('Aparelho', esc(rotulo(b.dispositivo)) + (b.tela ? ' • tela ' + esc(b.tela) : '')) +
+            linhaDetalhe('Navegador', esc(resumoNavegador(b.userAgent))) +
+            linhaDetalhe('Quem enviou', autor + (b.papel ? ' <span class="text-slate-400">• ' + esc(rotulo(b.papel)) + '</span>' : '')) +
+            (b.tratadoPor ? linhaDetalhe('Última triagem', esc(b.tratadoPor) + ' em ' + esc(dataHora(b.atualizadoEm))) : '') +
+          '</dl>' +
+          (b.userAgent ? '<details class="text-[11px] text-slate-500"><summary class="cursor-pointer font-semibold">User-agent completo</summary><p class="font-mono break-all mt-1">' + esc(b.userAgent) + '</p></details>' : '') +
+        '</div>' +
+        '<div class="space-y-4 min-w-0">' +
+          '<div><p class="text-[11px] font-semibold text-slate-500 mb-1">Captura de tela</p>' + capturaHtml + '</div>' +
+          '<div class="border-t border-slate-100 pt-4 space-y-3"><p class="text-[11px] font-semibold text-slate-500">Triagem</p>' +
+            '<label class="block text-xs font-semibold text-slate-600">Situação<select data-s class="mt-1 block w-full border border-slate-300 rounded-lg p-2 text-sm">' + opcoes + '</select></label>' +
+            '<label class="block text-xs font-semibold text-slate-600">Nota interna (só a administração vê)' +
+            '<textarea data-n maxlength="500" rows="3" class="mt-1 block w-full border border-slate-300 rounded-lg p-2 text-sm">' + esc(b.notaAdmin || '') + '</textarea></label>' +
+            '<p data-erro class="hidden text-xs font-semibold text-rose-700" role="alert"></p></div>' +
+        '</div></div>',
+      botoes: [
+        { texto: 'Fechar', classe: UI.BTN_NEUTRO, aoClicar: function (fechar) { fechar(); } },
+        { texto: 'Salvar triagem', classe: UI.BTN_PRIMARIO, aoClicar: async function (fechar, el, btn) {
+          btn.disabled = true;
+          try {
+            await Api.patch('/api/admin/bugs/' + b.id, { status: el.querySelector('[data-s]').value, nota: el.querySelector('[data-n]').value });
+            fechar();
+            UI.toast('Relato atualizado.');
+            await executar(carregarBugs);
+          } catch (e) {
+            btn.disabled = false;
+            var erro = el.querySelector('[data-erro]');
+            erro.textContent = e.message || 'Não foi possível salvar.';
+            erro.classList.remove('hidden');
+          }
+        } }
+      ]
+    });
+    m.el.addEventListener('click', function (e) { if (e.target === m.el) { m.fechar(); } });
+    // A imagem exige o token (só admin): busca com Authorization e mostra por um endereço temporário do navegador.
+    if (b.temCaptura) {
+      fetch('/api/admin/bugs/' + b.id + '/captura', { headers: { 'Authorization': 'Bearer ' + Auth.getToken() } })
+        .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.blob(); })
+        .then(function (blob) {
+          urlImagem = URL.createObjectURL(blob);
+          var link = m.el.querySelector('[data-cap-link]');
+          m.el.querySelector('[data-cap-img]').src = urlImagem;
+          link.href = urlImagem;
+          link.classList.remove('hidden');
+          m.el.querySelector('[data-cap-estado]').classList.add('hidden');
+        })
+        .catch(function () {
+          var st = m.el.querySelector('[data-cap-estado]');
+          if (st) { st.textContent = 'Não foi possível carregar a captura.'; }
+        });
+    }
+    var vigia = new MutationObserver(function () {
+      if (!document.body.contains(m.el)) { if (urlImagem) { URL.revokeObjectURL(urlImagem); } vigia.disconnect(); }
+    });
+    vigia.observe(document.body, { childList: true });
+  }
+
+  function rotulo2(st) { return { NOVO: 'Novo', EM_ANALISE: 'Em análise', RESOLVIDO: 'Resolvido', DESCARTADO: 'Descartado' }[st] || st; }
+
+  function ligarBugs() {
+    var t;
+    function recarregar() { paginaBugs = 0; return executar(carregarBugs); }
+    $('buscaBugs').addEventListener('input', function () { clearTimeout(t); t = setTimeout(recarregar, 350); });
+    $('filtroStatusBug').addEventListener('change', recarregar);
+    $('filtroCategoriaBug').addEventListener('change', recarregar);
+    $('pagBugs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pg]');
+      if (!b) { return; }
+      paginaBugs = Math.max(0, paginaBugs + Number(b.getAttribute('data-pg')));
+      executar(carregarBugs);
+    });
+    $('listaBugs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bug]');
+      if (b) { detalheBug(b); }
+    });
+    $('listaBugs').addEventListener('keydown', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bug]') : null;
+      if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); detalheBug(b); }
+    });
+  }
+
   // ---------------------------------------------------------------- Dados / exportação
 
   async function carregarDados() {
@@ -491,6 +676,7 @@
     $('painel').classList.remove('hidden');
     montarAbas();
     Object.keys(LISTAS).forEach(ligarLista);
+    ligarBugs();
     $('selDias').addEventListener('change', function () { paginasCarregadas = false; abrirAba(abaAtual.id); });
     $('btnCalor').addEventListener('click', function () { executar(carregarCalor); });
     $('selPagina').addEventListener('change', function () { executar(carregarCalor); });

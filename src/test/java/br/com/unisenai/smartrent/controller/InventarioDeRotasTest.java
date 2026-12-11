@@ -29,6 +29,8 @@ class InventarioDeRotasTest {
             Map.entry("AdminController", ADMIN),                   // painel de admin e mapas de calor
             Map.entry("AssistenteController", GESTOR),             // /api/gestor/assistente: historico so do proprio
             Map.entry("AuthController", MISTA),                    // login/cadastro publicos, /me autenticado
+            Map.entry("BugAdminController", ADMIN),                // triagem dos relatos de problema
+            Map.entry("BugController", PUBLICA),                   // enviar relato: publico por desenho, limitado por IP e por conta
             Map.entry("CalendarioController", GESTOR),             // /api/gestor/**
             Map.entry("ComunicadoController", AUTENTICADA),        // avisos da administracao: so os proprios
             Map.entry("ConfigController", PUBLICA),                // hora do servidor

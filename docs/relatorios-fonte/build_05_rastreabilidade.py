@@ -78,6 +78,7 @@ rows = [
     ("RF53", "Avisos da administração e caixa Avisos", "4.3", "ModeracaoService, ComunicadoService, ComunicadoController, comunicados.js", "CT1125, CT1132–CT1133, CT1137, CT1139–CT1140, CT1150"),
     ("RF54", "Trilha imutável de moderação", "4.3", "AcaoModeracao, AcaoModeracaoRepository, AuditoriaContaService", "CT1126–CT1131, CT1136, CT1149"),
     ("RF55", "Aceite de cookies antes das métricas", "4.3", "consentimento.js, consentimento.css, telemetria.js", "CT1280–CT1282"),
+    ("RF56", "Relato de problema (formulário, gesto de sacudir e triagem no painel)", "4.3", "BugController, BugAdminController, BugService, RelatorioBug, CapturaDeTela, reportar-bug.js, admin.js", "CT1290–CT1310"),
     ("RNF14", "Telemetria anônima, com retenção e coleta desligável", "4.3", "TelemetriaService, EventoUso, telemetria.js", "CT1103–CT1109, CT1122"),
     ("RNF15", "Ações administrativas com justificativa, trilha e texto escapado; iframe só da própria origem", "4.3", "ModeracaoService, SecurityConfig, moderacao.js, admin.js", "CT1083, CT1123, CT1127, CT1138"),
     ("RNF12", "Cifra em repouso do SmartChat (AES-256-GCM)", "4.3", "CifraCampo, TextoCifradoConverter, CifraCampoConfig, MigracaoCifraChat", "CT540–CT556"),

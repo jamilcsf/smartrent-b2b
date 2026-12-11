@@ -227,6 +227,31 @@
         <div id="pagReservas" class="flex items-center justify-between text-xs text-slate-600"></div>
       </section>
 
+      <!-- Bugs (relatos enviados pelo formulario "Reportar problema" / gesto de sacudir) -->
+      <section id="aba-bugs" role="tabpanel" class="hidden space-y-4">
+        <div id="kpisBugs" class="grid grid-cols-2 lg:grid-cols-5 gap-4"></div>
+        <div class="flex flex-wrap items-end gap-3">
+          <label class="text-xs font-semibold text-slate-600">Buscar
+            <input id="buscaBugs" type="search" maxlength="80" placeholder="Texto do relato ou página" class="mt-1 block bg-white border border-slate-300 rounded-lg p-2 text-xs w-56">
+          </label>
+          <label class="text-xs font-semibold text-slate-600">Situação
+            <select id="filtroStatusBug" class="mt-1 block bg-white border border-slate-300 rounded-lg p-2 text-xs">
+              <option value="">Todas</option><option value="NOVO">Novo</option><option value="EM_ANALISE">Em análise</option>
+              <option value="RESOLVIDO">Resolvido</option><option value="DESCARTADO">Descartado</option>
+            </select>
+          </label>
+          <label class="text-xs font-semibold text-slate-600">Tipo
+            <select id="filtroCategoriaBug" class="mt-1 block bg-white border border-slate-300 rounded-lg p-2 text-xs">
+              <option value="">Todos</option><option value="VISUAL">Visual</option><option value="FUNCIONAL">Não funciona</option>
+              <option value="DESEMPENHO">Lento ou travando</option><option value="OUTRO">Outro</option>
+            </select>
+          </label>
+        </div>
+        <div id="listaBugs" class="bg-white border border-slate-200 rounded-2xl shadow-sm divide-y divide-slate-100"></div>
+        <div id="pagBugs" class="flex items-center justify-between text-xs text-slate-600"></div>
+        <p class="text-[11px] text-slate-500">Os relatos chegam de qualquer pessoa (logada ou não) pelo link “Reportar problema” do rodapé ou sacudindo o celular. Guardamos o texto, a página, o tipo e tamanho do aparelho, o navegador e, se a pessoa deixar, uma captura da tela (tirada no aparelho, com campos de texto cobertos, nunca nas páginas com dados pessoais); nunca IP. Clique num relato para ver os detalhes.</p>
+      </section>
+
       <!-- Dados / big data -->
       <section id="aba-dados" role="tabpanel" class="hidden space-y-6">
         <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 space-y-3">
@@ -273,6 +298,7 @@
   <script src="/js/moderacao-acoes.js"></script>
   <script src="/js/admin.js"></script>
   <script>lucide.createIcons();</script>
+  <script src="/js/reportar-bug.js" defer></script>
 </body>
 
 </html>
